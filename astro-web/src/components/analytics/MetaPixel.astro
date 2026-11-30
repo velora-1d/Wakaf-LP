@@ -1,0 +1,77 @@
+---
+/**
+ * Meta Pixel analytics integration component.
+ * Renders the inline fbevents.js snippet and automatic event trackers in <head>,
+ * and the <noscript> fallback pixel in <body>.
+ */
+interface Props {
+  placement?: 'head' | 'body';
+}
+
+const { placement = 'head' } = Astro.props;
+const rawPixelId = (import.meta.env.PUBLIC_META_PIXEL_ID || '2038045477600529').trim();
+const pixelId = /^\d+$/.test(rawPixelId) ? rawPixelId : '';
+---
+
+{pixelId && placement === 'head' && (
+  <script is:inline define:vars={{ pixelId }}>
+    (function () {
+      if (window.__gvfMetaPixelInitialized) return;
+      window.__gvfMetaPixelInitialized = true;
+
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+
+      window.fbq('init', pixelId);
+      window.fbq('track', 'PageView');
+
+      var p = window.location.pathname || '/';
+      if (p === '/program' || p.indexOf('/program/') === 0 || p === '/kontribusi' || p.indexOf('/kontribusi/') === 0) {
+        window.fbq('track', 'ViewContent', {
+          content_name: document.title || p,
+          content_category: p.indexOf('/kontribusi') === 0 ? 'kontribusi' : 'program',
+          content_ids: [p],
+          content_type: 'product'
+        });
+      }
+
+      document.addEventListener('click', function (evt) {
+        var target = evt.target;
+        if (!target || typeof target.closest !== 'function') return;
+        var anchor = target.closest('a[href]');
+        if (!anchor) return;
+        var href = anchor.getAttribute('href') || '';
+        if (href.indexOf('wa.me') === -1 && href.indexOf('api.whatsapp.com') === -1) return;
+        if (typeof window.fbq === 'function') {
+          var label = (anchor.getAttribute('aria-label') || anchor.textContent || 'WhatsApp CTA')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 100);
+          window.fbq('track', 'Contact', {
+            content_name: label || 'WhatsApp CTA',
+            content_category: 'whatsapp',
+            page_path: window.location.pathname || '/'
+          });
+        }
+      }, { passive: true });
+    })();
+  </script>
+)}
+
+{pixelId && placement === 'body' && (
+  <noscript>
+    <img
+      height="1"
+      width="1"
+      style="display:none"
+      src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`}
+      alt=""
+    />
+  </noscript>
+)}

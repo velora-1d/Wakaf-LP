@@ -201,6 +201,7 @@
     { "id": "HIDE-WORKFLOW-SECTION-HOME-01", "name": "Sembunyikan sementara section WorkflowSection (Infak, Sedekah, Zakat, dan Wakaf: Empat Instrumen Filantropi) pada halaman Beranda (index.astro)", "status": "closed" },
     { "id": "REORDER-HOME-VIDEO-AFTER-PROGRAMS-01", "name": "Pindahkan VideoSection tepat setelah section Pilihan Kebaikan Untuk Mendukung Sesama (OurProgramsSection) pada halaman Beranda (index.astro)", "status": "closed" },
     { "id": "UPDATE-HOME-ABOUT-SPLIT-PRINSIP-01", "name": "Perbarui konten AboutSplitSection pada Beranda menjadi Prinsip Pengelolaan GVF (6 poin prinsip pengelolaan) pada komponen dan Neon DB", "status": "closed" },
-    { "id": "UPDATE-HOME-FINAL-CTA-COPY-01", "name": "Perbarui judul, deskripsi, dan teks tombol FinalCtaSection pada halaman Beranda menjadi Mari Terhubung dengan Global Village Fund", "status": "closed" }
+    { "id": "UPDATE-HOME-FINAL-CTA-COPY-01", "name": "Perbarui judul, deskripsi, dan teks tombol FinalCtaSection pada halaman Beranda menjadi Mari Terhubung dengan Global Village Fund", "status": "closed" },
+    { "id": "ADD-META-PIXEL-GVF-01", "name": "Pembuatan Meta Pixel baru GVF (gvf.permatacendekia.or.id) di Ad Account Skillage Ads dan integrasi tracking PageView, ViewContent, dan Contact WA di Astro Web", "status": "closed" }
   ]
 }

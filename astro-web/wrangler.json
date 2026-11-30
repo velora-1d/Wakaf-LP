@@ -22,6 +22,7 @@
     "MINIO_USE_PATH_STYLE_ENDPOINT": "true",
     "NEON_STORAGE_ENDPOINT": "https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech",
     "NEON_STORAGE_BUCKET": "gvf-website",
-    "NEON_STORAGE_PUBLIC_URL": "https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website"
+    "NEON_STORAGE_PUBLIC_URL": "https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website",
+    "PUBLIC_META_PIXEL_ID": "2038045477600529"
   }
 }
