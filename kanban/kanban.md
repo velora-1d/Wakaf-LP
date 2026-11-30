@@ -8,6 +8,7 @@
 ## In Review / Test
 
 ## Done
+- [x] UPDATE-TENTANG-KAMI-PHILANTHROPY-SECTION-01: Ganti seksi Menghidupkan Banyak Kebermanfaatan di halaman Tentang Kami (/tentang-kami) menjadi Menghadirkan Kebermanfaatan melalui Filantropi (2 program utama: Masjid & GOTA) dan kembalikan Beranda ke kondisi semula (Terverifikasi DB Rollback, Build & Live HTTP 200)
 - [x] HIDE-GOODS-DONATION-HOME-01: Sembunyikan sementara section GoodsDonationSection (Ingin Berdonasi dalam Bentuk Barang?) pada halaman Beranda (index.astro) (Terverifikasi Build 100%)
 - [x] REMOVE-AB-PREFIX-TENTANG-01: Hapus awalan huruf A dan B pada judul kartu Dua Fokus Utama di tentang-kami.astro (Terverifikasi Build 100%)
 - [x] ADD-TWO-FOCUS-TENTANG-01: Tambahkan seksi Dua Fokus Utama, Satu Gerakan Kebaikan (Masjid & GOTA) pada halaman Tentang Kami tanpa menghapus teks lama (Terverifikasi Build 100%)
