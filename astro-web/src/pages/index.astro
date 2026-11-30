@@ -8,7 +8,7 @@ import HeroSection from '../components/home/HeroSection.astro';
 import OurProgramsSection from '../components/home/OurProgramsSection.astro';
 import AboutSplitSection from '../components/home/AboutSplitSection.astro';
 // import InteractiveServicesSection from '../components/home/InteractiveServicesSection.astro';
-import WorkflowSection from '../components/home/WorkflowSection.astro';
+// import WorkflowSection from '../components/home/WorkflowSection.astro';
 import ShowcaseSection from '../components/home/ShowcaseSection.astro';
 import LeadershipSection from '../components/home/LeadershipSection.astro';
 import VideoSection from '../components/home/VideoSection.astro';
@@ -37,7 +37,7 @@ const isEnabled = (key: string) => {
   {isEnabled('programs_preview') && <OurProgramsSection />}
   {isEnabled('about_split') && <AboutSplitSection content={sectionMap.get('about_split')?.content} />}
   {/* Disembunyikan sementara: {isEnabled('interactive_services') && <InteractiveServicesSection />} */}
-  {isEnabled('workflow') && <WorkflowSection />}
+  {/* Disembunyikan sementara: {isEnabled('workflow') && <WorkflowSection />} */}
   {isEnabled('showcase_gallery') && <ShowcaseSection />}
   {isEnabled('leadership') && <LeadershipSection />}
   {isEnabled('video_documentary') && <VideoSection />}

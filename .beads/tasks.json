@@ -196,6 +196,8 @@
     { "id": "ADD-TWO-FOCUS-TENTANG-01", "name": "Tambahkan seksi Dua Fokus Utama, Satu Gerakan Kebaikan (Masjid & GOTA) pada halaman Tentang Kami tanpa menghapus teks lama", "status": "closed" },
     { "id": "REMOVE-AB-PREFIX-TENTANG-01", "name": "Hapus awalan huruf A dan B pada judul kartu Dua Fokus Utama di tentang-kami.astro", "status": "closed" },
     { "id": "HIDE-GOODS-DONATION-HOME-01", "name": "Sembunyikan sementara section GoodsDonationSection (Ingin Berdonasi dalam Bentuk Barang?) pada halaman Beranda (index.astro)", "status": "closed" },
-    { "id": "UPDATE-TENTANG-KAMI-PHILANTHROPY-SECTION-01", "name": "Ganti seksi Menghidupkan Banyak Kebermanfaatan di halaman Tentang Kami (/tentang-kami) menjadi Menghadirkan Kebermanfaatan melalui Filantropi (2 program utama: Masjid & GOTA) dan kembalikan Beranda ke kondisi semula", "status": "closed" }
+    { "id": "UPDATE-TENTANG-KAMI-PHILANTHROPY-SECTION-01", "name": "Ganti seksi Menghidupkan Banyak Kebermanfaatan di halaman Tentang Kami (/tentang-kami) menjadi Menghadirkan Kebermanfaatan melalui Filantropi (2 program utama: Masjid & GOTA) dan kembalikan Beranda ke kondisi semula", "status": "closed" },
+    { "id": "UPDATE-HOME-OUR-PROGRAMS-HEADING-01", "name": "Perbarui judul dan deskripsi seksi OurProgramsSection di halaman Beranda menjadi Pilihan Kebaikan Untuk Mendukung Sesama", "status": "closed" },
+    { "id": "HIDE-WORKFLOW-SECTION-HOME-01", "name": "Sembunyikan sementara section WorkflowSection (Infak, Sedekah, Zakat, dan Wakaf: Empat Instrumen Filantropi) pada halaman Beranda (index.astro)", "status": "closed" }
   ]
 }

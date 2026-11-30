@@ -8,6 +8,8 @@
 ## In Review / Test
 
 ## Done
+- [x] HIDE-WORKFLOW-SECTION-HOME-01: Sembunyikan sementara section WorkflowSection (Infak, Sedekah, Zakat, dan Wakaf: Empat Instrumen Filantropi) pada halaman Beranda (index.astro) (Terverifikasi Build & Live HTTP 200)
+- [x] UPDATE-HOME-OUR-PROGRAMS-HEADING-01: Perbarui judul dan deskripsi seksi OurProgramsSection di halaman Beranda menjadi Pilihan Kebaikan Untuk Mendukung Sesama (Terverifikasi Build & Live HTTP 200)
 - [x] UPDATE-TENTANG-KAMI-PHILANTHROPY-SECTION-01: Ganti seksi Menghidupkan Banyak Kebermanfaatan di halaman Tentang Kami (/tentang-kami) menjadi Menghadirkan Kebermanfaatan melalui Filantropi (2 program utama: Masjid & GOTA) dan kembalikan Beranda ke kondisi semula (Terverifikasi DB Rollback, Build & Live HTTP 200)
 - [x] HIDE-GOODS-DONATION-HOME-01: Sembunyikan sementara section GoodsDonationSection (Ingin Berdonasi dalam Bentuk Barang?) pada halaman Beranda (index.astro) (Terverifikasi Build 100%)
 - [x] REMOVE-AB-PREFIX-TENTANG-01: Hapus awalan huruf A dan B pada judul kartu Dua Fokus Utama di tentang-kami.astro (Terverifikasi Build 100%)
