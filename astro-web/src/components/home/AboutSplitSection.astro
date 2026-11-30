@@ -10,12 +10,39 @@ const { content } = Astro.props;
 const DEFAULT_IMAGE = "https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/kegiatan-dan-prestasi-santri/foto-ustadz-bersama-duta-santri.webp";
 const imageUrl = content?.imageUrl || content?.mediaUrl || DEFAULT_IMAGE;
 
-const title = content?.heading || content?.title || "Satu Wadah, Empat Pilar Penggerak Kebaikan.";
-const leadIntro = content?.subheading || "Layanan filantropi terpadu dari hulu ke hilir yang mengintegrasikan zakat, infak, sedekah, dan wakaf dalam satu ekosistem. Menghubungkan kepedulian dengan berbagai program kebaikan, pemberdayaan, serta pembangunan berkelanjutan.";
-const paragraph1 = content?.paragraph1 || content?.desc || content?.description || "Global Village Fund (GVF) merupakan inisiatif filantropi Islam di bawah Yayasan Permata Cendekia Indonesia (YPCI) yang mengintegrasikan pengelolaan zakat, infak, sedekah, dan wakaf untuk mendukung pengembangan ekosistem pesantren. Melalui penghimpunan dan pengelolaan dana filantropi secara amanah, GVF menghubungkan kepedulian para donatur dengan berbagai kebutuhan dan program, meliputi pendidikan, pembinaan karakter, pengembangan kompetensi vokasi, pertanian produktif, fasilitas ibadah, serta penguatan sarana penunjang lainnya. Melalui kolaborasi dan pengelolaan yang bertanggung jawab, GVF berupaya menghadirkan manfaat nyata sekaligus memperkuat fondasi kemandirian ekosistem secara berkelanjutan.";
+const title = content?.heading || content?.title || "Prinsip Pengelolaan GVF";
+const leadIntro = content?.subheading || "";
+const paragraph1 = content?.paragraph1 || content?.desc || content?.description || "";
 const paragraph2 = content?.paragraph2 || "";
-const ctaText = content?.ctaText || content?.primaryCtaText || "Mengenal Profil GVF";
+const ctaText = content?.ctaText || content?.primaryCtaText || "Pelajari Profil Lengkap";
 const ctaUrl = content?.ctaUrl || content?.primaryCtaUrl || "/tentang-kami";
+
+const principles = [
+  {
+    title: "Berlandaskan Prinsip Syariah",
+    desc: "Memastikan pengelolaan sesuai ketentuan syariah.",
+  },
+  {
+    title: "Amanah dalam Pengelolaan",
+    desc: "Menjaga kepercayaan dalam mengelola setiap dana yang diterima.",
+  },
+  {
+    title: "Transparansi dan Akuntabilitas",
+    desc: "Memastikan informasi pengelolaan dan pertanggungjawaban dapat diakses dengan jelas.",
+  },
+  {
+    title: "Tepat Sasaran",
+    desc: "Memastikan penyaluran sesuai peruntukan dan penerima manfaat.",
+  },
+  {
+    title: "Berorientasi pada Kebermanfaatan",
+    desc: "Mengutamakan hasil dan dampak nyata dari setiap program.",
+  },
+  {
+    title: "Profesional dalam Pelaksanaan",
+    desc: "Menjalankan program dengan perencanaan, koordinasi, dan pengelolaan yang terstruktur.",
+  },
+];
 ---
 
 <section class="gvf-about-section" id="tentang-kami">
@@ -28,69 +55,33 @@ const ctaUrl = content?.ctaUrl || content?.primaryCtaUrl || "/tentang-kami";
         {title}
       </h2>
 
-      <p class="gvf-lead-intro">
-        {leadIntro}
-      </p>
+      {leadIntro && (
+        <p class="gvf-lead-intro">
+          {leadIntro}
+        </p>
+      )}
 
       <div class="gvf-checklist-grid">
-        <div class="gvf-check-item">
-          <span class="gvf-check-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#0969da" stroke-width="3" class="check-svg">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-          <span class="gvf-check-label">Menghubungkan Kebaikan, Menguatkan Ekosistem</span>
-        </div>
-
-        <div class="gvf-check-item">
-          <span class="gvf-check-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#0969da" stroke-width="3" class="check-svg">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-          <span class="gvf-check-label">Kolaborasi Filantropi untuk Kemandirian</span>
-        </div>
-
-        <div class="gvf-check-item">
-          <span class="gvf-check-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#0969da" stroke-width="3" class="check-svg">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-          <span class="gvf-check-label">Pengelolaan Sesuai Prinsip Syariah</span>
-        </div>
-
-        <div class="gvf-check-item">
-          <span class="gvf-check-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#0969da" stroke-width="3" class="check-svg">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-          <span class="gvf-check-label">Empat Pilar Filantropi Terintegrasi</span>
-        </div>
-
-        <div class="gvf-check-item">
-          <span class="gvf-check-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#0969da" stroke-width="3" class="check-svg">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-          <span class="gvf-check-label">Penguatan Ekosistem dan Kemandirian</span>
-        </div>
-
-        <div class="gvf-check-item">
-          <span class="gvf-check-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#0969da" stroke-width="3" class="check-svg">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-          <span class="gvf-check-label">Transparansi dan Akuntabilitas</span>
-        </div>
+        {principles.map((item) => (
+          <div class="gvf-check-item">
+            <span class="gvf-check-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0969da" stroke-width="3" class="check-svg">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <div class="gvf-check-text">
+              <span class="gvf-check-label">{item.title}</span>
+              <p class="gvf-check-desc">{item.desc}</p>
+            </div>
+          </div>
+        ))}
       </div>
 
-      <p class="gvf-about-desc">
-        {paragraph1}
-      </p>
+      {paragraph1 && (
+        <p class="gvf-about-desc">
+          {paragraph1}
+        </p>
+      )}
 
       {paragraph2 && (
         <p class="gvf-about-desc" style="margin-top: 16px;">
@@ -190,7 +181,7 @@ const ctaUrl = content?.ctaUrl || content?.primaryCtaUrl || "/tentang-kami";
     line-height: 50px;
     letter-spacing: -0.02em;
     color: #0f172a;
-    margin-bottom: 20px;
+    margin-bottom: 28px;
     font-family: 'Golos Text', system-ui, sans-serif;
   }
 
@@ -205,24 +196,24 @@ const ctaUrl = content?.ctaUrl || content?.primaryCtaUrl || "/tentang-kami";
     text-align-last: left;
   }
 
-  /* 2-Column Checklist Grid (4 items) */
+  /* 2-Column Checklist Grid (6 items) */
   .gvf-checklist-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px 20px;
-    margin-bottom: 24px;
+    gap: 20px 28px;
+    margin-bottom: 32px;
   }
 
   .gvf-check-item {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 48px;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .gvf-check-icon {
     width: 22px;
     height: 22px;
+    margin-top: 2px;
     border-radius: 50%;
     background: rgba(9, 105, 218, 0.2);
     display: flex;
@@ -236,11 +227,26 @@ const ctaUrl = content?.ctaUrl || content?.primaryCtaUrl || "/tentang-kami";
     height: 13px;
   }
 
+  .gvf-check-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   .gvf-check-label {
-    font-size: 14px;
-    font-weight: 600;
-    color: #1e293b;
-    line-height: 23px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.4;
+    font-family: 'Golos Text', system-ui, sans-serif;
+  }
+
+  .gvf-check-desc {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #475569;
+    line-height: 1.55;
+    margin: 0;
     font-family: 'Golos Text', system-ui, sans-serif;
   }
 

@@ -8,6 +8,8 @@
 ## In Review / Test
 
 ## Done
+- [x] UPDATE-HOME-FINAL-CTA-COPY-01: Perbarui judul (1 baris di desktop), deskripsi, dan teks tombol FinalCtaSection pada halaman Beranda menjadi Mari Terhubung dengan Global Village Fund (Terverifikasi Build & Live HTTP 200)
+- [x] UPDATE-HOME-ABOUT-SPLIT-PRINSIP-01: Perbarui konten AboutSplitSection pada Beranda menjadi Prinsip Pengelolaan GVF (6 poin prinsip pengelolaan) pada komponen dan Neon DB (Terverifikasi DB, Build & Live HTTP 200)
 - [x] REORDER-HOME-VIDEO-AFTER-PROGRAMS-01: Pindahkan VideoSection tepat setelah section Pilihan Kebaikan Untuk Mendukung Sesama (OurProgramsSection) pada halaman Beranda (index.astro) (Terverifikasi Build & Live HTTP 200)
 - [x] HIDE-WORKFLOW-SECTION-HOME-01: Sembunyikan sementara section WorkflowSection (Infak, Sedekah, Zakat, dan Wakaf: Empat Instrumen Filantropi) pada halaman Beranda (index.astro) (Terverifikasi Build & Live HTTP 200)
 - [x] UPDATE-HOME-OUR-PROGRAMS-HEADING-01: Perbarui judul dan deskripsi seksi OurProgramsSection di halaman Beranda menjadi Pilihan Kebaikan Untuk Mendukung Sesama (Terverifikasi Build & Live HTTP 200)

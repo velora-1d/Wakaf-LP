@@ -7,12 +7,11 @@
   <div class="pen-final-cta-container">
     <div class="pen-final-cta-content">
       <h2 class="pen-cta-title">
-        Punya Niat Amal Jariyah &amp; Pertanyaan?<br />
-        Wujudkan Bersama Kami Hari Ini
+        Mari Terhubung dengan Global Village Fund
       </h2>
 
       <p class="pen-cta-desc">
-        Konsultasikan niat amal jariyah, infaq, sedekah, zakat, wakaf, atau kemitraan korporasi bersama tim Global Village Fund. Kami siap mendampingi amanah kebaikan Anda dari niat hingga kemanfaatan abadi.
+        Kami membuka kesempatan bagi individu, komunitas, dan institusi untuk berpartisipasi dalam program Global Village Fund. Dapatkan informasi lebih lanjut mengenai pilihan donasi, wakaf, serta peluang kemitraan dalam mendukung pembangunan Masjid Khairu Ummah Sugro dan program Gerakan Orang Tua Asuh dan Sahabat Santri.
       </p>
 
       <div class="pen-cta-action">
@@ -22,7 +21,7 @@
           rel="noopener noreferrer"
           class="pen-cta-btn"
         >
-          <span>Konsultasi Amal Jariyah</span>
+          <span>Hubungi Tim GVF</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
@@ -53,7 +52,7 @@
     align-items: center;
     text-align: center;
     gap: 22px;
-    max-width: 860px;
+    max-width: 1140px;
     margin: 0 auto;
   }
 
@@ -106,13 +105,19 @@
 
   /* Title & Description */
   .pen-cta-title {
-    font-size: 48px;
-    line-height: 55px;
+    font-size: clamp(2rem, 3.2vw, 44px);
+    line-height: 1.2;
     font-weight: 700;
     color: #000000;
     margin: 0;
     letter-spacing: -0.02em;
     font-family: 'Golos Text', system-ui, sans-serif;
+  }
+
+  @media (min-width: 1024px) {
+    .pen-cta-title {
+      white-space: nowrap;
+    }
   }
 
   .pen-cta-desc {
