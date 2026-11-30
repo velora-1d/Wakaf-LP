@@ -35,12 +35,12 @@ const isEnabled = (key: string) => {
 >
   {isEnabled('hero') && <HeroSection content={sectionMap.get('hero')?.content} />}
   {isEnabled('programs_preview') && <OurProgramsSection />}
+  {isEnabled('video_documentary') && <VideoSection />}
   {isEnabled('about_split') && <AboutSplitSection content={sectionMap.get('about_split')?.content} />}
   {/* Disembunyikan sementara: {isEnabled('interactive_services') && <InteractiveServicesSection />} */}
   {/* Disembunyikan sementara: {isEnabled('workflow') && <WorkflowSection />} */}
   {isEnabled('showcase_gallery') && <ShowcaseSection />}
   {isEnabled('leadership') && <LeadershipSection />}
-  {isEnabled('video_documentary') && <VideoSection />}
   {/* Disembunyikan sementara: <GoodsDonationSection /> */}
   {/* Disembunyikan sementara: {isEnabled('news_section') && <NewsSection content={sectionMap.get('news_section')?.content} />} */}
   {isEnabled('final_cta') && <FinalCtaSection />}
