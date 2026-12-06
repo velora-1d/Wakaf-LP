@@ -5,7 +5,7 @@ import { uploadFileToMinio } from '../../../lib/storage';
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 const MAX_FILE_SIZE = 15 * 1024 * 1024; // 15MB
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, cookies }) => {
   try {
     const formData = await request.formData();
 
@@ -99,10 +99,28 @@ export const POST: APIRoute = async ({ request }) => {
       buktiTransferUrl,
       statusPembayaran: 'menunggu_verifikasi',
       sumberLeads: 'website_checkout',
+      metaFbp: cookies.get('_fbp')?.value,
+      metaFbc: cookies.get('_fbc')?.value,
+      metaClientUserAgent: request.headers.get('user-agent')?.slice(0, 1024) || undefined,
+      metaSourceUrl: (() => {
+        const referrer = request.headers.get('referer');
+        if (!referrer) return undefined;
+        try {
+          const url = new URL(referrer);
+          return url.hostname === 'globalvillagefund.org' ? `${url.origin}${url.pathname}` : undefined;
+        } catch { return undefined; }
+      })(),
       catatanTransaksi: paketNama
         ? `Checkout website: ${paketNama} x${jumlahPaket}`
         : 'Checkout website',
     });
+
+    if (!result) {
+      return new Response(JSON.stringify({ error: 'Gagal menyimpan donasi.' }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
 
     return new Response(
       JSON.stringify({
