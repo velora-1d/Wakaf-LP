@@ -3,6 +3,7 @@
 
 import { db } from './client';
 import * as schema from './schema';
+import { reportVerifiedDonationToMeta } from '../meta/verified-donation';
 import { eq, and, desc, sql, or } from 'drizzle-orm';
 import { setDonorLabels } from './labels';
 
@@ -305,6 +306,10 @@ export async function createDonationWithDonor(params: {
   sumberLeads?: string;
   campaignUtm?: string;
   catatanTransaksi?: string;
+  metaFbp?: string;
+  metaFbc?: string;
+  metaClientUserAgent?: string;
+  metaSourceUrl?: string;
   verifiedBy?: string;
   labelIds?: number[];
 }): Promise<schema.Donation | null> {
@@ -349,6 +354,10 @@ export async function createDonationWithDonor(params: {
         sumberLeads: params.sumberLeads || 'relasi_langsung',
         campaignUtm: params.campaignUtm || null,
         catatanTransaksi: params.catatanTransaksi || null,
+        metaFbp: params.metaFbp || null,
+        metaFbc: params.metaFbc || null,
+        metaClientUserAgent: params.metaClientUserAgent || null,
+        metaSourceUrl: params.metaSourceUrl || null,
         createdAt: txnDate,
       })
       .returning();
@@ -488,6 +497,10 @@ export async function updateDonationWithDonor(params: {
       await setDonorLabels(oldDonation.donorId, params.labelIds);
     }
 
+    if (oldDonation.statusPembayaran !== 'lunas' && isLunas) {
+      await reportVerifiedDonationToMeta(params.donationId);
+    }
+
     return true;
   } catch (error) {
     console.error(`[DB] Error updating donation #${params.donationId}:`, error);
@@ -557,6 +570,10 @@ export async function verifyDonationStatus(
           })
           .where(eq(schema.donors.id, donation.donorId));
       }
+    }
+
+    if (prevStatus !== 'lunas' && status === 'lunas') {
+      await reportVerifiedDonationToMeta(donationId);
     }
 
     return true;
