@@ -23,7 +23,7 @@
     "@blossom-carousel/web": "^1.6.0",
     "@neondatabase/serverless": "^1.2.0",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
