@@ -19,6 +19,7 @@ const filterLeads = document.getElementById('filterLeads') as HTMLSelectElement 
 const filterProgram = document.getElementById('filterProgram') as HTMLSelectElement | null;
 const btnResetFilters = document.getElementById('btnResetFilters');
 const tableRows = document.querySelectorAll('.donation-row') as NodeListOf<HTMLTableRowElement>;
+void fetch('/api/admin/donatur/meta-retry', { method: 'POST' }).catch(() => {});
 const displayedRowsCount = document.getElementById('displayedRowsCount');
 
 // Checkbox & Bulk Actions

@@ -18,6 +18,16 @@ export const POST: APIRoute = async ({ request }) => {
     const jumlahPaket = Math.max(1, Number(formData.get('jumlahPaket')) || 1);
     const nominal = Number(formData.get('nominal')) || 0;
     const doaDonatur = String(formData.get('doaDonatur') || '').trim();
+    const metaFbp = String(formData.get('metaFbp') || '').trim().slice(0, 255);
+    const metaFbc = String(formData.get('metaFbc') || '').trim().slice(0, 255);
+    const referrer = request.headers.get('referer');
+    let metaSourceUrl: string | undefined;
+    if (referrer) {
+      try {
+        const source = new URL(referrer);
+        if (source.origin === new URL(request.url).origin) metaSourceUrl = `${source.origin}${source.pathname}`;
+      } catch { /* Ignore malformed referrer. */ }
+    }
     const file = formData.get('bukti');
 
     if (!namaLengkap) {
@@ -99,10 +109,21 @@ export const POST: APIRoute = async ({ request }) => {
       buktiTransferUrl,
       statusPembayaran: 'menunggu_verifikasi',
       sumberLeads: 'website_checkout',
+      metaFbp: /^fb\.1\.\d+\.\d+$/.test(metaFbp) ? metaFbp : undefined,
+      metaFbc: /^fb\.1\.\d+\..+$/.test(metaFbc) ? metaFbc : undefined,
+      metaUserAgent: request.headers.get('user-agent')?.slice(0, 1000),
+      metaSourceUrl,
       catatanTransaksi: paketNama
         ? `Checkout website: ${paketNama} x${jumlahPaket}`
         : 'Checkout website',
     });
+
+    if (!result) {
+      return new Response(JSON.stringify({ error: 'Gagal menyimpan transaksi donasi.' }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
 
     return new Response(
       JSON.stringify({

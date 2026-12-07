@@ -304,6 +304,10 @@ export async function createDonationWithDonor(params: {
   statusPembayaran?: string;
   sumberLeads?: string;
   campaignUtm?: string;
+  metaFbp?: string;
+  metaFbc?: string;
+  metaUserAgent?: string;
+  metaSourceUrl?: string;
   catatanTransaksi?: string;
   verifiedBy?: string;
   labelIds?: number[];
@@ -348,6 +352,10 @@ export async function createDonationWithDonor(params: {
         verifiedAt: isLunas ? new Date() : null,
         sumberLeads: params.sumberLeads || 'relasi_langsung',
         campaignUtm: params.campaignUtm || null,
+        metaFbp: params.metaFbp || null,
+        metaFbc: params.metaFbc || null,
+        metaUserAgent: params.metaUserAgent || null,
+        metaSourceUrl: params.metaSourceUrl || null,
         catatanTransaksi: params.catatanTransaksi || null,
         createdAt: txnDate,
       })

@@ -140,6 +140,10 @@ export const donations = pgTable('donations', {
   verifiedAt: timestamp('verified_at'),
   sumberLeads: varchar('sumber_leads', { length: 50 }).default('relasi_langsung').notNull(),
   campaignUtm: varchar('campaign_utm', { length: 150 }),
+  metaFbp: varchar('meta_fbp', { length: 255 }),
+  metaFbc: varchar('meta_fbc', { length: 255 }),
+  metaUserAgent: text('meta_user_agent'),
+  metaSourceUrl: text('meta_source_url'),
   catatanTransaksi: text('catatan_transaksi'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });

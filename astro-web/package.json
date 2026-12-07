@@ -10,7 +10,8 @@
     "build:pages": "CLOUDFLARE=true astro build && node scripts/prepare-pages.mjs",
     "deploy:pages": "pnpm run build:pages && wrangler pages deploy dist --project-name=wakaf-astro",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "db:migrate-meta": "tsx scripts/migrate-meta-donations.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

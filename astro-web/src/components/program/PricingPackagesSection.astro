@@ -2270,6 +2270,12 @@ function formatRelativeDate(date: Date | string): string {
       fd.append('nominal', String(totalNominal));
       fd.append('doaDonatur', doaDonatur);
       fd.append('bukti', file);
+      const browserCookies = Object.fromEntries(document.cookie.split('; ').filter(Boolean).map((part) => {
+        const split = part.indexOf('=');
+        return [part.slice(0, split), decodeURIComponent(part.slice(split + 1))];
+      }));
+      if (browserCookies._fbp) fd.append('metaFbp', browserCookies._fbp);
+      if (browserCookies._fbc) fd.append('metaFbc', browserCookies._fbc);
 
       if (submitBtn) {
         submitBtn.disabled = true;

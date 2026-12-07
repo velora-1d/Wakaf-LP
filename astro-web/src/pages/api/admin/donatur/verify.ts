@@ -3,6 +3,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { verifyDonationStatus } from '../../../../lib/db';
 import { verifySessionToken } from '../../../../lib/auth';
+import { dispatchPendingMetaDonation } from '../../../../lib/meta-donations';
 
 export const POST: APIRoute = async ({ request, cookies }) => {
   const sessionCookie = cookies.get('gvf_admin_session')?.value;
@@ -40,6 +41,8 @@ export const POST: APIRoute = async ({ request, cookies }) => {
         headers: { 'Content-Type': 'application/json' },
       });
     }
+
+    if (status === 'lunas') await dispatchPendingMetaDonation();
 
     return new Response(JSON.stringify({
       success: true,
