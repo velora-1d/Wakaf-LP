@@ -29,14 +29,13 @@ export async function updateRolePermissions(
   permissions: string[]
 ): Promise<schema.RoleDefinition | null> {
   try {
-    const updated = await db
+    await db
       .update(schema.roleDefinitions)
       .set({
         permissions,
         updatedAt: new Date(),
       })
-      .where(eq(schema.roleDefinitions.roleKey, roleKey))
-      .returning();
+      .where(eq(schema.roleDefinitions.roleKey, roleKey));
 
     // Juga update semua admin users yang memiliki role ini jika user tidak memiliki custom override
     await db
@@ -47,7 +46,13 @@ export async function updateRolePermissions(
       })
       .where(eq(schema.adminUsers.role, roleKey));
 
-    return updated[0] || null;
+    const [updated] = await db
+      .select()
+      .from(schema.roleDefinitions)
+      .where(eq(schema.roleDefinitions.roleKey, roleKey))
+      .limit(1);
+
+    return updated || null;
   } catch (error) {
     console.error(`[DB] Error updating role permissions for ${roleKey}:`, error);
     return null;
@@ -67,13 +72,18 @@ export async function updateUserPermissions(
     if (role) {
       data.role = role;
     }
-    const updated = await db
+    await db
       .update(schema.adminUsers)
       .set(data)
-      .where(eq(schema.adminUsers.id, userId))
-      .returning();
+      .where(eq(schema.adminUsers.id, userId));
 
-    return updated[0] || null;
+    const [updated] = await db
+      .select()
+      .from(schema.adminUsers)
+      .where(eq(schema.adminUsers.id, userId))
+      .limit(1);
+
+    return updated || null;
   } catch (error) {
     console.error(`[DB] Error updating user permissions for id ${userId}:`, error);
     return null;
@@ -114,7 +124,7 @@ export async function createAdminUser(params: {
     }
 
     const passwordHash = bcrypt.hashSync(params.password, 10);
-    const inserted = await db
+    const [insertRes] = await db
       .insert(schema.adminUsers)
       .values({
         username: cleanUsername,
@@ -124,10 +134,15 @@ export async function createAdminUser(params: {
         permissions,
         createdAt: new Date(),
         updatedAt: new Date(),
-      })
-      .returning();
+      });
 
-    return { success: true, user: inserted[0] };
+    const [inserted] = await db
+      .select()
+      .from(schema.adminUsers)
+      .where(eq(schema.adminUsers.id, insertRes.insertId))
+      .limit(1);
+
+    return { success: true, user: inserted };
   } catch (error: any) {
     console.error('[DB] Error creating admin user:', error);
     return { success: false, error: error.message || 'Gagal menambahkan akun admin.' };
@@ -186,13 +201,18 @@ export async function updateAdminUser(params: {
       updateData.permissions = params.permissions;
     }
 
-    const updated = await db
+    await db
       .update(schema.adminUsers)
       .set(updateData)
-      .where(eq(schema.adminUsers.id, params.id))
-      .returning();
+      .where(eq(schema.adminUsers.id, params.id));
 
-    return { success: true, user: updated[0] };
+    const [updated] = await db
+      .select()
+      .from(schema.adminUsers)
+      .where(eq(schema.adminUsers.id, params.id))
+      .limit(1);
+
+    return { success: true, user: updated };
   } catch (error: any) {
     console.error('[DB] Error updating admin user:', error);
     return { success: false, error: error.message || 'Gagal memperbarui akun admin.' };

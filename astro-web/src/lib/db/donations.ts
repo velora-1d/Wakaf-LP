@@ -158,8 +158,8 @@ export async function getVerifiedDonationSum(
     const rows = await db
       .select({
         totalNominal: sql<string>`COALESCE(SUM(${schema.donations.nominalTotal}), 0)`,
-        totalTransaksi: sql<number>`COUNT(*)::int`,
-        totalDonors: sql<number>`COUNT(DISTINCT ${schema.donations.donorId})::int`,
+        totalTransaksi: sql<number>`CAST(COUNT(*) AS SIGNED)`,
+        totalDonors: sql<number>`CAST(COUNT(DISTINCT ${schema.donations.donorId}) AS SIGNED)`,
       })
       .from(schema.donations)
       .where(and(...conditions));
@@ -260,7 +260,7 @@ export async function findOrCreateDonor(data: {
       return existing[0];
     }
 
-    const inserted = await db
+    const [insertRes] = await db
       .insert(schema.donors)
       .values({
         namaLengkap: data.namaLengkap,
@@ -274,10 +274,15 @@ export async function findOrCreateDonor(data: {
         frekuensiDonasi: 0,
         createdAt: new Date(),
         updatedAt: new Date(),
-      })
-      .returning();
+      });
 
-    return inserted[0] || null;
+    const [inserted] = await db
+      .select()
+      .from(schema.donors)
+      .where(eq(schema.donors.id, insertRes.insertId))
+      .limit(1);
+
+    return inserted || null;
   } catch (error) {
     console.error('[DB] Error finding or creating donor:', error);
     return null;
@@ -333,7 +338,7 @@ export async function createDonationWithDonor(params: {
     const nominalTotal = params.nominal + kodeUnik;
     const isLunas = params.statusPembayaran === 'lunas';
 
-    const insertedDonation = await db
+    const [donationInsertRes] = await db
       .insert(schema.donations)
       .values({
         kodeTransaksi: finalKodeTransaksi,
@@ -358,8 +363,13 @@ export async function createDonationWithDonor(params: {
         metaSourceUrl: params.metaSourceUrl || null,
         catatanTransaksi: params.catatanTransaksi || null,
         createdAt: txnDate,
-      })
-      .returning();
+      });
+
+    const [insertedDonation] = await db
+      .select()
+      .from(schema.donations)
+      .where(eq(schema.donations.id, donationInsertRes.insertId))
+      .limit(1);
 
     if (isLunas) {
       await db
@@ -376,7 +386,7 @@ export async function createDonationWithDonor(params: {
       await setDonorLabels(donor.id, params.labelIds);
     }
 
-    return insertedDonation[0] || null;
+    return insertedDonation || null;
   } catch (error) {
     console.error('[DB] Error creating donation with donor:', error);
     return null;

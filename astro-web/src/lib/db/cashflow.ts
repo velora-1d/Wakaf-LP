@@ -103,7 +103,7 @@ export async function createCashAllocation(data: {
     const randCode = Math.floor(1000 + Math.random() * 9000);
     const kodeTransaksi = `${prefix}-${yearMonth}-${randCode}`;
 
-    const inserted = await db
+    const [result] = await db
       .insert(schema.cashAllocations)
       .values({
         kodeTransaksi,
@@ -117,10 +117,14 @@ export async function createCashAllocation(data: {
         tanggalTransaksi: data.tanggalTransaksi || new Date(),
         createdAt: new Date(),
         updatedAt: new Date(),
-      })
-      .returning();
+      });
 
-    return inserted[0] || null;
+    const [inserted] = await db
+      .select()
+      .from(schema.cashAllocations)
+      .where(eq(schema.cashAllocations.id, result.insertId))
+      .limit(1);
+    return inserted || null;
   } catch (error) {
     console.error('[DB] Error creating cash allocation:', error);
     return null;
@@ -144,16 +148,20 @@ export async function updateCashAllocation(
   }
 ): Promise<schema.CashAllocation | null> {
   try {
-    const updated = await db
+    await db
       .update(schema.cashAllocations)
       .set({
         ...data,
         updatedAt: new Date(),
       })
-      .where(eq(schema.cashAllocations.id, id))
-      .returning();
+      .where(eq(schema.cashAllocations.id, id));
 
-    return updated[0] || null;
+    const [updated] = await db
+      .select()
+      .from(schema.cashAllocations)
+      .where(eq(schema.cashAllocations.id, id))
+      .limit(1);
+    return updated || null;
   } catch (error) {
     console.error('[DB] Error updating cash allocation:', error);
     return null;
@@ -165,8 +173,8 @@ export async function updateCashAllocation(
  */
 export async function deleteCashAllocation(id: number): Promise<boolean> {
   try {
-    const res = await db.delete(schema.cashAllocations).where(eq(schema.cashAllocations.id, id)).returning();
-    return res.length > 0;
+    const [res] = await db.delete(schema.cashAllocations).where(eq(schema.cashAllocations.id, id));
+    return res.affectedRows > 0;
   } catch (error) {
     console.error('[DB] Error deleting cash allocation:', error);
     return false;

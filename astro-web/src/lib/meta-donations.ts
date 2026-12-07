@@ -1,4 +1,4 @@
-import { client } from './db/client';
+import { pool } from './db/client';
 
 type PendingEvent = {
   id: number;
@@ -33,27 +33,37 @@ export async function dispatchPendingMetaDonation(): Promise<void> {
 
   let event: PendingEvent | undefined;
   try {
-    const rows = await client`
-      WITH next_event AS (
-        SELECT id FROM meta_donation_events
-        WHERE (status = 'pending'
-           OR (status = 'sending' AND claimed_at < now() - interval '5 minutes'))
-          AND EXISTS (SELECT 1 FROM donations d WHERE d.id = meta_donation_events.donation_id AND d.status_pembayaran = 'lunas')
-        ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED
-      ), claimed AS (
-        UPDATE meta_donation_events e
-        SET status = 'sending', attempts = attempts + 1, claimed_at = now()
-        FROM next_event WHERE e.id = next_event.id
-        RETURNING e.*
-      )
-      SELECT c.id, c.event_id, c.event_time, c.value, d.sumber_leads,
-             d.meta_fbp, d.meta_fbc, d.meta_user_agent, d.meta_source_url,
-             donor.no_whatsapp, donor.email
-      FROM claimed c
-      JOIN donations d ON d.id = c.donation_id
-      JOIN donors donor ON donor.id = d.donor_id
-    `;
-    event = rows[0] as PendingEvent | undefined;
+    const conn = await pool.getConnection();
+    try {
+      await conn.beginTransaction();
+      const [rows] = await conn.query<any[]>(`
+        SELECT e.id, e.event_id, e.event_time, e.value, d.sumber_leads,
+               d.meta_fbp, d.meta_fbc, d.meta_user_agent, d.meta_source_url,
+               donor.no_whatsapp, donor.email
+        FROM meta_donation_events e
+        JOIN donations d ON d.id = e.donation_id
+        JOIN donors donor ON donor.id = d.donor_id
+        WHERE (e.status = 'pending'
+           OR (e.status = 'sending' AND e.claimed_at < NOW() - INTERVAL 5 MINUTE))
+          AND d.status_pembayaran = 'lunas'
+        ORDER BY e.id
+        LIMIT 1
+        FOR UPDATE SKIP LOCKED
+      `);
+      event = rows[0] as PendingEvent | undefined;
+      if (event) {
+        await conn.query(
+          `UPDATE meta_donation_events SET status = 'sending', attempts = attempts + 1, claimed_at = NOW() WHERE id = ?`,
+          [event.id]
+        );
+      }
+      await conn.commit();
+    } catch (txErr) {
+      await conn.rollback();
+      throw txErr;
+    } finally {
+      conn.release();
+    }
     if (!event) return;
 
     const phone = normalizePhone(event.no_whatsapp);
@@ -87,12 +97,18 @@ export async function dispatchPendingMetaDonation(): Promise<void> {
     if (!response.ok || result.events_received !== 1) {
       throw new Error(result.error?.message || `Meta rejected event (${response.status})`);
     }
-    await client`UPDATE meta_donation_events SET status = 'sent', sent_at = now(), last_error = NULL WHERE id = ${event.id}`;
+    await pool.query(
+      `UPDATE meta_donation_events SET status = 'sent', sent_at = NOW(), last_error = NULL WHERE id = ?`,
+      [event.id]
+    );
   } catch (error) {
     if (event) {
       const message = error instanceof Error ? error.message.slice(0, 500) : 'Unknown Meta API error';
       try {
-        await client`UPDATE meta_donation_events SET status = 'pending', last_error = ${message} WHERE id = ${event.id}`;
+        await pool.query(
+          `UPDATE meta_donation_events SET status = 'pending', last_error = ? WHERE id = ?`,
+          [message, event.id]
+        );
       } catch (dbError) {
         console.error('[Meta CAPI] Failed to release event claim:', dbError);
       }

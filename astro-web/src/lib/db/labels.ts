@@ -19,7 +19,7 @@ export async function getAllLabels(): Promise<LabelWithCount[]> {
     const counts = await db
       .select({
         labelId: schema.donorLabels.labelId,
-        count: sql<number>`count(*)::int`,
+        count: sql<number>`CAST(COUNT(*) AS SIGNED)`,
       })
       .from(schema.donorLabels)
       .groupBy(schema.donorLabels.labelId);
@@ -43,16 +43,20 @@ export async function createLabel(data: {
   deskripsi?: string;
 }): Promise<schema.Label | null> {
   try {
-    const inserted = await db
+    const [result] = await db
       .insert(schema.labels)
       .values({
         nama: data.nama.trim(),
         warna: (data.warna || 'blue').trim().toLowerCase(),
         deskripsi: data.deskripsi?.trim() || null,
         updatedAt: new Date(),
-      })
-      .returning();
-    return inserted[0] || null;
+      });
+    const [inserted] = await db
+      .select()
+      .from(schema.labels)
+      .where(eq(schema.labels.id, result.insertId))
+      .limit(1);
+    return inserted || null;
   } catch (error) {
     console.error('[DB] Error creating label:', error);
     return null;

@@ -1,26 +1,26 @@
-import { pgTable, serial, varchar, text, boolean, integer, bigint, jsonb, timestamp } from 'drizzle-orm/pg-core';
+import { mysqlTable, int, varchar, text, boolean, bigint, json, timestamp } from 'drizzle-orm/mysql-core';
 
-export const adminUsers = pgTable('admin_users', {
-  id: serial('id').primaryKey(),
+export const adminUsers = mysqlTable('admin_users', {
+  id: int('id').autoincrement().primaryKey(),
   username: varchar('username', { length: 100 }).notNull().unique(),
   passwordHash: text('password_hash').notNull(),
   name: varchar('name', { length: 255 }).default('Administrator GVF'),
   role: varchar('role', { length: 50 }).default('superadmin').notNull(),
-  permissions: jsonb('permissions').$type<string[]>(),
+  permissions: json('permissions').$type<string[]>(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 
-export const roleDefinitions = pgTable('role_definitions', {
+export const roleDefinitions = mysqlTable('role_definitions', {
   roleKey: varchar('role_key', { length: 50 }).primaryKey(),
   roleName: varchar('role_name', { length: 100 }).notNull(),
   description: text('description'),
-  permissions: jsonb('permissions').$type<string[]>().notNull(),
+  permissions: json('permissions').$type<string[]>().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 
-export const pages = pgTable('pages', {
-  id: serial('id').primaryKey(),
+export const pages = mysqlTable('pages', {
+  id: int('id').autoincrement().primaryKey(),
   slug: varchar('slug', { length: 100 }).notNull().unique(),
   title: varchar('title', { length: 255 }).notNull(),
   description: text('description'),
@@ -28,28 +28,28 @@ export const pages = pgTable('pages', {
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 
-export const pageSections = pgTable('page_sections', {
-  id: serial('id').primaryKey(),
+export const pageSections = mysqlTable('page_sections', {
+  id: int('id').autoincrement().primaryKey(),
   pageSlug: varchar('page_slug', { length: 100 }).notNull(),
   sectionKey: varchar('section_key', { length: 100 }).notNull(),
   title: varchar('title', { length: 255 }).notNull(),
   isEnabled: boolean('is_enabled').default(true).notNull(),
-  sortOrder: integer('sort_order').default(0).notNull(),
-  content: jsonb('content').notNull(),
+  sortOrder: int('sort_order').default(0).notNull(),
+  content: json('content').notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 
-export const mediaAssets = pgTable('media_assets', {
-  id: serial('id').primaryKey(),
+export const mediaAssets = mysqlTable('media_assets', {
+  id: int('id').autoincrement().primaryKey(),
   filename: varchar('filename', { length: 255 }).notNull(),
   url: text('url').notNull(),
   mimeType: varchar('mime_type', { length: 100 }),
-  fileSize: integer('file_size'),
+  fileSize: int('file_size'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
 
-export const newsArticles = pgTable('news_articles', {
-  id: serial('id').primaryKey(),
+export const newsArticles = mysqlTable('news_articles', {
+  id: int('id').autoincrement().primaryKey(),
   slug: varchar('slug', { length: 150 }).notNull().unique(),
   title: varchar('title', { length: 255 }).notNull(),
   category: varchar('category', { length: 50 }).notNull(),
@@ -71,15 +71,15 @@ export interface ReportGalleryImage {
   caption?: string;
 }
 
-export const transparencyReports = pgTable('transparency_reports', {
-  id: serial('id').primaryKey(),
+export const transparencyReports = mysqlTable('transparency_reports', {
+  id: int('id').autoincrement().primaryKey(),
   title: varchar('title', { length: 255 }).notNull(),
   periodLabel: varchar('period_label', { length: 100 }).notNull(),
   programScope: varchar('program_scope', { length: 50 }).default('all').notNull(),
   summary: text('summary').notNull(),
   fileUrl: text('file_url').notNull(),
-  fileSize: integer('file_size'),
-  galleryImages: jsonb('gallery_images').$type<ReportGalleryImage[]>().default([]).notNull(),
+  fileSize: int('file_size'),
+  galleryImages: json('gallery_images').$type<ReportGalleryImage[]>().$defaultFn(() => []).notNull(),
   isPublished: boolean('is_published').default(true).notNull(),
   publishedAt: varchar('published_at', { length: 50 }).notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
@@ -107,8 +107,8 @@ export type NewNewsArticle = typeof newsArticles.$inferInsert;
 export type TransparencyReport = typeof transparencyReports.$inferSelect;
 export type NewTransparencyReport = typeof transparencyReports.$inferInsert;
 
-export const donors = pgTable('donors', {
-  id: serial('id').primaryKey(),
+export const donors = mysqlTable('donors', {
+  id: int('id').autoincrement().primaryKey(),
   namaLengkap: varchar('nama_lengkap', { length: 255 }).notNull(),
   namaTampilan: varchar('nama_tampilan', { length: 255 }).default('Hamba Allah'),
   tipeDonatur: varchar('tipe_donatur', { length: 50 }).default('individu').notNull(),
@@ -116,19 +116,19 @@ export const donors = pgTable('donors', {
   email: varchar('email', { length: 150 }),
   kotaDomisili: varchar('kota_domisili', { length: 100 }),
   totalDonasiAkumulasi: bigint('total_donasi_akumulasi', { mode: 'number' }).default(0),
-  frekuensiDonasi: integer('frekuensi_donasi').default(0),
+  frekuensiDonasi: int('frekuensi_donasi').default(0),
   catatanAdmin: text('catatan_admin'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 
-export const donations = pgTable('donations', {
-  id: serial('id').primaryKey(),
+export const donations = mysqlTable('donations', {
+  id: int('id').autoincrement().primaryKey(),
   kodeTransaksi: varchar('kode_transaksi', { length: 50 }).notNull().unique(),
-  donorId: integer('donor_id').references(() => donors.id).notNull(),
+  donorId: int('donor_id').references(() => donors.id).notNull(),
   programTujuan: varchar('program_tujuan', { length: 100 }).notNull(),
   nominal: bigint('nominal', { mode: 'number' }).notNull(),
-  kodeUnik: integer('kode_unik').default(0),
+  kodeUnik: int('kode_unik').default(0),
   nominalTotal: bigint('nominal_total', { mode: 'number' }).notNull(),
   akadPeruntukan: varchar('akad_peruntukan', { length: 100 }).default('Wakaf Muabbad (Abadi)'),
   atasNamaNiat: varchar('atas_nama_niat', { length: 255 }),
@@ -154,13 +154,13 @@ export type NewDonor = typeof donors.$inferInsert;
 export type Donation = typeof donations.$inferSelect;
 export type NewDonation = typeof donations.$inferInsert;
 
-export const cashAllocations = pgTable('cash_allocations', {
-  id: serial('id').primaryKey(),
+export const cashAllocations = mysqlTable('cash_allocations', {
+  id: int('id').autoincrement().primaryKey(),
   kodeTransaksi: varchar('kode_transaksi', { length: 50 }).notNull().unique(),
-  program: varchar('program', { length: 30 }).notNull(), // 'wakaf', 'infaq', 'sedekah', 'zakat'
+  program: varchar('program', { length: 30 }).notNull(),
   posAnggaran: varchar('pos_anggaran', { length: 100 }).notNull(),
   uraian: text('uraian').notNull(),
-  jenisTransaksi: varchar('jenis_transaksi', { length: 20 }).notNull(), // 'debit' | 'kredit'
+  jenisTransaksi: varchar('jenis_transaksi', { length: 20 }).notNull(),
   nominal: bigint('nominal', { mode: 'number' }).notNull(),
   buktiNotaUrl: text('bukti_nota_url'),
   pic: varchar('pic', { length: 100 }).default('Amil Lapangan GVF'),
@@ -172,8 +172,8 @@ export const cashAllocations = pgTable('cash_allocations', {
 export type CashAllocation = typeof cashAllocations.$inferSelect;
 export type NewCashAllocation = typeof cashAllocations.$inferInsert;
 
-export const labels = pgTable('labels', {
-  id: serial('id').primaryKey(),
+export const labels = mysqlTable('labels', {
+  id: int('id').autoincrement().primaryKey(),
   nama: varchar('nama', { length: 100 }).notNull().unique(),
   warna: varchar('warna', { length: 30 }).default('blue').notNull(),
   deskripsi: text('deskripsi'),
@@ -181,12 +181,27 @@ export const labels = pgTable('labels', {
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 
-export const donorLabels = pgTable('donor_labels', {
-  donorId: integer('donor_id').references(() => donors.id, { onDelete: 'cascade' }).notNull(),
-  labelId: integer('label_id').references(() => labels.id, { onDelete: 'cascade' }).notNull(),
+export const donorLabels = mysqlTable('donor_labels', {
+  donorId: int('donor_id').references(() => donors.id, { onDelete: 'cascade' }).notNull(),
+  labelId: int('label_id').references(() => labels.id, { onDelete: 'cascade' }).notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
+export const metaDonationEvents = mysqlTable('meta_donation_events', {
+  id: int('id').autoincrement().primaryKey(),
+  donationId: int('donation_id').notNull().unique(),
+  eventId: varchar('event_id', { length: 100 }).notNull().unique(),
+  eventTime: timestamp('event_time').notNull(),
+  value: bigint('value', { mode: 'number' }).notNull(),
+  status: varchar('status', { length: 20 }).default('pending').notNull(),
+  attempts: int('attempts').default(0).notNull(),
+  claimedAt: timestamp('claimed_at'),
+  sentAt: timestamp('sent_at'),
+  lastError: text('last_error'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
 
 export type Label = typeof labels.$inferSelect;
 export type NewLabel = typeof labels.$inferInsert;
 export type DonorLabel = typeof donorLabels.$inferSelect;
+export type MetaDonationEvent = typeof metaDonationEvents.$inferSelect;

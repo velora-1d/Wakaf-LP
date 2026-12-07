@@ -35,11 +35,15 @@ export async function createTransparencyReport(
   data: schema.NewTransparencyReport
 ): Promise<schema.TransparencyReport | null> {
   try {
-    const inserted = await db
+    const [result] = await db
       .insert(schema.transparencyReports)
-      .values({ ...data, updatedAt: new Date() })
-      .returning();
-    return inserted[0] || null;
+      .values({ ...data, updatedAt: new Date() });
+    const [inserted] = await db
+      .select()
+      .from(schema.transparencyReports)
+      .where(eq(schema.transparencyReports.id, result.insertId))
+      .limit(1);
+    return inserted || null;
   } catch (error) {
     console.error('[DB] Error creating transparency report:', error);
     return null;

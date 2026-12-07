@@ -33,6 +33,7 @@
     "lucide-react": "^1.60.0",
     "minio": "^8.0.7",
     "motion": "^14.1.0",
+    "mysql2": "^3.26.1",
     "postgres": "^3.4.9",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

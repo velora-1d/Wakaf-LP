@@ -62,11 +62,15 @@ export async function getNewsArticleBySlug(slug: string): Promise<schema.NewsArt
 
 export async function createNewsArticle(data: schema.NewNewsArticle): Promise<schema.NewsArticle | null> {
   try {
-    const inserted = await db
+    const [result] = await db
       .insert(schema.newsArticles)
-      .values({ ...data, updatedAt: new Date() })
-      .returning();
-    return inserted[0] || null;
+      .values({ ...data, updatedAt: new Date() });
+    const [inserted] = await db
+      .select()
+      .from(schema.newsArticles)
+      .where(eq(schema.newsArticles.id, result.insertId))
+      .limit(1);
+    return inserted || null;
   } catch (error) {
     console.error('[DB] Error creating news article:', error);
     return null;
