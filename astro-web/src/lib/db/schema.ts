@@ -1,4 +1,27 @@
 import { mysqlTable, int, varchar, text, boolean, bigint, json, timestamp } from 'drizzle-orm/mysql-core';
+import type { CheckoutSnapshot } from '../checkout';
+
+export const checkoutPayments = mysqlTable('checkout_payments', {
+  tokenHash: varchar('token_hash', { length: 64 }).primaryKey(),
+  orderId: varchar('order_id', { length: 80 }).notNull().unique(),
+  projectId: varchar('project_id', { length: 100 }).notNull(),
+  redirectUrl: text('redirect_url'),
+  status: varchar('status', { length: 30 }).default('pending').notNull(),
+  checkedAt: timestamp('checked_at'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
+export const checkoutSessions = mysqlTable('checkout_sessions', {
+  tokenHash: varchar('token_hash', { length: 64 }).primaryKey(),
+  requestHash: varchar('request_hash', { length: 64 }).notNull(),
+  donationId: int('donation_id').unique(),
+  snapshot: json('snapshot').$type<CheckoutSnapshot>().notNull(),
+  attribution: json('attribution').$type<Record<string, string>>().notNull(),
+  proofKey: text('proof_key'),
+  proofMime: varchar('proof_mime', { length: 50 }),
+  correctionReason: varchar('correction_reason', { length: 500 }),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
 
 export const adminUsers = mysqlTable('admin_users', {
   id: int('id').autoincrement().primaryKey(),

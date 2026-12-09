@@ -11,7 +11,10 @@
     "deploy:pages": "pnpm run build:pages && wrangler pages deploy dist --project-name=wakaf-astro",
     "preview": "astro preview",
     "check": "astro check",
-    "db:migrate-meta": "tsx scripts/migrate-meta-donations.ts"
+    "db:migrate-meta": "tsx scripts/migrate-meta-donations.ts",
+    "db:migrate-checkout": "node --import tsx scripts/migrate-checkouts.ts",
+    "test:checkout": "node --import tsx tests/checkout.test.ts",
+    "test:checkout:integration": "node --import tsx --test tests/checkout.integration.test.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

@@ -5,14 +5,21 @@ import { drizzle } from 'drizzle-orm/mysql2';
 import mysql from 'mysql2/promise';
 import * as schema from './schema';
 
+function getEnv(key: string): string | undefined {
+  const metaEnv = typeof import.meta !== 'undefined' ? (import.meta as { env?: Record<string, string | undefined> }).env : undefined;
+  return process.env[key] || metaEnv?.[key];
+}
+
 function buildConnectionUri(): string {
-  if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
-  if (process.env.MYSQL_URL) return process.env.MYSQL_URL;
-  const host = process.env.DB_HOST || '127.0.0.1';
-  const port = process.env.DB_PORT || '3306';
-  const user = encodeURIComponent(process.env.DB_USER || '');
-  const password = encodeURIComponent(process.env.DB_PASSWORD || '');
-  const database = process.env.DB_NAME || '';
+  const databaseUrl = getEnv('DATABASE_URL');
+  if (databaseUrl) return databaseUrl;
+  const mysqlUrl = getEnv('MYSQL_URL');
+  if (mysqlUrl) return mysqlUrl;
+  const host = getEnv('DB_HOST') || '127.0.0.1';
+  const port = getEnv('DB_PORT') || '3306';
+  const user = encodeURIComponent(getEnv('DB_USER') || '');
+  const password = encodeURIComponent(getEnv('DB_PASSWORD') || '');
+  const database = getEnv('DB_NAME') || '';
   return `mysql://${user}:${password}@${host}:${port}/${database}`;
 }
 
