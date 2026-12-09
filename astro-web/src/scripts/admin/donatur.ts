@@ -909,6 +909,10 @@ document.querySelectorAll('.btn-view-proof').forEach((btn) => {
     const url = btn.getAttribute('data-proof-url');
     const kode = btn.getAttribute('data-kode');
     if (!url) return;
+    if (/\.pdf(?:$|\?)/i.test(url)) {
+      window.open(url, '_blank', 'noopener');
+      return;
+    }
 
     if (proofImageElement) proofImageElement.src = url;
     if (proofCodeBadge) proofCodeBadge.textContent = kode || '';

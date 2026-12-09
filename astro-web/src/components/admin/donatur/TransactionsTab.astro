@@ -262,6 +262,7 @@ const totalPendingNominal = pendingDonations.reduce((acc, d) => acc + (Number(d.
 
                   <td class="px-4 py-3.5 whitespace-nowrap text-right align-top">
                     <div class="inline-flex items-center gap-2">
+                      {d.kodeTransaksi.startsWith('GVF-C-') && <button type="button" class="h-11 px-3 border border-rose-200 rounded-md text-xs text-rose-700" data-checkout-correction={d.id}>Minta perbaikan bukti</button>}
                       <button
                         type="button"
                         class="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-semibold shadow-2xs cursor-pointer transition-colors"
@@ -384,3 +385,4 @@ const totalPendingNominal = pendingDonations.reduce((acc, d) => acc + (Number(d.
     </div>
   </div>
 </div>
+<script>import '../../../scripts/checkout-correction';</script>

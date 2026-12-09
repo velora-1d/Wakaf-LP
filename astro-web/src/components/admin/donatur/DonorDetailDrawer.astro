@@ -336,6 +336,7 @@ const { allLabels = [], labelColorMap = {} } = Astro.props;
               </label>
               <select id="inputMetodePembayaran" class="h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-950 cursor-pointer">
                 <option value="BSI Transfer">Bank Syariah Indonesia (BSI)</option>
+                <option value="VeraPay">VeraPay (Otomatis)</option>
                 <option value="Muamalat">Bank Muamalat</option>
                 <option value="BCA">Bank BCA</option>
                 <option value="Bank Mandiri">Bank Mandiri</option>
@@ -351,6 +352,8 @@ const { allLabels = [], labelColorMap = {} } = Astro.props;
               <select id="inputStatusPembayaran" class="h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-950 cursor-pointer">
                 <option value="lunas">Lunas (Langsung Diverifikasi)</option>
                 <option value="menunggu_verifikasi">Menunggu Verifikasi Mutasi</option>
+                <option value="menunggu_pembayaran">Menunggu Pembayaran</option>
+                <option value="perlu_perbaikan">Bukti Perlu Perbaikan</option>
                 <option value="dibatalkan">Dibatalkan</option>
               </select>
             </div>

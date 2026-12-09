@@ -125,6 +125,9 @@ const {
           <option value="all">Semua Status</option>
           <option value="lunas">Lunas (Verified)</option>
           <option value="menunggu_verifikasi">Menunggu Verifikasi</option>
+          <option value="menunggu_pembayaran">Menunggu Pembayaran</option>
+          <option value="perlu_perbaikan">Bukti Perlu Perbaikan</option>
+          <option value="kedaluwarsa">Tagihan Kedaluwarsa</option>
           <option value="dibatalkan">Dibatalkan</option>
         </select>
 
@@ -429,6 +432,9 @@ const {
 
                   <!-- Status -->
                   <td class="px-3 py-3 whitespace-nowrap">
+                    {d.statusPembayaran === 'menunggu_pembayaran' && <span class="text-xs font-semibold text-slate-700">Menunggu pembayaran</span>}
+                    {d.statusPembayaran === 'perlu_perbaikan' && <span class="text-xs font-semibold text-rose-700">Bukti perlu perbaikan</span>}
+                    {d.statusPembayaran === 'kedaluwarsa' && <span class="text-xs font-semibold text-slate-700">Tagihan kedaluwarsa</span>}
                     {d.statusPembayaran === 'lunas' && (
                       <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -481,7 +487,7 @@ const {
                             <polyline points="20 6 9 17 4 12"></polyline>
                           </svg>
                         </button>
-                      ) : (
+                      ) : !['menunggu_pembayaran', 'perlu_perbaikan'].includes(d.statusPembayaran) ? (
                         <button
                           type="button"
                           class="h-7 w-7 rounded bg-amber-50 border border-amber-200 text-amber-700 hover:bg-amber-600 hover:text-white transition-colors inline-flex items-center justify-center cursor-pointer shadow-2xs"
@@ -494,7 +500,7 @@ const {
                             <line x1="12" y1="8" x2="12" y2="12"></line>
                           </svg>
                         </button>
-                      )}
+                      ) : null}
 
                       <!-- Edit Transaksi & Profil Donatur -->
                       <button
