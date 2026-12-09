@@ -1,0 +1,48 @@
+---
+import CheckoutLayout from '../../layouts/CheckoutLayout.astro';
+---
+<CheckoutLayout title="Pembayaran donasi">
+  <h1 id="payment-heading">Instruksi pembayaran</h1>
+  <p id="payment-message" class="checkout-status" role="status">Memuat transaksi Anda…</p>
+  <p id="payment-error" class="checkout-error" role="alert" hidden></p>
+  <button type="button" id="payment-retry" class="checkout-secondary" hidden>Coba muat kembali</button>
+  <section id="payment-details" class="checkout-panel" hidden>
+    <h2>Ringkasan donasi</h2>
+    <dl class="checkout-details">
+      <div><dt>Kode transaksi</dt><dd id="payment-code"></dd></div>
+      <div><dt>Program</dt><dd id="payment-program"></dd></div>
+      <div><dt>Peruntukan</dt><dd id="payment-purpose"></dd></div>
+      <div><dt>Pilihan</dt><dd id="payment-mode"></dd></div>
+      <div><dt>Total transfer</dt><dd id="payment-amount"></dd></div>
+    </dl>
+    <button id="payment-link" class="checkout-secondary" type="button" style="margin-top:20px">Salin tautan pembayaran</button>
+    <p class="muted">Simpan tautan ini untuk kembali setelah transfer. Tautan bersifat pribadi; jangan dibagikan.</p>
+  </section>
+  <section id="payment-automatic" class="checkout-panel" hidden>
+    <h2>Pembayaran otomatis</h2>
+    <p>Status donasi diperbarui setelah pembayaran terkonfirmasi melalui VeraPay. Anda tidak perlu mengunggah bukti transfer.</p>
+    <a id="payment-automatic-link" class="checkout-primary" href="#" target="_blank" rel="noopener noreferrer">Bayar melalui VeraPay</a>
+    <p class="muted">Halaman pembayaran dibuka di tab baru. Kembali ke halaman ini untuk melihat status donasi.</p>
+  </section>
+  <section id="payment-bank" class="checkout-panel" hidden>
+    <h2>1. Transfer ke rekening resmi</h2>
+    <p id="payment-bank-name"></p><p class="checkout-account" id="payment-account"></p><p id="payment-owner"></p>
+    <button id="payment-copy" class="checkout-secondary" type="button">Salin nomor rekening</button>
+    <p class="muted">Periksa nama penerima dan nominal pada aplikasi bank sebelum membayar. Jangan melakukan transfer ulang jika Anda sudah membayar.</p>
+  </section>
+  <form id="payment-proof" class="checkout-panel" hidden>
+    <h2>2. Unggah bukti transfer</h2>
+    <div class="checkout-field"><label for="payment-file">Bukti transfer</label><input id="payment-file" name="bukti" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required /><small>JPG, PNG, WEBP, atau PDF. Maksimal 15MB. Unggah cukup sekali melalui halaman ini.</small></div>
+    <button id="payment-upload" class="checkout-primary" type="submit">Kirim bukti transfer</button>
+  </form>
+  <form id="payment-preferences" class="checkout-panel" hidden>
+    <h2>Doa atau harapan (opsional)</h2>
+    <div class="checkout-field"><label for="payment-public-name">Nama tampilan di daftar donatur (opsional)</label><input id="payment-public-name" maxlength="150" placeholder="Hamba Allah" /><small>Kosongkan untuk tampil sebagai Hamba Allah.</small></div>
+    <div class="checkout-field"><label for="payment-prayer">Tuliskan doa Anda</label><textarea id="payment-prayer" maxlength="1000" rows="3"></textarea></div>
+    <button class="checkout-secondary" type="submit">Simpan doa</button><p id="payment-prayer-status" role="status"></p>
+  </form>
+  <button id="payment-refresh" class="checkout-secondary" type="button" style="margin-top:20px" hidden>Periksa status pembayaran</button>
+  <p><a href="/kontribusi">Kembali ke program GVF</a></p>
+  <noscript><p>Aktifkan JavaScript untuk melihat instruksi pembayaran.</p></noscript>
+</CheckoutLayout>
+<script>import '../../scripts/payment';</script>

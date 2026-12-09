@@ -4,12 +4,15 @@
 // Menggunakan Vanilla Scoped CSS murni untuk menjamin render 100% akurat dan responsif
 import type { ProgramData, PricingPackage, DeliverableItem } from '../../data/programs';
 import { getVerifiedDonationsByProgram, getProgramPackages, getVerifiedDonationSum } from '../../lib/db';
+import { checkoutEnabled, packagePrice } from '../../lib/checkout';
+import { veraPayConfigured } from '../../lib/verapay';
 
 interface Props {
   program: ProgramData;
 }
 
 const { program } = Astro.props;
+const useNewCheckout = checkoutEnabled(program.slug);
 
 // Ambil paket dinamis dari DB jika telah diatur di CMS, fallback ke data static programs.ts
 const dbPackageData = await getProgramPackages(program.slug);
@@ -122,17 +125,22 @@ function formatRelativeDate(date: Date | string): string {
           </div>
 
           <div class="card-cta-wrap">
+            {useNewCheckout ? <>
+              <a class="pkg-cta-button" href={`/kontribusi/checkout?program=${program.slug}&paket=${encodeURIComponent(pkg.id)}`}>{pkg.ctaText}</a>
+            </> : <>
             <button
               type="button"
               class="pkg-cta-button js-open-checkout"
               data-pkg-title={pkg.title}
-              data-pkg-price={String(pkg.priceAmount || '').replace(/[^\d]/g, '') || '0'}
+              data-pkg-id={pkg.id}
+              data-pkg-price={packagePrice(pkg)}
               data-pkg-unit={pkg.priceUnit || ''}
               data-program-slug={program.slug}
               data-program-title={program.title}
             >
               {pkg.ctaText}
             </button>
+            </>}
           </div>
         </div>
       ))}
@@ -312,7 +320,7 @@ function formatRelativeDate(date: Date | string): string {
 </section>
 
 <!-- Modal Checkout Transfer BSI & Upload Bukti -->
-<div id="gvfCheckoutModal" class="gvf-modal-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gvfModalTitle">
+<div id="gvfCheckoutModal" class="gvf-modal-backdrop" data-lenis-prevent hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gvfModalTitle">
   <div class="gvf-modal-card">
     <div class="gvf-modal-header">
       <div>
@@ -348,9 +356,16 @@ function formatRelativeDate(date: Date | string): string {
             </div>
           </div>
 
+          <fieldset class="gvf-nominal-options">
+            <legend>Pilihan nominal</legend>
+            <label><input type="radio" name="nominalMode" id="gvfFixedMode" value="package" checked /><span>Nominal tetap <strong id="gvfFixedPrice"></strong></span></label>
+            <label><input type="radio" name="nominalMode" id="gvfCustomMode" value="custom" /><span>Nominal custom</span></label>
+          </fieldset>
+
           <div id="gvfCustomNominalWrap" class="gvf-field" hidden style="margin-top: 12px;">
-            <label for="gvfCustomNominal" class="gvf-label">Nominal Kontribusi (Rp)</label>
-            <input type="number" id="gvfCustomNominal" class="gvf-input" min="10000" step="1000" placeholder="Contoh: 100000" />
+            <label for="gvfCustomNominal" class="gvf-label">Nominal custom (Rp)</label>
+            <input type="number" id="gvfCustomNominal" class="gvf-input" inputmode="numeric" min="10000" step="1" placeholder="Masukkan nominal, minimal Rp 10.000" />
+            <p class="gvf-custom-note">Disalurkan untuk peruntukan yang sama, tanpa jumlah unit paket tetap.</p>
           </div>
 
           <div class="gvf-summary-total-row">
@@ -359,6 +374,12 @@ function formatRelativeDate(date: Date | string): string {
           </div>
         </div>
 
+        <fieldset class="gvf-nominal-options" style="margin-bottom:16px">
+          <legend>Metode pembayaran</legend>
+          <label><input type="radio" name="paymentMethod" id="gvfManualPayment" value="manual" checked /><span>Transfer manual BSI</span></label>
+          <label><input type="radio" name="paymentMethod" id="gvfAutomaticPayment" value="verapay" disabled={!veraPayConfigured()} /><span>Pembayaran otomatis melalui VeraPay</span></label>
+        </fieldset>
+        <p id="gvfAutomaticNote" class="gvf-custom-note" hidden>Anda akan mendapatkan tagihan VeraPay. Status pembayaran diperbarui otomatis, tanpa unggah bukti transfer.</p>
         <!-- Step 1: Rekening Resmi BSI -->
         <div class="gvf-bank-card">
           <div class="gvf-bank-head">
@@ -380,7 +401,7 @@ function formatRelativeDate(date: Date | string): string {
         </div>
 
         <!-- Step 2: Data Donatur & Upload Bukti -->
-        <div class="gvf-form-section-title">2. Lengkapi Data &amp; Unggah Bukti Transfer</div>
+        <div class="gvf-form-section-title" id="gvfDataHeading">2. Lengkapi Data &amp; Unggah Bukti Transfer</div>
 
         <div class="gvf-form-grid">
           <div class="gvf-field">
@@ -487,6 +508,14 @@ function formatRelativeDate(date: Date | string): string {
 </div>
 
 <style>
+  .gvf-nominal-options { display: grid; gap: 8px; border: 0; padding: 0; margin: 16px 0 0; }
+  .gvf-nominal-options legend { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .gvf-nominal-options label { display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 10px 12px; border: 1px solid #94a3b8; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .gvf-nominal-options label:has(input:checked) { border-color: #0969da; background: #eff6ff; }
+  .gvf-nominal-options label:has(input:disabled) { opacity: .6; cursor: default; }
+  .gvf-nominal-options input { width: 18px; height: 18px; accent-color: #0969da; flex-shrink: 0; }
+  .gvf-nominal-options input:focus-visible { outline: 2px solid #0969da; outline-offset: 3px; }
+  .gvf-custom-note { font-size: 12px; color: #475569; line-height: 1.5; margin: 8px 0 0; }
   /* =========================================================================
      VANILLA SCOPED CSS UNTUK PAKET PRICING PEN.DEV
      ========================================================================= */
@@ -1493,6 +1522,7 @@ function formatRelativeDate(date: Date | string): string {
   .gvf-modal-backdrop[hidden] {
     display: none;
   }
+  .gvf-modal-backdrop [hidden] { display: none !important; }
 
   .gvf-modal-backdrop {
     position: fixed;
@@ -1586,11 +1616,13 @@ function formatRelativeDate(date: Date | string): string {
   }
 
   .gvf-modal-body {
+    min-height: 0;
     padding: 20px 24px 24px;
     overflow-y: auto;
     flex: 1 1 auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-y pinch-zoom;
   }
 
   .gvf-summary-box {
@@ -1864,9 +1896,7 @@ function formatRelativeDate(date: Date | string): string {
   }
 
   .gvf-submit-btn {
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
+    position: static;
     width: 100%;
     min-height: 48px;
     margin-top: 6px;
@@ -2040,6 +2070,7 @@ function formatRelativeDate(date: Date | string): string {
 </style>
 
 <script>
+  import { startCheckout } from '../../scripts/start-checkout';
   (() => {
     const modal = document.getElementById('gvfCheckoutModal');
     if (!modal) return;
@@ -2056,6 +2087,11 @@ function formatRelativeDate(date: Date | string): string {
     const qtyValEl = document.getElementById('gvfQtyVal');
     const customNominalWrap = document.getElementById('gvfCustomNominalWrap');
     const customNominalInput = document.getElementById('gvfCustomNominal') as HTMLInputElement | null;
+    const fixedMode = document.getElementById('gvfFixedMode') as HTMLInputElement;
+    const customMode = document.getElementById('gvfCustomMode') as HTMLInputElement;
+    const fixedPriceLabel = document.getElementById('gvfFixedPrice');
+    const automaticPayment = document.getElementById('gvfAutomaticPayment') as HTMLInputElement;
+    const manualPayment = document.getElementById('gvfManualPayment') as HTMLInputElement;
     const totalDisplay = document.getElementById('gvfTotalDisplay');
     const copyRekBtn = document.getElementById('gvfCopyRekBtn');
     const copyRekText = document.getElementById('gvfCopyRekText');
@@ -2075,6 +2111,8 @@ function formatRelativeDate(date: Date | string): string {
     let currentQty = 1;
     let currentPkgTitle = '';
     let currentProgramTitle = '';
+    let currentProgramSlug = '';
+    let currentPackageId = '';
     let lastUploadedFile: File | null = null;
     let lastWaMessage = '';
 
@@ -2119,13 +2157,33 @@ function formatRelativeDate(date: Date | string): string {
     const formatRp = (val: number) => 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.max(0, Math.round(val)));
 
     const getEffectiveTotal = () => {
-      if (currentUnitPrice > 0) return currentUnitPrice * currentQty;
+      if (fixedMode.checked && currentUnitPrice > 0) return currentUnitPrice * currentQty;
       return Number(customNominalInput?.value) || 0;
     };
 
     const syncTotalDisplay = () => {
+      const custom = customMode.checked;
+      if (qtyWrap) qtyWrap.hidden = custom;
+      if (customNominalWrap) customNominalWrap.hidden = !custom;
+      if (customNominalInput) customNominalInput.required = custom;
       if (qtyValEl) qtyValEl.textContent = String(currentQty);
       if (totalDisplay) totalDisplay.textContent = formatRp(getEffectiveTotal());
+    };
+
+    const syncPaymentMethod = () => {
+      const automatic = automaticPayment.checked;
+      const title = document.getElementById('gvfModalTitle');
+      if (title) title.textContent = automatic ? 'Pembayaran otomatis' : 'Konfirmasi Transfer BSI';
+      const bank = modal.querySelector<HTMLElement>('.gvf-bank-card');
+      if (bank) bank.hidden = automatic;
+      if (buktiInput) { buktiInput.required = !automatic; buktiInput.closest<HTMLElement>('.gvf-field')!.hidden = automatic; }
+      for (const id of ['gvfNamaTampilan', 'gvfDoaDonatur']) {
+        const field = document.getElementById(id)?.closest<HTMLElement>('.gvf-field');
+        if (field) field.hidden = automatic;
+      }
+      const note = document.getElementById('gvfAutomaticNote'); if (note) note.hidden = !automatic;
+      const heading = document.getElementById('gvfDataHeading'); if (heading) heading.textContent = automatic ? 'Data donatur' : '2. Lengkapi Data & Unggah Bukti Transfer';
+      if (submitBtn) submitBtn.textContent = automatic ? 'Lanjut ke pembayaran otomatis' : 'Kirim Bukti & Catat Kontribusi';
     };
 
     const showError = (msg: string) => {
@@ -2143,23 +2201,20 @@ function formatRelativeDate(date: Date | string): string {
     const openModal = (btn: HTMLElement) => {
       currentPkgTitle = btn.dataset.pkgTitle || 'Paket Kontribusi';
       currentProgramTitle = btn.dataset.programTitle || 'Program Kebaikan';
+      currentProgramSlug = btn.dataset.programSlug || '';
+      currentPackageId = btn.dataset.pkgId || '';
       currentUnitPrice = Number(btn.dataset.pkgPrice) || 0;
       currentQty = 1;
 
       if (programLabel) programLabel.textContent = currentProgramTitle;
       if (pkgNameEl) pkgNameEl.textContent = currentPkgTitle;
 
-      if (currentUnitPrice > 0) {
-        if (qtyWrap) qtyWrap.hidden = false;
-        if (customNominalWrap) customNominalWrap.hidden = true;
-      } else {
-        if (qtyWrap) qtyWrap.hidden = true;
-        if (customNominalWrap) customNominalWrap.hidden = false;
-        if (customNominalInput) customNominalInput.value = '100000';
-      }
-
       form?.reset();
-      if (currentUnitPrice <= 0 && customNominalInput) customNominalInput.value = '100000';
+      fixedMode.disabled = currentUnitPrice <= 0;
+      fixedMode.checked = currentUnitPrice > 0;
+      customMode.checked = currentUnitPrice <= 0;
+      if (fixedPriceLabel) fixedPriceLabel.textContent = currentUnitPrice > 0 ? `${formatRp(currentUnitPrice)} / paket` : '(sesuai perhitungan)';
+      if (customNominalInput) customNominalInput.value = '';
       if (buktiFileName) buktiFileName.textContent = 'Pilih file bukti transfer dari perangkat Anda';
       clearError();
 
@@ -2171,9 +2226,12 @@ function formatRelativeDate(date: Date | string): string {
       }
 
       syncTotalDisplay();
+      syncPaymentMethod();
       modal.hidden = false;
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      const scrollBody = modal.querySelector<HTMLElement>('.gvf-modal-body');
+      if (scrollBody) scrollBody.scrollTop = 0;
     };
 
     const closeModal = () => {
@@ -2208,6 +2266,10 @@ function formatRelativeDate(date: Date | string): string {
     });
 
     customNominalInput?.addEventListener('input', syncTotalDisplay);
+    fixedMode.addEventListener('change', syncTotalDisplay);
+    customMode.addEventListener('change', syncTotalDisplay);
+    automaticPayment.addEventListener('change', syncPaymentMethod);
+    manualPayment.addEventListener('change', syncPaymentMethod);
 
     copyRekBtn?.addEventListener('click', async () => {
       try {
@@ -2251,8 +2313,20 @@ function formatRelativeDate(date: Date | string): string {
         showError('Nomor WhatsApp wajib diisi.');
         return;
       }
-      if (totalNominal <= 0) {
-        showError('Nominal kontribusi harus lebih dari 0.');
+      if (!Number.isSafeInteger(totalNominal) || totalNominal <= 0 || (customMode.checked && totalNominal < 10000)) {
+        showError(customMode.checked ? 'Masukkan nominal custom minimal Rp 10.000 dalam rupiah utuh.' : 'Nominal kontribusi harus lebih dari 0.');
+        return;
+      }
+      if (automaticPayment.checked) {
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Menyiapkan tagihan VeraPay…'; }
+        try {
+          const { token } = await startCheckout({
+            program: currentProgramSlug, packageId: currentPackageId,
+            mode: customMode.checked ? 'custom' : 'package', quantity: customMode.checked ? 1 : currentQty,
+            amount: totalNominal, name: namaLengkap, phone: noWhatsapp, paymentMethod: 'verapay',
+          });
+          location.assign(`/kontribusi/pembayaran#${token}`);
+        } catch (error) { showError(error instanceof Error ? error.message : 'Tagihan otomatis belum berhasil disiapkan.'); if (submitBtn) submitBtn.disabled = false; syncPaymentMethod(); }
         return;
       }
       if (!file) {
@@ -2265,8 +2339,8 @@ function formatRelativeDate(date: Date | string): string {
       fd.append('namaTampilan', namaTampilan);
       fd.append('noWhatsapp', noWhatsapp);
       fd.append('programTujuan', currentProgramTitle);
-      fd.append('paketNama', currentPkgTitle);
-      fd.append('jumlahPaket', String(currentQty));
+      fd.append('paketNama', customMode.checked ? `Nominal lainnya: ${currentPkgTitle}` : currentPkgTitle);
+      fd.append('jumlahPaket', String(customMode.checked ? 1 : currentQty));
       fd.append('nominal', String(totalNominal));
       fd.append('doaDonatur', doaDonatur);
       fd.append('bukti', file);
@@ -2305,7 +2379,7 @@ function formatRelativeDate(date: Date | string): string {
           '',
           `Kode Transaksi: ${kode}`,
           `Program: ${currentProgramTitle}`,
-          `Paket: ${currentPkgTitle}${currentQty > 1 ? ` (${currentQty}x)` : ''}`,
+          `Peruntukan: ${currentPkgTitle}${fixedMode.checked && currentQty > 1 ? ` (${currentQty}x)` : ''}`,
           `Nominal: ${formatRp(nominalTotal)}`,
           `Nama Donatur: ${namaLengkap}`,
           '',

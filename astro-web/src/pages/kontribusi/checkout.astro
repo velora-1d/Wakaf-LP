@@ -1,0 +1,57 @@
+---
+import CheckoutLayout from '../../layouts/CheckoutLayout.astro';
+import { checkoutEnabled, isCheckoutProgram, packagePrice } from '../../lib/checkout';
+import { getProgramPackages } from '../../lib/db/donations';
+import { programsData } from '../../data/programs';
+import MetaPixel from '../../components/analytics/MetaPixel.astro';
+import { veraPayConfigured } from '../../lib/verapay';
+const slug = Astro.url.searchParams.get('program');
+const valid = isCheckoutProgram(slug) && checkoutEnabled(slug);
+const program = valid ? programsData[slug] : null;
+const config = program ? await getProgramPackages(program.slug) : null;
+const packages = config?.packages || program?.packages || [];
+const requested = Astro.url.searchParams.get('paket');
+const selected = packages.find(p => p.id === requested) || packages[0];
+const invalidPackage = requested && !packages.some(p => p.id === requested);
+if (!program) Astro.response.status = 503;
+---
+<CheckoutLayout title="Donasi">
+  {program && ['globalvillagefund.org', 'www.globalvillagefund.org'].includes(Astro.url.hostname) && <MetaPixel />}
+  {program ? <>
+    <a href={`/kontribusi/${program.slug}#paket-pilihan`}>Kembali ke pilihan program</a>
+    <h1 style="margin-top:24px">Lengkapi donasi Anda</h1>
+    <p>{program.title}</p>
+    {invalidPackage && <p class="checkout-status">Pilihan dari tautan tidak ditemukan. Silakan pilih kembali peruntukan di bawah.</p>}
+    <a id="checkout-resume" class="checkout-secondary" href="/kontribusi/pembayaran" hidden>Lanjutkan pembayaran sebelumnya</a>
+    <form id="checkout-form" class="checkout-panel" data-program={program.slug}>
+      <div class="checkout-field">
+        <label for="checkout-package">Peruntukan {program.slug === 'zakat' ? '/ jenis zakat' : ''}</label>
+        <select id="checkout-package" name="packageId" required>
+          {packages.map(pkg => <option value={pkg.id} data-price={packagePrice(pkg)} selected={pkg.id === selected?.id}>{pkg.title.replace(/^[A-Za-z0-9]\.\s*/, '')} — {pkg.pricePrefix || ''}{pkg.priceAmount}{pkg.priceUnit || ''}</option>)}
+        </select>
+      </div>
+      <fieldset class="checkout-options">
+        <legend>Pilihan nominal</legend>
+        <label><input type="radio" name="mode" value="package" checked />Paket tetap</label>
+        <label><input type="radio" name="mode" value="custom" />Nominal lainnya</label>
+      </fieldset>
+      <div id="checkout-quantity-field" class="checkout-field"><label for="checkout-quantity">Jumlah paket</label><input id="checkout-quantity" name="quantity" type="number" min="1" max="10000" step="1" value="1" required /></div>
+      <div id="checkout-amount-field" class="checkout-field" hidden><label for="checkout-amount">Nominal lainnya (Rp)</label><input id="checkout-amount" name="amount" type="number" inputmode="numeric" min="10000" step="1" placeholder="Masukkan jumlah rupiah" /><small>Minimal Rp 10.000. Dana disalurkan sesuai peruntukan yang Anda pilih.</small></div>
+      {program.slug === 'zakat' && <p class="muted">Masukkan nominal zakat yang sudah Anda hitung. Jika belum mengetahui jumlahnya, layanan donatur dapat membantu perhitungannya.</p>}
+      {program.slug === 'wakaf' && <p class="checkout-status">Dana disalurkan sebagai wakaf sesuai peruntukan yang Anda pilih. Penyerahan tanah atau aset secara langsung dapat dibantu melalui layanan donatur.</p>}
+      <div class="checkout-field"><label for="checkout-name">Nama lengkap</label><input id="checkout-name" name="name" autocomplete="name" maxlength="150" required /></div>
+      <div class="checkout-field"><label for="checkout-phone">Nomor WhatsApp</label><input id="checkout-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxxx" required /><small>Untuk pencocokan donasi dan bantuan pembayaran.</small></div>
+      <fieldset class="checkout-options">
+        <legend>Metode pembayaran</legend>
+        <label><input type="radio" name="paymentMethod" value="manual" checked />Transfer manual BSI</label>
+        <label><input type="radio" name="paymentMethod" value="verapay" disabled={!veraPayConfigured()} />Otomatis melalui VeraPay</label>
+      </fieldset>
+      <div class="checkout-total"><span>Total donasi</span><strong id="checkout-total" aria-live="polite">Rp 0</strong></div>
+      <p class="muted" id="checkout-method-note">Transfer manual memerlukan unggah bukti. Pembayaran otomatis diverifikasi melalui VeraPay tanpa unggah bukti.</p>
+      <p id="checkout-error" class="checkout-error" role="alert" hidden></p>
+      <button id="checkout-submit" class="checkout-primary" type="submit">Buat instruksi pembayaran</button>
+    </form>
+    <noscript><p>Aktifkan JavaScript untuk melanjutkan donasi atau hubungi layanan donatur.</p></noscript>
+  </> : <><h1>Checkout belum tersedia</h1><p>Silakan kembali ke halaman kontribusi atau hubungi layanan donatur.</p><a class="checkout-secondary" href="/kontribusi">Lihat program</a></>}
+</CheckoutLayout>
+<script>import '../../scripts/checkout';</script>

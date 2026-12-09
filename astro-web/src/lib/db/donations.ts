@@ -95,8 +95,8 @@ export async function getVerifiedDonationsByProgram(
       id: d.id,
       kodeTransaksi: d.kodeTransaksi,
       nominalTotal: d.nominalTotal,
-      namaDonatur: d.donor?.namaTampilan || d.donor?.namaLengkap || 'Hamba Allah',
-      atasNamaNiat: d.atasNamaNiat,
+      namaDonatur: d.kodeTransaksi.startsWith('GVF-C-') ? (d.atasNamaNiat || 'Hamba Allah') : (d.donor?.namaTampilan || d.donor?.namaLengkap || 'Hamba Allah'),
+      atasNamaNiat: d.kodeTransaksi.startsWith('GVF-C-') ? null : d.atasNamaNiat,
       doaDonatur: d.doaDonatur,
       metodePembayaran: d.metodePembayaran,
       createdAt: d.createdAt,
@@ -187,8 +187,8 @@ export async function getAllVerifiedDonations(
       id: d.id,
       kodeTransaksi: d.kodeTransaksi,
       nominalTotal: d.nominalTotal,
-      namaDonatur: d.donor?.namaTampilan || d.donor?.namaLengkap || 'Hamba Allah',
-      atasNamaNiat: d.atasNamaNiat,
+      namaDonatur: d.kodeTransaksi.startsWith('GVF-C-') ? (d.atasNamaNiat || 'Hamba Allah') : (d.donor?.namaTampilan || d.donor?.namaLengkap || 'Hamba Allah'),
+      atasNamaNiat: d.kodeTransaksi.startsWith('GVF-C-') ? null : d.atasNamaNiat,
       doaDonatur: d.doaDonatur,
       metodePembayaran: d.metodePembayaran,
       createdAt: d.createdAt,
@@ -427,6 +427,16 @@ export async function updateDonationWithDonor(params: {
 
     if (existing.length === 0) return false;
     const oldDonation = existing[0];
+    if (oldDonation.kodeTransaksi.startsWith('GVF-C-') && (
+      (params.kodeTransaksi && params.kodeTransaksi !== oldDonation.kodeTransaksi) ||
+      params.nominal !== oldDonation.nominal || (params.kodeUnik || 0) !== (oldDonation.kodeUnik || 0) ||
+      params.programTujuan !== oldDonation.programTujuan ||
+      (params.akadPeruntukan || '') !== (oldDonation.akadPeruntukan || '') ||
+      (params.buktiTransferUrl !== undefined && params.buktiTransferUrl !== oldDonation.buktiTransferUrl) ||
+      (params.statusPembayaran && params.statusPembayaran !== oldDonation.statusPembayaran) ||
+      (params.metodePembayaran && params.metodePembayaran !== oldDonation.metodePembayaran) ||
+      (params.statusPembayaran === 'lunas' && !oldDonation.buktiTransferUrl)
+    )) return false;
 
     // 1. Update profil donatur
     await db
@@ -519,65 +529,31 @@ export async function verifyDonationStatus(
   adminName: string
 ): Promise<boolean> {
   try {
-    const existing = await db
-      .select()
-      .from(schema.donations)
-      .where(eq(schema.donations.id, donationId))
-      .limit(1);
-
-    if (existing.length === 0) return false;
-    const donation = existing[0];
-    const prevStatus = donation.statusPembayaran;
-
-    await db
-      .update(schema.donations)
-      .set({
+    return await db.transaction(async tx => {
+      const [donation] = await tx.select().from(schema.donations)
+        .where(eq(schema.donations.id, donationId)).for('update');
+      if (!donation) return false;
+      if (donation.kodeTransaksi.startsWith('GVF-C-') && (
+        (status === 'lunas' && (!donation.buktiTransferUrl || donation.statusPembayaran === 'perlu_perbaikan')) ||
+        (status === 'menunggu_verifikasi' && !donation.buktiTransferUrl)
+      )) return false;
+      if (donation.statusPembayaran === status) return true;
+      const [donor] = await tx.select().from(schema.donors)
+        .where(eq(schema.donors.id, donation.donorId)).for('update');
+      if (!donor) return false;
+      await tx.update(schema.donations).set({
         statusPembayaran: status,
         verifiedBy: status === 'lunas' ? adminName : null,
         verifiedAt: status === 'lunas' ? new Date() : null,
-      })
-      .where(eq(schema.donations.id, donationId));
-
-    // Update akumulasi donatur jika status berubah menjadi lunas atau batal
-    if (prevStatus !== 'lunas' && status === 'lunas') {
-      const donor = await db
-        .select()
-        .from(schema.donors)
-        .where(eq(schema.donors.id, donation.donorId))
-        .limit(1);
-
-      if (donor.length > 0) {
-        await db
-          .update(schema.donors)
-          .set({
-            totalDonasiAkumulasi: (donor[0].totalDonasiAkumulasi || 0) + donation.nominalTotal,
-            frekuensiDonasi: (donor[0].frekuensiDonasi || 0) + 1,
-            updatedAt: new Date(),
-          })
-          .where(eq(schema.donors.id, donation.donorId));
-      }
-    } else if (prevStatus === 'lunas' && status !== 'lunas') {
-      const donor = await db
-        .select()
-        .from(schema.donors)
-        .where(eq(schema.donors.id, donation.donorId))
-        .limit(1);
-
-      if (donor.length > 0) {
-        const newTotal = Math.max(0, (donor[0].totalDonasiAkumulasi || 0) - donation.nominalTotal);
-        const newFreq = Math.max(0, (donor[0].frekuensiDonasi || 0) - 1);
-        await db
-          .update(schema.donors)
-          .set({
-            totalDonasiAkumulasi: newTotal,
-            frekuensiDonasi: newFreq,
-            updatedAt: new Date(),
-          })
-          .where(eq(schema.donors.id, donation.donorId));
-      }
-    }
-
-    return true;
+      }).where(eq(schema.donations.id, donationId));
+      const verified = await tx.select().from(schema.donations)
+        .where(and(eq(schema.donations.donorId, donation.donorId), eq(schema.donations.statusPembayaran, 'lunas')));
+      await tx.update(schema.donors).set({
+        totalDonasiAkumulasi: verified.reduce((total, d) => total + d.nominalTotal, 0),
+        frekuensiDonasi: verified.length, updatedAt: new Date(),
+      }).where(eq(schema.donors.id, donation.donorId));
+      return true;
+    });
   } catch (error) {
     console.error(`[DB] Error verifying donation #${donationId}:`, error);
     return false;

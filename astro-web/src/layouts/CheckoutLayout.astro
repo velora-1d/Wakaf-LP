@@ -1,0 +1,33 @@
+---
+interface Props { title: string }
+const { title } = Astro.props;
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{title} | Global Village Fund</title>
+    <link rel="icon" href="/favicon.webp" />
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="checkout-header"><a href="/">Global Village Fund</a><span>Layanan donatur</span></header>
+    <main class="checkout-main"><slot /></main>
+    <footer>Butuh bantuan? <a href="https://wa.me/6281226832326" target="_blank" rel="noopener noreferrer">Hubungi layanan donatur</a></footer>
+  </body>
+</html>
+<style is:global>
+  :root{font-family:'Golos Text',sans-serif;color:#0f172a;background:#f7f7f8;color-scheme:light}
+  *{box-sizing:border-box}body{margin:0}a{color:#0752a8}button,input,select,textarea{font:inherit}
+  .checkout-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px max(20px,calc((100vw - 960px)/2));border-bottom:1px solid #dce1e7;background:white}
+  .checkout-header a{font-size:18px;font-weight:700;text-decoration:none}.checkout-header span{font-size:13px;color:#475569}
+  .checkout-main{width:min(100% - 32px,640px);margin:40px auto 24px}h1{font-size:clamp(26px,5vw,36px);line-height:1.2;letter-spacing:-.03em;margin:0 0 12px}h2{font-size:19px;margin:0 0 12px}p{line-height:1.65}label,legend{font-size:14px;font-weight:600}
+  .checkout-panel{background:white;border:1px solid #dce1e7;padding:24px;border-radius:12px;margin-top:24px}.checkout-field{display:grid;gap:8px;margin-bottom:20px}.checkout-field input,.checkout-field select,.checkout-field textarea{width:100%;min-height:48px;padding:12px;border:1px solid #94a3b8;border-radius:6px;background:white;color:#0f172a}.checkout-field small,.muted{color:#475569;font-size:13px;line-height:1.6}.checkout-options{display:flex;gap:12px;flex-wrap:wrap;border:0;padding:0;margin:0 0 20px}.checkout-options legend{margin-bottom:10px}.checkout-options label{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 12px;border:1px solid #94a3b8;border-radius:6px;cursor:pointer}.checkout-options input{width:18px;height:18px;accent-color:#0969da}
+  .checkout-primary,.checkout-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;border-radius:6px;font-weight:600;cursor:pointer;text-decoration:none}.checkout-primary{background:#0752a8;color:white;border:1px solid #0752a8;width:100%}.checkout-secondary{background:white;color:#0752a8;border:1px solid #0752a8}.checkout-primary:hover{background:#063f82}.checkout-primary:disabled{opacity:.65;cursor:wait}.checkout-total{display:flex;justify-content:space-between;gap:12px;padding:18px 0;border-top:1px solid #dce1e7;margin-top:12px}.checkout-total strong{font-size:22px}.checkout-error{color:#991b1b;background:#fef2f2;border:1px solid #fecaca;padding:12px;border-radius:6px;line-height:1.5}.checkout-status{padding:16px;background:#eef5ff;border-left:3px solid #0969da;line-height:1.6}.checkout-details{margin:0;display:grid;gap:14px}.checkout-details div{display:flex;justify-content:space-between;gap:16px}.checkout-details dt{color:#475569;font-size:14px}.checkout-details dd{margin:0;text-align:right;overflow-wrap:anywhere;max-width:65%;font-weight:500}.checkout-account{font-size:28px;font-weight:700;letter-spacing:.04em;overflow-wrap:anywhere}footer{text-align:center;padding:24px 20px;font-size:13px;color:#475569}footer a{display:inline-flex;align-items:center;min-height:44px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #0969da;outline-offset:3px}[hidden]{display:none!important}
+  @media(max-width:480px){.checkout-header{padding:16px}.checkout-header span{display:none}.checkout-main{margin-top:28px}.checkout-panel{padding:18px}.checkout-options{flex-direction:column}.checkout-details div{display:block}.checkout-details dd{text-align:left;max-width:100%;margin-top:4px}}
+</style>
