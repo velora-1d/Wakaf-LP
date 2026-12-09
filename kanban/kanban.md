@@ -1,11 +1,20 @@
 # Kanban Board: Pen.dev Alignment (Per Section)
 
 ## To Do
+- [ ] GVF-CO-07: Rilis bertahap dan evaluasi (S) (rencana: astro-web/tasks/plan.md)
 
 ## In Progress
 - [/] LP-UIUX-WAKAFRUTIN-01: Redesain UI/UX Landing Page Masjid Khairu Ummah Sugro berbasis Desain Sistem Wakaf-Rutin dengan Konten, Aset & Video Asli
 
 ## In Review / Test
+- [ ] GVF-CO-08: Evaluasi pembayaran otomatis (S, backlog lanjutan) (rencana: astro-web/tasks/plan.md)
+- [ ] GVF-CO-09: Integrasi VeraPay manual/otomatis, invoice idempoten dan callback authoritative (astro-web/tasks/verapay-integration.md)
+- [ ] GVF-CO-01: Validasi kontrak alur dan operasional (S) (rencana: astro-web/tasks/plan.md)
+- [ ] GVF-CO-02: Pilot Sedekah: catat sebelum transfer (M) (rencana: astro-web/tasks/plan.md)
+- [ ] GVF-CO-03: Pilot Sedekah: unggah sekali dan selesai (M) (rencana: astro-web/tasks/plan.md)
+- [ ] GVF-CO-04: Admin memverifikasi status baru (M) (rencana: astro-web/tasks/plan.md)
+- [ ] GVF-CO-05: Tautan iklan dan perluasan empat program (M) — pertahankan paket tetap, tambah Nominal lainnya (rencana: astro-web/tasks/plan.md)
+- [ ] GVF-CO-06: Atribusi dan funnel iklan (M) (rencana: astro-web/tasks/plan.md)
 
 ## Done
 - [x] ADD-META-PIXEL-GVF-01: Pembuatan Meta Pixel baru GVF (gvf.permatacendekia.or.id) di Ad Account Skillage Ads (ID: 2038045477600529) dan integrasi tracking PageView, ViewContent, dan Contact WA di Astro Web (Terverifikasi Build, Build CF & Live HTML Rute Publik vs Admin)

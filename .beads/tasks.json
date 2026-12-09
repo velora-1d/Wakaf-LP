@@ -1,207 +1,1120 @@
 {
   "project": "Wakaf-LP",
   "tasks": [
-    { "id": "HERO-UNIFY-OVERLAY-SLIDE3-01", "name": "Penyeragaman Scrim Gelap Netral Seluruh Slide Hero Beranda & Pembaruan Teks Slide 3 GOTA SSM", "status": "closed" },
-    { "id": "ADMIN-USER-FRIENDLY-FORMS-01", "name": "Penyederhanaan Seluruh Kolom Input, Dropdown Tujuan Halaman, Accordion Kartu, dan Penghapusan Istilah Teknis di Seluruh Modal & Drawer Admin CMS", "status": "closed" },
-    { "id": "SYNC-ADMIN-FAVICON-01", "name": "Penyelarasan Favicon Dashboard Admin & Login (/favicon.webp) Sesuai Halaman Web Publik", "status": "closed" },
-    { "id": "FIX-HERO-TS7006-01", "name": "Penambahan Tipe Eksplisit HeroSlide & HeroSlideButton pada HeroSection.astro untuk Mengatasi TS7006", "status": "closed" },
-    { "id": "FIX-HERO-SLIDE-3-OVERLAY-01", "name": "Penggantian Overlay Biru Pekat Slide 3 Hero Beranda Menjadi Scrim Gelap Netral", "status": "closed" },
-    { "id": "UPDATE-HERO-SLIDE-3-GOTA-01", "name": "Pembaruan Copywriting Slide 3 Hero Beranda (GOTA SSM)", "status": "closed" },
-    { "id": "UPDATE-HERO-SLIDE-2-MASJID-01", "name": "Pembaruan Copywriting Slide 2 Hero Beranda (Pembangunan Masjid Taman Khairu Ummah Sughro)", "status": "closed" },
-    { "id": "REFINE-KONTRIBUSI-SUM-BERANDA-TENTANG-01", "name": "Pembersihan 4 Section Baru Bentuk Kontribusi, Penghitungan Real-Time SQL SUM Dana Terhimpun, dan Pembaruan Copywriting Beranda & Tentang Kami", "status": "closed" },
-    { "id": "RESTRUCTURE-7-MENU-WEB-ADMIN-01", "name": "Restrukturisasi 7 Menu Akhir Website Profil (Program Pembangunan Masjid & GOTA SSM, Bentuk Kontribusi, Edukasi & Kajian, Kabar & Laporan) dan Sinkronisasi Dashboard Admin + Neon PostgreSQL", "status": "closed" },
-    { "id": "RESOLVE-PORT-CONFLICT-FILANTROFI-PORT-3000-01", "name": "Penyelesaian Bentrok Port Dev Server: Menghentikan PID 40796 & Menjalankan Filantrofi Web di Port Terisolasi 3000", "status": "closed" },
-    { "id": "VERIFY-DB-AND-RUN-DEV-SERVERS-01", "name": "Verifikasi Migrasi Neon PostgreSQL (7/7 E2E Pass) & Menjalankan Dev Server Lokal Filantrofi (Port 4322) serta GVF (Port 4321)", "status": "closed" },
-    { "id": "EXEC-FILANTROFI-WEB-SUBAGENTS-01", "name": "Eksekusi Pembangunan Komponen & Halaman Filantrofi Web (Astro) Melalui Parallel Subagents (Navigasi, Mobile Bottom Nav, Detail Multi-Tab, Doa 'Aamiin', dan Alur Checkout)", "status": "closed" },
-    { "id": "PLAN-REVERSE-WEB-DESIGN-MENU-FLOW-01", "name": "Penyusunan Master Plan Lengkap Reverse Engineering Web amalsholeh.com (Design System, Menu & Navigasi, Alur Donasi, Doa 'Aamiin', dan Blueprint Astro)", "status": "closed" },
-    { "id": "ALIGN-FILANTROFI-WEBSITE-MOBILE-STRUCTURE-01", "name": "Penataan Struktur Folder Utama filantrofi dengan Subfolder website (Astro) dan mobile (React Native)", "status": "closed" },
-    { "id": "SETUP-FILANTROFI-REVERSE-RN-01", "name": "Inisialisasi Folder filantrofi untuk Reverse Engineering Analisis Referensi amalsholeh.com & Pondasi Mobile React Native", "status": "closed" },
-    { "id": "PUSH-MAIN-AND-DEPLOY-CF-02", "name": "Push Perubahan Dinamisasi Kabar GVF ke Remote Main & Eksekusi Deployment Cloudflare Pages Production (wakaf-astro)", "status": "closed" },
-    { "id": "DYNAMIC-NEWS-SECTION-ADMIN-01", "name": "Dinamisasi Teks & Gambar Seksi Kabar GVF (NewsSection) Terhubung Dashboard Admin (/admin/pages/home & /admin/kabar) Serta Verifikasi Build 100%", "status": "closed" },
-    { "id": "PUSH-MAIN-AND-DEPLOY-CF-01", "name": "Push Perubahan ke Remote Main & Eksekusi Deployment Cloudflare Pages Production (wakaf-astro)", "status": "closed" },
-    { "id": "UPDATE-ALL-PHONE-TO-2326-01", "name": "Penyelarasan Total Nomor Kontak Telepon & WhatsApp Bawaan ISAVO (0878-6599-4786) Menjadi Nomor Resmi Admin GVF (0812-2683-2326 / 6281226832326) di Seluruh Komponen Website", "status": "closed" },
-    { "id": "ADMIN-IMAGE-ASPECT-RATIO-UPDATE-DELETE-01", "name": "Standardisasi Rasio Gambar Proporsional Serta Fitur Update & Hapus Gambar pada Seluruh Area Unggah Media Admin CMS (Section General, Hero Carousel, Twin Images, Showcase Cards & Kabar)", "status": "closed" },
-    { "id": "ADMIN-PROGRAM-SECTIONS-ALIGN-01", "name": "Sinkronisasi Jumlah Section & Fitur Editor Dinamis Halaman Program (Wakaf, Infaq, Sedekah, Zakat) di Dashboard Admin CMS (/admin/pages/[slug]) Sesuai Halaman Publik", "status": "closed" },
-    { "id": "DYNAMIC-ALL-PAGES-IMAGES-ADMIN-CMS-01", "name": "Dinamisasi Seluruh Gambar di Semua Halaman (Beranda, Tentang Kami, Kemitraan, Kontak, Program) Terhubung Database Neon PostgreSQL & Pengunggahan Neon S3 via Dashboard Admin CMS", "status": "closed" },
-    { "id": "UPDATE-ABOUT-SPLIT-GROUP-PHOTO-01", "name": "Pembaruan Foto Riil Lengkap Ustadz & Duta Santri (7 Orang) pada Seksi AboutSplitSection (Satu Wadah, Empat Pilar Penggerak Kebaikan) di Beranda Sesuai Unggahan Pengguna", "status": "closed" },
-    { "id": "ADMIN-HERO-4-SLIDES-EDITOR-01", "name": "Implementasi Pengelolaan 4 Slide Hero Carousel di Dashboard Admin CMS (/admin/pages/home), Sinkronisasi Database Neon PostgreSQL, dan Integrasi Komponen HeroSection Dinamis", "status": "closed" },
-    { "id": "DEPLOY-CLOUDFLARE-PAGES-02", "name": "Eksekusi Deployment Cloudflare Pages wakaf-astro (Perapihan Deliverables Tanpa Strip, Foto Riil Tentang Kami, Scrollbar Estetik & Eliminasi Prefiks ABCD)", "status": "closed" },
-    { "id": "PURGE-NESTED-CARD-GUARANTEES-GRID-01", "name": "Eliminasi Anti-Pattern Kotak di dalam Kotak (Nested Card) pada .pen-guarantees-grid di Seluruh Halaman Program", "status": "closed" },
-    { "id": "UPDATE-HOME-YOUTUBE-VIDEO-01", "name": "Pembaruan Link & ID Video YouTube Dokumentasi Beranda dengan Video Resmi Terbaru (UDuRQb4ABBs)", "status": "closed" },
-    { "id": "REFINE-DELIVERABLES-LAYOUT-NO-DASH-01", "name": "Perapihan Tata Letak Deliverables Kartu Paket (Eliminasi Tanda Pisah Strip/Dash '—', Pemisahan Judul & Deskripsi Berjenjang, dan Penghapusan Justify Renggang Menjadi Left-Align Rapi)", "status": "closed" },
-    { "id": "PURGE-404-PORTFOLIO-BUTTON-01", "name": "Eliminasi Tombol 404 'Lihat Lebih Banyak' pada ProgramLayout dan Penyelarasan Link Dokumentasi Kawasan ke /tentang-kami", "status": "closed" },
-    { "id": "PURGE-ABC-NUMBER-PREFIXES-ALL-PROGRAMS-01", "name": "Eliminasi Total Awalan Huruf (A, B, C) dan Angka (1, 2, 3) pada Judul Paket Semua Program (Sedekah, Infaq, Zakat, Wakaf) di Database PostgreSQL & Sanitasi Komponen UI", "status": "closed" },
-    { "id": "UPDATE-SEDEKAH-CONTENT-COPY-01", "name": "Pbaruan Total Narasi, Paket & Rincian Deliverables Program Sedekah Sesuai Dokumen Revisi Resmi (Pangan, Fasilitas, Pendidikan, Keahlian & Jasa) Tanpa Mengubah Database Donatur", "status": "closed" },
-    { "id": "CUSTOM-AESTHETIC-SCROLLBAR-01", "name": "Implementasi Custom UI Scrollbar Estetik & Modern Global (Slim Floating Pill, Brand Blue Hover, Eliminasi Tombol Panah Kaku & Dukungan Cross-Browser)", "status": "closed" },
-    { "id": "TENTANG-KAMI-EKOSISTEM-4-REAL-PHOTOS-01", "name": "Penerapan 4 Foto Riil Autentik Unggahan Pengguna pada Seksi Ekosistem 'Satu Kepedulian Menghidupkan Banyak Kebermanfaatan' Halaman Tentang Kami (Pendidikan, Keagamaan, Hunian, Kemandirian & Ketahanan Pangan)", "status": "closed" },
-    { "id": "ABOUT-INTRO-CLEAN-ALIGN-01", "name": "Refactor Seksi Mengenal GVF (Tentang Kami): Eliminasi Kotak 3 Hektare, Penyatuan Alur Narasi Kolom Kiri & Showcase Visual Gedung Megah Kolom Kanan", "status": "closed" },
-    { "id": "TENTANG-KAMI-EKOSISTEM-REDESIGN-01", "name": "Redesain Seksi Pengembangan Ekosistem Halaman Tentang Kami Menjadi 5 Pilar Keberlanjutan Sesuai Referensi & Integrasi Penuh S3", "status": "closed" },
-    { "id": "MOBILE-FRIENDLY-ALL-PAGES-MENU-SECTIONS-01", "name": "Audit & Implementasi Standarisasi Mobile-Friendly Komprehensif pada Seluruh Menu, Drawer Navigasi, Seksi, Halaman Publik Donatur, Program, dan Beranda", "status": "closed" },
-    { "id": "PUBLIC-DONOR-PAGE-AND-ADMIN-INTEG-01", "name": "Pembuatan Halaman Khusus Publik Donatur (/donatur) Lengkap dengan Filter Program, Pencarian Real-Time, Pagination Interaktif, Kolom No Angka Murni, Serta Integrasi Langsung dengan Dashboard Admin CMS (/admin/donatur)", "status": "closed" },
-    { "id": "REDESIGN-DONOR-TABLE-GRID-2-COL-01", "name": "Redesain UI Tabel Donatur Landing Page Program Menjadi Format Ringkas 8 Baris Terkini dengan Kolom No Murni Angka, Tanpa Avatar Inisial Bulat, dan Tombol Akses Cepat ke Halaman Publik Donatur", "status": "closed" },
-    { "id": "REDESIGN-DONOR-GRID-2-COL-01", "name": "Redesain UI Feed Donatur Menjadi Grid 2 Kolom Berpenomoran Resmi Tanpa Avatar Inisial Bulat Serta Fitur Live Search & Load More", "status": "closed" },
-    { "id": "MIGRATE-DONORS-PGBASE-TO-NEON-01", "name": "Migrasi & Sinkronisasi 65 Data Donatur dan 61 Transaksi Donasi Riil dari PGbase ke Neon PostgreSQL dengan Reset Identity Aman", "status": "closed" },
-    { "id": "ELIMINATE-NESTED-CARDS-GOODS-DONATION-01", "name": "Eliminasi Anti-Pattern UI AI-Slop Nested Card (Kotak di dalam Kotak) pada GoodsDonationSection.astro, contact.astro, WakafLandSliderSection.astro, & SedekahChipsSection.astro Menjadi Clean Architectural Hairline Rows Berstandar Taste-Skill & Impeccable", "status": "closed" },
-    { "id": "NAVBAR-MENU-ORDER-ALIGN-01", "name": "Penyelarasan Urutan Menu Navigasi (Beranda, Tentang Kami, Program, Kemitraan, Kabar, Kontak) dan Standarisasi Bahasa Indonesia di Navbar Desktop & Mobile Drawer", "status": "closed" },
-    { "id": "PURGE-ALL-ISAVO-REFERENCES-01", "name": "Pembersihan Total Seluruh Referensi, Nama Class CSS, Komentar, dan Properti 'isavo' Menjadi 'gvf' di Seluruh Kode Sumber astro-web (0 Match Ditemukan & Lulus Build 100%)", "status": "closed" },
-    { "id": "REMOVE-ALL-SECTION-DIVIDER-LINES-01", "name": "Penghapusan Seluruh Garis Pembatas Horizontal Seksi (Full-Width Border Lines & List Dividers) di Semua Halaman (Beranda, Program, Tentang Kami, Kemitraan)", "status": "closed" },
-    { "id": "REMOVE-ALL-SECTION-PILL-BADGES-01", "name": "Penghapusan Seluruh UI Pill Badge Section (Dot Halo & Pen Badge Pill) di Seluruh Halaman (Beranda, Tentang Kami, Kemitraan, Kontak, Kabar, & Program)", "status": "closed" },
-    { "id": "ABOUT-SPLIT-CLEAN-BACKDROP-01", "name": "Penyelarasan Visual AboutSplitSection: Eliminasi Background Hebel Semen Kasar ke Deep Navy Mesh Arsitektural & Foto Duta Santri Berprestasi 100% Unik", "status": "closed" },
-    { "id": "FOOTER-BG-ARCH-RED-BRICK-01", "name": "Pembaruan Background Footer dengan Foto Riil Arsitektur Gedung Bata Merah Atap Segitiga Sukasirna Jonggol (Focal Point 35% & Darkening Gradient)", "status": "closed" },
-    { "id": "MASONRY-PURGE-RENDERING-01", "name": "Penggantian 3 Aset Rendering ke Foto Riil Lapangan 100% Unik (Zero Duplicate Across All Pages) di MasonryGrid Showcase", "status": "closed" },
-    { "id": "MASONRY-GRID-PURE-PHOTO-CENTER-01", "name": "Integrasi Murni Foto MasonryGrid (Tanpa Teks Tambahan Sesuai Prompt Asli), Centering Simetris Container 1280px, & Proteksi Scroll Header", "status": "closed" },
-    { "id": "VIDEO-SECTION-INLINE-AESTHETIC-01", "name": "Redesain UI Play Button Estetik Berlapis & Video YouTube In-Place Section Presisi di VideoSection.astro", "status": "closed" },
-    { "id": "MASONRY-GRID-CLEAN-UI-01", "name": "Integrasi Komponen MasonryGrid 3D Tilt React Sesuai Prompt dengan Desain Kartu Rapi (Foto Jernih, Footer Keterangan Terpisah Bersih, Tanpa Overlap Berantakan, Terverifikasi Build 100%)", "status": "closed" },
-    { "id": "MASONRY-GRID-REPLACE-ACCORDION-01", "name": "Penggantian Galeri Akordeon Vertikal (ElasticGallery) dengan Komponen React MasonryGrid (3D Tilt & Framer Motion) di Halaman Beranda (ShowcaseSection), Tentang Kami, dan Kemitraan", "status": "closed" },
-    { "id": "ALL-PAGES-REAL-IMAGES-ZERO-DUP-01", "name": "Master Plan & Implementasi Pemetaan Foto Riil Lapangan (Zero-Repetition / Tanpa Duplikasi) di Seluruh Halaman Website GVF (Home, 4 Program, Tentang Kami, Kemitraan, Kontak) Bebas dari Folder design-masjid", "status": "closed" },
-    { "id": "HIDE-LEADERSHIP-DB-01", "name": "Nonaktifkan Seksi Struktur Kepengurusan (Dewan Pembina, Pengawas & Pengelola GVF) di Seluruh Halaman via Database Neon PostgreSQL", "status": "closed" },
-    { "id": "PURGE-NON-NEON-01", "name": "Pembersihan Total Database & Storage Non-Neon di astro-web (Hanya Sisakan Neon Serverless PostgreSQL & Neon S3 Storage Bucket gvf-website)", "status": "closed" },
-    { "id": "GVF-CONTENT-REVISION-IMPLEMENT-01", "name": "Implementasi Komprehensif Revisi Narasi & Konten Website GVF Sesuai Dokumen Revisi (Hero Slide 1, Intro 4 Pilar, Rincian 4 Pilar Infak/Sedekah/Zakat/Wakaf A-D, Komponen Donasi Barang WhatsApp, Nilai Ekosistem Skill Village & Footer)", "status": "closed" },
-    { "id": "HERO-SLIDER-S3-ALIGN-01", "name": "Perbaikan Path URL 4 Hero Slides Beranda & Audit Aset Gambar S3 Neon Bucket gvf-website Terverifikasi HTTP 200 & Deploy Cloudflare Pages", "status": "closed" },
-    { "id": "CF-PAGES-DEPLOY-WORKER-TEARDOWN-01", "name": "Eksekusi Deployment Cloudflare Pages wakaf-astro, Konfigurasi Environment Neon DB, Pengujian Endpoint Live, dan Teardown Cloudflare Worker Lama", "status": "closed" },
-    { "id": "CF-PAGES-NEON-DB-01", "name": "Migrasi Driver Neon Serverless HTTP untuk Cloudflare Pages & Workers, Eliminasi Fallback Socket Tailscale, serta Pembuatan Konfigurasi Deploy Pages Terverifikasi Build 100%", "status": "closed" },
-    { "id": "PROGRAM-VISUAL-AUDIT-DEEP-CLEAN-01", "name": "Audit Visual Mendalam Seluruh Gambar Halaman Program (/program/wakaf, /program/infaq, /program/sedekah, /program/zakat), Eliminasi 3D Render & Hebel Semen Mentah, Standarisasi Zakat ke Beras & Mustahik Dhuafa, Serta Perbaikan Fallback Gambar Rusak", "status": "closed" },
-    { "id": "KABAR-DETAIL-SLOP-FIX-01", "name": "Eliminasi Garis Vertikal Slop pada Lead Artikel & Pemolesan Tipografi Editorial Halaman Detail Warta (/kabar/[slug])", "status": "closed" },
-    { "id": "BLOSSOM-CAROUSEL-INTEG-01", "name": "Instalasi @blossom-carousel/web, Komponen Reusable BlossomCarousel.astro, & Integrasi Carousel Kabar Terverifikasi Build", "status": "closed" },
-    { "id": "PLAN-REVISI-KONTEN-MASTER-GVF", "name": "Implementasi & Penyelarasan Revisi Master Konten Website GVF (YPCI, 4 Pilar ZISWAF, Beranda, Tentang Kami, Kemitraan, Kontak & Foto Riil Lapangan)", "status": "closed" },
-    { "id": "GENERATE-MASTER-DOCX-WITH-EMBEDDED-IMAGES", "name": "Pembuatan 1 File Master Dokumen Word (.docx) Inventarisasi Konten & Visual GVF Terpadu dengan 42 Thumbnail Foto Asli Tersemat Langsung di Tabel", "status": "closed" },
-    { "id": "GENERATE-2-DOCX-CONTENT-INVENTORY", "name": "Pembuatan 2 Dokumen Word (.docx) Inventarisasi Konten, Narasi & Aset Gambar GVF untuk Diskusi & Pengisian Tim Terverifikasi", "status": "closed" },
-    { "id": "ABOUT-REMOVE-REDUNDANT-TEXT-01", "name": "Eliminasi Redundansi Teks 'Tentang Kami' pada Hero Banner Breadcrumb dan Badge Pill Section Intro", "status": "closed" },
-    { "id": "ABOUT-PAGE-TITLES-ALIGN", "name": "Penyelarasan Judul Banner Hero (Tentang Kami) dan Judul Section Intro (Mengenal Global Village Fund)", "status": "closed" },
-    { "id": "HERO-CONTROLS-SUBTLE-MINI-01", "name": "Pengecilan Ukuran & Pengurangan Kontras Kontrol Slide Manual Hero agar Lebih Halus dan Elegan (Opacity 0.55, Tombol 22px, Dot 14px)", "status": "closed" },
-    { "id": "HERO-MANUAL-CONTROLS-01", "name": "Implementasi Tombol Kontrol Manual & Indikator Slide Hero Beranda (Prev, Next, Dots, & Pause)", "status": "closed" },
-    { "id": "HERO-SLIDE-1-VERTICAL-ALIGN", "name": "Penyesuaian Posisi Vertikal Konten & Framing Slide 1 Hero Beranda agar Tidak Terpotong ke Atas (Lift Deck -24px, Padding Efisien & Object Position 80%)", "status": "closed" },
-    { "id": "HERO-4-SLIDES-REAL-ASSETS", "name": "Penyelarasan 4 Slide Hero Beranda GVF dengan 4 Foto Riil Autentik Lapangan (Masjid Konstruksi, Kajian Whiteboard, Halaqah Adab, & Lorong Asrama Bata Merah) S3 Terverifikasi Build", "status": "closed" },
-    { "id": "HOME-HERO-SLIDES-01", "name": "Pembaruan Teks 4 Slide Hero Beranda (Membangun Kebaikan, Menghubungkan Kebaikan, Dari Kepedulian Menuju Kemandirian, Menguatkan Ekosistem)", "status": "closed" },
-    { "id": "DIFF-IMAGES-PAGES-01", "name": "Diversifikasi Gambar Unik Non-Repetitif per Halaman Berbasis 70 Aset Riil MinIO S3", "status": "closed" },
-    { "id": "CONTENT-S3-ALIGN-01", "name": "Pembaruan Gambar dan Teks Diskusi Mendalam Terintegrasi Penuh MinIO S3 (Hero, Tentang Kami, Program, dan Showcase)", "status": "closed" },
-    { "id": "LP-UIUX-WAKAFRUTIN-01", "name": "Redesain UI/UX Landing Page Masjid Khairu Ummah Sugro berbasis Desain Sistem Wakaf-Rutin dengan Konten, Aset & Video Asli", "status": "in_progress" },
-    { "id": "ADMIN-TAB-PERSIST-01", "name": "Persistensi Tab Aktif (Roles & Users di /admin/roles dan Donatur & Alokasi di /admin/donatur) via URL Hash & LocalStorage saat Refresh", "status": "closed" },
-    { "id": "ADMIN-USER-PW-EYE-01", "name": "Fitur Toggle Show/Hide Password dengan Ikon Mata (Lucide SVG Eye & EyeOff) pada Modal Input/Edit Akun Pengguna di /admin/roles", "status": "closed" },
-    { "id": "ADMIN-USER-CRUD-01", "name": "Fitur CRUD Pengguna Admin (Tambah Akun Baru, Edit Profil/Password/Role, Hapus Akun, Validasi Bcrypt & Proteksi Akun Sendiri di /admin/roles)", "status": "closed" },
-    { "id": "DONATUR-INPUT-KODE-TGL-01", "name": "Penambahan Kolom Input Kode Transaksi & Tanggal Transaksi pada Form Donasi Admin (/admin/donatur), Integrasi API Create & Update, serta Drizzle ORM", "status": "closed" },
-    { "id": "DONATUR-LABEL-CRUD-01", "name": "Fitur Label & CRUD Label Donatur (Tabel labels & donor_labels PostgreSQL, API CRUD, Modal Kelola Label, Penandaan di Drawer, Badge di Tabel, & Filter Label)", "status": "closed" },
-    { "id": "ADMIN-FILTER-NOMINAL-CUSTOM-01", "name": "Kolom Input Dinamis Filter Rentang Nominal Min & Max (Format Rupiah & Integrasi Preset) di /admin/donatur", "status": "closed" },
-    { "id": "ADMIN-FILTER-NOMINAL-01", "name": "Filter menurut nominal donasi (preset rentang nominal & kalkulasi realtime dengan pagination) di /admin/donatur", "status": "closed" },
-    { "id": "ADMIN-RBAC-ROLES-01", "name": "Sistem Role & Hak Akses Menu Dinamis dengan Checkbox (Cekbk) Per Menu di Admin CMS & Pengaturan Izin Akses Sidebar", "status": "closed" },
-    { "id": "ADMIN-SIDEBAR-COLLAPSE-01", "name": "Fitur Sidebar Collapsible (Expand/Collapse Compact Mode) di AdminLayout dengan Persistensi State LocalStorage", "status": "closed" },
-    { "id": "ADMIN-PAGINATION-01", "name": "Komponen Pagination Interaktif untuk Tabel Donatur & Penerimaan serta Tabel Realisasi Alokasi Kas (Page Selector, Prev/Next, & Status Items)", "status": "closed" },
-    { "id": "CASH-ALLOC-TABS-01", "name": "Implementasi Tab Realisasi Alokasi Kas (Debit-Kredit-Saldo) di /admin/donatur Terintegrasi DB PostgreSQL (Drizzle ORM), API CRUD, & MinIO S3", "status": "closed" },
-    { "id": "DONATUR-SEED-MKU-01", "name": "Seeding 57 Transaksi Donasi Masjid Khairu Ummah ke Shodaqoh/Sedekah (/program/sedekah) Senilai Rp 55.927.000, Update Kredensial Admin, & Standardisasi 4 Program Resmi Web (Wakaf, Infaq, Sedekah, Zakat)", "status": "closed" },
-    { "id": "BRAND-LOGO-GVF-01", "name": "Penerapan Logo Baru Global Village Fund (3D Silver-Gold) di Komponen Publik (Program Consultation Box, Footer, dan Navbar)", "status": "closed" },
-    { "id": "PROGRAM-PACKAGES-CMS-01", "name": "Sinkronisasi Skema DB PostgreSQL & Visual Package Editor di Admin CMS untuk Seluruh Halaman Program (Wakaf, Infaq, Sedekah, Zakat) Secara Paralel", "status": "closed" },
-    { "id": "PROGRAM-DONORS-FEED-01", "name": "Transformasi Tabel Add-on Tambahan menjadi Live Donatur Feed per Kategori Program di Halaman Publik (Wakaf, Infaq, Sedekah, Zakat) Terintegrasi DB PostgreSQL", "status": "closed" },
-    { "id": "DONATUR-ACTION-DEBUG-01", "name": "Investigasi dan Perbaikan Tombol Aksi di Menu Donatur (/admin/donatur)", "status": "closed" },
-    { "id": "MINIO-S3-INTEG-01", "name": "Integrasi Penuh MinIO S3 (Upload di Section Editor Admin, Perbaikan PathStyle Client & Migrasi Batch Gambar ke S3) secara Paralel", "status": "closed" },
-    { "id": "SIDEBAR-ROBUST-01", "name": "Perbaikan Log & Ketahanan Menu Sidebar Admin CMS (Pencegahan CONNECT_TIMEOUT Tailscale, Fallback DB Safe-Mode & Penghapusan Konflik ClientRouter)", "status": "closed" },
-    { "id": "DONATUR-DB-01", "name": "Penambahan skema donors & donations di Drizzle ORM serta eksekusi DDL migrasi PostgreSQL", "status": "closed" },
-    { "id": "DONATUR-API-01", "name": "Pembuatan API endpoint CRUD donatur, upload bukti MinIO S3, dan verifikasi pembayaran", "status": "closed" },
-    { "id": "DONATUR-UI-01", "name": "Pembuatan halaman dashboard /admin/donatur dengan kartu ringkasan, tabel data, dan filter", "status": "closed" },
-    { "id": "DONATUR-DRAWER-01", "name": "Implementasi Slide-Over Drawer samping kanan 70% untuk form tambah/edit donatur & transaksi", "status": "closed" },
-    { "id": "DONATUR-WA-01", "name": "Integrasi generator link WhatsApp konfirmasi/kwitansi dan navigasi sidebar AdminLayout", "status": "closed" },
-    { "id": "DONATUR-TEST-01", "name": "Pengujian end-to-end, validasi TypeScript (tsc --noEmit), dan build verifikasi", "status": "closed" },
-    { "id": "UIVERSE-BTN-01", "name": "Penerapan Efek Animasi Tombol Uiverse (Circle Ripple Expansion Biru ISAVO) pada Hero, Program Portofolio, About & Kontak WA secara Paralel", "status": "closed" },
-    { "id": "HUMANIZE-FIX-01", "name": "Perbaikan Humanize-UI Home & Navigasi Global (Ghost links, Kontak WA, Kontras News, A11y Leadership, Bersihkan Kode Mati)", "status": "closed" },
-    { "id": "HUMANIZE-FIX-02", "name": "Perbaikan Humanize-UI Program GVF & Data Filantropi (Copywriting Filantropi, Rincian Alokasi, Data Jonggol, SVG Icons)", "status": "closed" },
-    { "id": "HUMANIZE-FIX-03", "name": "Perbaikan Humanize-UI Halaman Pendukung, Admin CMS & ElasticGallery (Mobile Drawer Admin, WA Redirect, Font & Asset Lokal)", "status": "closed" },
-    { "id": "HUMANIZE-AUDIT-01", "name": "Audit Menyeluruh Humanize-UI Per Halaman & Section secara Paralel (Beranda, Program GVF, Pendukung & Admin)", "status": "closed" },
-    { "id": "TASTE-ALIGN-01", "name": "Penyelarasan Taste-Skill Frontend Art Direction & Micro-Interactions (Per Halaman & Section)", "status": "closed" },
-    { "id": "ANTISLOP-CODE-01", "name": "Pembersihan Komentar Slop (Decorative Separators, Workflow Narration, Card Numbering & Empty Labels) di Template Astro, Style & Data", "status": "closed" },
-    { "id": "CMS-FASE-01", "name": "Setup Astro Adapter SSR (@astrojs/node) & Database Client (Drizzle ORM / postgres)", "status": "closed" },
-    { "id": "CMS-FASE-02", "name": "Skema PostgreSQL & Seeding Awal Seluruh Halaman & Section", "status": "closed" },
-    { "id": "CMS-FASE-03", "name": "Sistem Autentikasi Admin, Session Cookie & Halaman Login (/admin/login)", "status": "closed" },
-    { "id": "CMS-FASE-04", "name": "Dashboard Admin UI & Section Manager Editor (/admin, /admin/pages/[slug])", "status": "closed" },
-    { "id": "CMS-FASE-05", "name": "Integrasi SSR Dynamic Sections & Toggle Visibility di Frontend Publik", "status": "closed" },
-    { "id": "CMS-FASE-06", "name": "Uji Coba End-to-End Realtime Section Management", "status": "closed" },
-    { "id": "ELASTIC-GALLERY-CENTER", "name": "Presisikan Elastic Gallery Accordion agar mengisi penuh 100% kontainer dan terpusat simetris", "status": "closed" },
-    { "id": "IMPECCABLE-01", "name": "Standardisasi Tipografi & Palet Warna Royal Blue (Golos Text & Royal Blue, eliminasi Inter & #006B3E)", "status": "closed" },
-    { "id": "IMPECCABLE-02", "name": "Penguatan Aksesibilitas Kritis (Pause Carousel Hero, ARIA Tab Layanan, Focus Trap Modal & Label Form)", "status": "closed" },
-    { "id": "IMPECCABLE-03", "name": "Optimasi Performa & Anti-Slop Layout (Eliminasi Layout Thrashing Width/Padding, Touch Target 44px, Eliminasi Gradien AI)", "status": "closed" },
-    { "id": "SEC-01", "name": "Section 1: Header / Navbar", "status": "closed" },
-    { "id": "SEC-02", "name": "Section 2: Hero Section with Active Carousel", "status": "closed" },
-    { "id": "SEC-03", "name": "Section 3: Empat Pilar Kebaikan", "status": "closed" },
-    { "id": "SEC-04", "name": "Section 4: Tentang Kami Wadah Kolaborasi", "status": "closed" },
-    { "id": "SEC-05", "name": "Section 5: Jelajahi Ekosistem Terpadu Interactive", "status": "closed" },
-    { "id": "SEC-06", "name": "Section 6: Empat Pilar Filantropi", "status": "closed" },
-    { "id": "SEC-07", "name": "Section 7: Dokumentasi Riil & Masterplan", "status": "closed" },
-    { "id": "SEC-08", "name": "Section 8: Temui Dewan & Pengurus GVF Interactive", "status": "closed" },
-    { "id": "SEC-09", "name": "Section 9: Video Dokumentasi Satu Kebaikan", "status": "closed" },
-    { "id": "SEC-10", "name": "Section 10: Kabar GVF 3-Column Symmetrical Grid", "status": "closed" },
-    { "id": "SEC-11", "name": "Section 11: Final CTA Konsultasi", "status": "closed" },
-    { "id": "SEC-12", "name": "Section 12: Footer Global", "status": "closed" },
-    { "id": "PROG-01", "name": "Halaman Program GVF Alignment Pen.dev", "status": "closed" },
-    { "id": "INFAQ-SEC-01", "name": "Infaq Section 1: Page Header & Breadcrumb Banner", "status": "closed" },
-    { "id": "INFAQ-SEC-02", "name": "Infaq Section 2: Pilihan Paket & Add-on Table", "status": "closed" },
-    { "id": "INFAQ-SEC-03", "name": "Infaq Section 3: Deep-Dive Program 2-Kolom", "status": "closed" },
-    { "id": "INFAQ-SEC-04", "name": "Infaq Section 4: FAQ Accordion & Eliminasi Non-Pendev", "status": "closed" },
-    { "id": "WAKAF-SEC-01", "name": "Wakaf Section 1: Page Header & Breadcrumb Banner", "status": "closed" },
-    { "id": "WAKAF-SEC-02", "name": "Wakaf Section 2: Pilihan Paket & Add-on Table", "status": "closed" },
-    { "id": "WAKAF-SEC-03", "name": "Wakaf Section 3: Deep-Dive Program 2-Kolom", "status": "closed" },
-    { "id": "WAKAF-SEC-04", "name": "Wakaf Section 4: FAQ Accordion Pen.dev", "status": "closed" },
-    { "id": "SEDEKAH-SEC-01", "name": "Sedekah Section 1: Page Header & Breadcrumb Banner", "status": "closed" },
-    { "id": "SEDEKAH-SEC-02", "name": "Sedekah Section 2: Pilihan Paket Nutrisi & Eliminasi Add-on Non-Pendev", "status": "closed" },
-    { "id": "SEDEKAH-SEC-03", "name": "Sedekah Section 3: Deep-Dive Program 2-Kolom", "status": "closed" },
-    { "id": "SEDEKAH-SEC-04", "name": "Sedekah Section 4: FAQ Accordion Pen.dev", "status": "closed" },
-    { "id": "ZAKAT-SEC-01", "name": "Zakat Section 1: Page Header & Breadcrumb Banner", "status": "closed" },
-    { "id": "ZAKAT-SEC-02", "name": "Zakat Section 2: Pilihan Paket Zakat & Eliminasi Add-on Non-Pendev", "status": "closed" },
-    { "id": "ZAKAT-SEC-03", "name": "Zakat Section 3: Deep-Dive Program 2-Kolom", "status": "closed" },
-    { "id": "ZAKAT-SEC-04", "name": "Zakat Section 4: FAQ Accordion Pen.dev", "status": "closed" },
-    { "id": "ABOUT-SEC-01", "name": "Halaman Tentang Kami sesuai Pen.dev BtC15", "status": "closed" },
-    { "id": "PARTNER-SEC-01", "name": "Halaman Kemitraan sesuai Pen.dev EHsHA", "status": "closed" },
-    { "id": "CONTACT-SEC-01", "name": "Halaman Kontak sesuai Pen.dev AlCVn", "status": "closed" },
-    { "id": "3D-GALLERY-01", "name": "Optimasi 3D Parallax Gallery: Light Mode, Full Viewport, Ringan 60fps & Eliminasi Teks Berulang", "status": "closed" },
-    { "id": "ABOUT-GALLERY-ELASTIC", "name": "Ganti Galeri Tentang Kami ke Elastic Gallery (Horizontal Accordion)", "status": "closed" },
-    { "id": "SEO-FND-01", "name": "Fondasi Meta Tags, Canonical URL Dinamis, Twitter Cards, & OpenGraph di BaseLayout & Halaman Publik", "status": "closed" },
-    { "id": "SEO-ROBOTS-SITEMAP-01", "name": "Implementasi robots.txt & Dynamic SSR Sitemap XML (/sitemap.xml) di Astro", "status": "closed" },
-    { "id": "SEO-SCHEMA-JSONLD-01", "name": "Utility Generator Schema.org & Integrasi JSON-LD (Organization, WebSite, FAQPage, DonateAction, BreadcrumbList, NewsArticle)", "status": "closed" },
-    { "id": "SEO-GEO-LLMSTXT-01", "name": "Generative Engine Optimization (GEO/AEO) via llms.txt & llms-full.txt", "status": "closed" },
-    { "id": "SEO-IMG-VERIFY-01", "name": "Image SEO (Alt, Loading Lazy, Decoding Async) & Uji Validasi Build Empiris (TypeScript Check & Astro Build)", "status": "closed" },
-    { "id": "NAVBAR-CONTRAST-01", "name": "Perbaikan Kontras & Visibilitas Navbar pada Halaman Berlatar Terang (/kabar dan /kabar/[slug]) dengan Architectural Dark Banner Standar ISAVO", "status": "closed" },
-    { "id": "ASSETS-CLEAN-KEBAB-CASE-01", "name": "Pembersihan Symlink Duplikat & Rename Permanen Folder/File Bahan Konten ke Kebab-Case", "status": "closed" },
-    { "id": "HOME-FONT-GOLOS-ALIGN-01", "name": "Penyelarasan Tipografi Halaman Beranda dengan Halaman Lain Menggunakan Font Resmi Golos Text Penuh", "status": "closed" },
-    { "id": "HOME-FONT-WEIGHT-LOCAL-01", "name": "Penyelarasan Font Weight Heading Beranda (400 ke 600/700 Tebal) & Font Lokal Woff2 Golos Text", "status": "closed" },
-    { "id": "MASONRY-GRID-VISIBILITY-FIX-01", "name": "Perbaikan Blank Putih MasonryGrid Eliminasi useInView Opacity 0 Framer Motion", "status": "closed" },
-    { "id": "RESTORE-ELASTIC-GALLERY-01", "name": "Restorasi Galeri Beranda ke Komponen Resmi ElasticGallery Horizontal Accordion ISAVO", "status": "closed" },
-    { "id": "TEXT-JUSTIFY-SECTIONS-01", "name": "Penyelarasan Text-Align Justify pada Seluruh Paragraf, Lead Text, Deskripsi Program & Konten Editorial di Semua Seksi Website", "status": "closed" },
-    { "id": "MODULARIZE-PHASE-1-DATA-DB-01", "name": "Modularisasi & Pemecahan File Data programs.ts dan Database lib/db/index.ts (Maksimal < 1.000 Baris Tanpa Breaking Changes)", "status": "closed" },
-    { "id": "MODULARIZE-PHASE-2-FRONTEND-LAYOUT-01", "name": "Modularisasi Frontend Publik & Layout Stylesheet Extraction (ProgramLayout.astro, kabar/[slug].astro, ZakatCalculatorSection.astro < 1.000 Baris)", "status": "closed" },
-    { "id": "MODULARIZE-PHASE-3-ADMIN-CMS-01", "name": "Modularisasi Admin Panel CMS & Client Scripts (donatur/index.astro, kabar/index.astro, pages/[slug].astro, roles/index.astro < 1.000 Baris)", "status": "closed" },
-    { "id": "FORMAT-ZAKAT-CLEAN-COPY-01", "name": "Penyempurnaan Format & Tipografi Narasi Zakat (Fitrah, Maal, Penghasilan) Tanpa Penomoran Kaku pada Program Data & Dokumentasi GVF", "status": "closed" },
-    { "id": "FORMAT-ALL-PROGRAMS-CLEAN-COPY-01", "name": "Standardisasi Penulisan Tipografi Narasi & Paket Seluruh Program (Infak, Sedekah, Wakaf) Tanpa Prefiks Huruf & Angka Kaku", "status": "closed" },
-    { "id": "TEXT-JUSTIFY-COMPREHENSIVE-ALIGN-01", "name": "Penyelarasan Global Text-Align Justify untuk Seluruh Paragraf, Deliverables, Lead Text & Intro Program di Semua Halaman Website", "status": "closed" },
-    { "id": "MIGRATE-GOODS-DONATION-TO-INFAQ-01", "name": "Migrasi & Penyelarasan Donasi Natura Barang (Semen) ke Kategori Program Infaq pada Database Neon PostgreSQL & Frontend Live Feed", "status": "closed" },
-    { "id": "PURGE-REKOMENDASI-PROGRAM-BADGES-01", "name": "Eliminasi Menyeluruh Badge Gimmick 'Rekomendasi Program' & Border Tebal Populer pada Kartu Paket Program (Infaq, Sedekah, Wakaf, Zakat) Sesuai Standar Anti-Slop", "status": "closed" },
-    { "id": "FIX-PAGE-BANNER-OVERLAYS-01", "name": "Perjelas foto latar & seragamkan overlay gelap netral di semua header banner halaman", "status": "closed" },
-    { "id": "FIX-TENTANG-BANNER-TITLE-1LINE-01", "name": "Jadikan judul banner halaman Tentang Kami tampil 1 baris pada desktop", "status": "closed" },
-    { "id": "UPDATE-HERO-SLIDE-4-ZAKAT-01", "name": "Pembaruan konten Slide 4 Hero Beranda (Zakat Mal & Zakat Fitrah) di frontend & Neon DB", "status": "closed" },
-    { "id": "UPDATE-MASJID-SUM-TARGET-01", "name": "Perbarui formula Dana Terhimpun Masjid (ikutkan sedekah berakad masjid) & ubah target kebutuhan ke Rp 1.310.753.350", "status": "closed" },
-    { "id": "REMOVE-PROGRAM-HERO-CAPSULE-01", "name": "Hapus kapsul badge hero pada seluruh halaman Program (/program, Pembangunan Masjid, GOTA SSM)", "status": "closed" },
-    { "id": "HALLMARK-AUDIT-FIX-PROGRAM-01", "name": "Refactor 3 halaman Program sesuai Hallmark Floor & Craft: CSS berbasis token, hapus nested card/eyebrow/kapsul, tambah foto banner /program & accordion arsitektural", "status": "closed" },
-    { "id": "REMOVE-ALL-PUBLIC-CAPSULES-01", "name": "Hapus seluruh kapsul badge dekoratif (Hero, Beranda, Tentang Kami, Kontribusi, Donatur, Kabar, Edukasi, Kontak) di seluruh halaman publik", "status": "closed" },
-    { "id": "FIX-TS2339-CONTACT-TENTANG-01", "name": "Tambahkan tipe eksplisit HeroSectionContent pada contact.astro dan tentang-kami.astro untuk mengatasi 12 error TS2339", "status": "closed" },
-    { "id": "CREATE-KONTRIBUSI-HUB-01", "name": "Pembuatan Halaman Hub Bentuk Kontribusi (/kontribusi) dengan Urutan Infak, Sedekah, Zakat, Wakaf, dan Penutup Mari Ambil Bagian", "status": "closed" },
-    { "id": "HIDE-KABAR-TAB-PUBLIC-01", "name": "Sembunyikan sementara tab Kabar & Progres pada halaman /kabar dan arahkan tab default ke Laporan", "status": "closed" },
-    { "id": "HIDE-INTERACTIVE-SERVICES-HOME-01", "name": "Sembunyikan sementara section InteractiveServicesSection pada halaman Beranda (index.astro)", "status": "closed" },
-    { "id": "HIDE-OUR-PROGRAMS-HOME-01", "name": "Sembunyikan sementara section OurProgramsSection (Satu Wadah, Empat Pilar Kebaikan) pada halaman Beranda (index.astro)", "status": "closed" },
-    { "id": "HIDE-NEWS-SECTION-HOME-01", "name": "Sembunyikan sementara section NewsSection (Kabar GVF) pada halaman Beranda (index.astro)", "status": "closed" },
-    { "id": "RESTORE-OUR-PROGRAMS-NEW-COPY-01", "name": "Tampilkan kembali OurProgramsSection di halaman Beranda dengan narasi baru 4 pilar (Infak, Sedekah, Zakat, Wakaf)", "status": "closed" },
-    { "id": "HIDE-WORKFLOW-TENTANG-01", "name": "Sembunyikan sementara section Bagaimana Kebaikan Bergerak Membangun Ekosistem pada halaman Tentang Kami", "status": "closed" },
-    { "id": "FIX-FACILITY-TITLE-1LINE-01", "name": "Jadikan judul Dokumentasi Kawasan & Fasilitas Skill Village tampil 1 baris di desktop pada tentang-kami.astro", "status": "closed" },
-    { "id": "HIDE-TENTANG-KAMI-MENU-01", "name": "Sembunyikan sementara menu Tentang Kami pada Navbar (desktop & mobile) dan Footer", "status": "closed" },
-    { "id": "ADD-REPORT-GALLERY-IMAGES-01", "name": "Tambah fitur galeri foto dokumentasi pada menu Laporan (/kabar?tab=laporan) beserta upload multi-foto MinIO S3 di Admin (/admin/kabar)", "status": "closed" },
-    { "id": "UPDATE-LAPORAN-HEADING-COPY-01", "name": "Perbarui judul dan subjudul bagian Laporan Transparansi & Dokumentasi pada halaman /kabar", "status": "closed" },
-    { "id": "FIX-REPORT-CARD-GRID-WIDTH-01", "name": "Perbaiki lebar kartu laporan di .kabar-reports-grid agar proporsional (auto-fill) saat hanya ada 1 laporan", "status": "closed" },
-    { "id": "HIDE-REPORT-PDF-LIST-01", "name": "Sembunyikan sementara daftar kartu dokumen PDF laporan pada tab Laporan (/kabar) sambil mempertahankan rekap donasi, tombol daftar donatur, dan galeri dokumentasi", "status": "closed" },
-    { "id": "REMOVE-PERCENTAGE-TEXT-01", "name": "Hapus teks persentase (4%) pada halaman Program, Pembangunan Masjid, InfaqMaterialSection, dan DonaturTransparencySection", "status": "closed" },
-    { "id": "ADD-TWO-FOCUS-TENTANG-01", "name": "Tambahkan seksi Dua Fokus Utama, Satu Gerakan Kebaikan (Masjid & GOTA) pada halaman Tentang Kami tanpa menghapus teks lama", "status": "closed" },
-    { "id": "REMOVE-AB-PREFIX-TENTANG-01", "name": "Hapus awalan huruf A dan B pada judul kartu Dua Fokus Utama di tentang-kami.astro", "status": "closed" },
-    { "id": "HIDE-GOODS-DONATION-HOME-01", "name": "Sembunyikan sementara section GoodsDonationSection (Ingin Berdonasi dalam Bentuk Barang?) pada halaman Beranda (index.astro)", "status": "closed" },
-    { "id": "UPDATE-TENTANG-KAMI-PHILANTHROPY-SECTION-01", "name": "Ganti seksi Menghidupkan Banyak Kebermanfaatan di halaman Tentang Kami (/tentang-kami) menjadi Menghadirkan Kebermanfaatan melalui Filantropi (2 program utama: Masjid & GOTA) dan kembalikan Beranda ke kondisi semula", "status": "closed" },
-    { "id": "UPDATE-HOME-OUR-PROGRAMS-HEADING-01", "name": "Perbarui judul dan deskripsi seksi OurProgramsSection di halaman Beranda menjadi Pilihan Kebaikan Untuk Mendukung Sesama", "status": "closed" },
-    { "id": "HIDE-WORKFLOW-SECTION-HOME-01", "name": "Sembunyikan sementara section WorkflowSection (Infak, Sedekah, Zakat, dan Wakaf: Empat Instrumen Filantropi) pada halaman Beranda (index.astro)", "status": "closed" },
-    { "id": "REORDER-HOME-VIDEO-AFTER-PROGRAMS-01", "name": "Pindahkan VideoSection tepat setelah section Pilihan Kebaikan Untuk Mendukung Sesama (OurProgramsSection) pada halaman Beranda (index.astro)", "status": "closed" },
-    { "id": "UPDATE-HOME-ABOUT-SPLIT-PRINSIP-01", "name": "Perbarui konten AboutSplitSection pada Beranda menjadi Prinsip Pengelolaan GVF (6 poin prinsip pengelolaan) pada komponen dan Neon DB", "status": "closed" },
-    { "id": "UPDATE-HOME-FINAL-CTA-COPY-01", "name": "Perbarui judul, deskripsi, dan teks tombol FinalCtaSection pada halaman Beranda menjadi Mari Terhubung dengan Global Village Fund", "status": "closed" },
-    { "id": "ADD-META-PIXEL-GVF-01", "name": "Pembuatan Meta Pixel baru GVF (gvf.permatacendekia.or.id) di Ad Account Skillage Ads dan integrasi tracking PageView, ViewContent, dan Contact WA di Astro Web", "status": "closed" }
+    {
+      "id": "HERO-UNIFY-OVERLAY-SLIDE3-01",
+      "name": "Penyeragaman Scrim Gelap Netral Seluruh Slide Hero Beranda & Pembaruan Teks Slide 3 GOTA SSM",
+      "status": "closed"
+    },
+    {
+      "id": "ADMIN-USER-FRIENDLY-FORMS-01",
+      "name": "Penyederhanaan Seluruh Kolom Input, Dropdown Tujuan Halaman, Accordion Kartu, dan Penghapusan Istilah Teknis di Seluruh Modal & Drawer Admin CMS",
+      "status": "closed"
+    },
+    {
+      "id": "SYNC-ADMIN-FAVICON-01",
+      "name": "Penyelarasan Favicon Dashboard Admin & Login (/favicon.webp) Sesuai Halaman Web Publik",
+      "status": "closed"
+    },
+    {
+      "id": "FIX-HERO-TS7006-01",
+      "name": "Penambahan Tipe Eksplisit HeroSlide & HeroSlideButton pada HeroSection.astro untuk Mengatasi TS7006",
+      "status": "closed"
+    },
+    {
+      "id": "FIX-HERO-SLIDE-3-OVERLAY-01",
+      "name": "Penggantian Overlay Biru Pekat Slide 3 Hero Beranda Menjadi Scrim Gelap Netral",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-HERO-SLIDE-3-GOTA-01",
+      "name": "Pembaruan Copywriting Slide 3 Hero Beranda (GOTA SSM)",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-HERO-SLIDE-2-MASJID-01",
+      "name": "Pembaruan Copywriting Slide 2 Hero Beranda (Pembangunan Masjid Taman Khairu Ummah Sughro)",
+      "status": "closed"
+    },
+    {
+      "id": "REFINE-KONTRIBUSI-SUM-BERANDA-TENTANG-01",
+      "name": "Pembersihan 4 Section Baru Bentuk Kontribusi, Penghitungan Real-Time SQL SUM Dana Terhimpun, dan Pembaruan Copywriting Beranda & Tentang Kami",
+      "status": "closed"
+    },
+    {
+      "id": "RESTRUCTURE-7-MENU-WEB-ADMIN-01",
+      "name": "Restrukturisasi 7 Menu Akhir Website Profil (Program Pembangunan Masjid & GOTA SSM, Bentuk Kontribusi, Edukasi & Kajian, Kabar & Laporan) dan Sinkronisasi Dashboard Admin + Neon PostgreSQL",
+      "status": "closed"
+    },
+    {
+      "id": "RESOLVE-PORT-CONFLICT-FILANTROFI-PORT-3000-01",
+      "name": "Penyelesaian Bentrok Port Dev Server: Menghentikan PID 40796 & Menjalankan Filantrofi Web di Port Terisolasi 3000",
+      "status": "closed"
+    },
+    {
+      "id": "VERIFY-DB-AND-RUN-DEV-SERVERS-01",
+      "name": "Verifikasi Migrasi Neon PostgreSQL (7/7 E2E Pass) & Menjalankan Dev Server Lokal Filantrofi (Port 4322) serta GVF (Port 4321)",
+      "status": "closed"
+    },
+    {
+      "id": "EXEC-FILANTROFI-WEB-SUBAGENTS-01",
+      "name": "Eksekusi Pembangunan Komponen & Halaman Filantrofi Web (Astro) Melalui Parallel Subagents (Navigasi, Mobile Bottom Nav, Detail Multi-Tab, Doa 'Aamiin', dan Alur Checkout)",
+      "status": "closed"
+    },
+    {
+      "id": "PLAN-REVERSE-WEB-DESIGN-MENU-FLOW-01",
+      "name": "Penyusunan Master Plan Lengkap Reverse Engineering Web amalsholeh.com (Design System, Menu & Navigasi, Alur Donasi, Doa 'Aamiin', dan Blueprint Astro)",
+      "status": "closed"
+    },
+    {
+      "id": "ALIGN-FILANTROFI-WEBSITE-MOBILE-STRUCTURE-01",
+      "name": "Penataan Struktur Folder Utama filantrofi dengan Subfolder website (Astro) dan mobile (React Native)",
+      "status": "closed"
+    },
+    {
+      "id": "SETUP-FILANTROFI-REVERSE-RN-01",
+      "name": "Inisialisasi Folder filantrofi untuk Reverse Engineering Analisis Referensi amalsholeh.com & Pondasi Mobile React Native",
+      "status": "closed"
+    },
+    {
+      "id": "PUSH-MAIN-AND-DEPLOY-CF-02",
+      "name": "Push Perubahan Dinamisasi Kabar GVF ke Remote Main & Eksekusi Deployment Cloudflare Pages Production (wakaf-astro)",
+      "status": "closed"
+    },
+    {
+      "id": "DYNAMIC-NEWS-SECTION-ADMIN-01",
+      "name": "Dinamisasi Teks & Gambar Seksi Kabar GVF (NewsSection) Terhubung Dashboard Admin (/admin/pages/home & /admin/kabar) Serta Verifikasi Build 100%",
+      "status": "closed"
+    },
+    {
+      "id": "PUSH-MAIN-AND-DEPLOY-CF-01",
+      "name": "Push Perubahan ke Remote Main & Eksekusi Deployment Cloudflare Pages Production (wakaf-astro)",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-ALL-PHONE-TO-2326-01",
+      "name": "Penyelarasan Total Nomor Kontak Telepon & WhatsApp Bawaan ISAVO (0878-6599-4786) Menjadi Nomor Resmi Admin GVF (0812-2683-2326 / 6281226832326) di Seluruh Komponen Website",
+      "status": "closed"
+    },
+    {
+      "id": "ADMIN-IMAGE-ASPECT-RATIO-UPDATE-DELETE-01",
+      "name": "Standardisasi Rasio Gambar Proporsional Serta Fitur Update & Hapus Gambar pada Seluruh Area Unggah Media Admin CMS (Section General, Hero Carousel, Twin Images, Showcase Cards & Kabar)",
+      "status": "closed"
+    },
+    {
+      "id": "ADMIN-PROGRAM-SECTIONS-ALIGN-01",
+      "name": "Sinkronisasi Jumlah Section & Fitur Editor Dinamis Halaman Program (Wakaf, Infaq, Sedekah, Zakat) di Dashboard Admin CMS (/admin/pages/[slug]) Sesuai Halaman Publik",
+      "status": "closed"
+    },
+    {
+      "id": "DYNAMIC-ALL-PAGES-IMAGES-ADMIN-CMS-01",
+      "name": "Dinamisasi Seluruh Gambar di Semua Halaman (Beranda, Tentang Kami, Kemitraan, Kontak, Program) Terhubung Database Neon PostgreSQL & Pengunggahan Neon S3 via Dashboard Admin CMS",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-ABOUT-SPLIT-GROUP-PHOTO-01",
+      "name": "Pembaruan Foto Riil Lengkap Ustadz & Duta Santri (7 Orang) pada Seksi AboutSplitSection (Satu Wadah, Empat Pilar Penggerak Kebaikan) di Beranda Sesuai Unggahan Pengguna",
+      "status": "closed"
+    },
+    {
+      "id": "ADMIN-HERO-4-SLIDES-EDITOR-01",
+      "name": "Implementasi Pengelolaan 4 Slide Hero Carousel di Dashboard Admin CMS (/admin/pages/home), Sinkronisasi Database Neon PostgreSQL, dan Integrasi Komponen HeroSection Dinamis",
+      "status": "closed"
+    },
+    {
+      "id": "DEPLOY-CLOUDFLARE-PAGES-02",
+      "name": "Eksekusi Deployment Cloudflare Pages wakaf-astro (Perapihan Deliverables Tanpa Strip, Foto Riil Tentang Kami, Scrollbar Estetik & Eliminasi Prefiks ABCD)",
+      "status": "closed"
+    },
+    {
+      "id": "PURGE-NESTED-CARD-GUARANTEES-GRID-01",
+      "name": "Eliminasi Anti-Pattern Kotak di dalam Kotak (Nested Card) pada .pen-guarantees-grid di Seluruh Halaman Program",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-HOME-YOUTUBE-VIDEO-01",
+      "name": "Pembaruan Link & ID Video YouTube Dokumentasi Beranda dengan Video Resmi Terbaru (UDuRQb4ABBs)",
+      "status": "closed"
+    },
+    {
+      "id": "REFINE-DELIVERABLES-LAYOUT-NO-DASH-01",
+      "name": "Perapihan Tata Letak Deliverables Kartu Paket (Eliminasi Tanda Pisah Strip/Dash '—', Pemisahan Judul & Deskripsi Berjenjang, dan Penghapusan Justify Renggang Menjadi Left-Align Rapi)",
+      "status": "closed"
+    },
+    {
+      "id": "PURGE-404-PORTFOLIO-BUTTON-01",
+      "name": "Eliminasi Tombol 404 'Lihat Lebih Banyak' pada ProgramLayout dan Penyelarasan Link Dokumentasi Kawasan ke /tentang-kami",
+      "status": "closed"
+    },
+    {
+      "id": "PURGE-ABC-NUMBER-PREFIXES-ALL-PROGRAMS-01",
+      "name": "Eliminasi Total Awalan Huruf (A, B, C) dan Angka (1, 2, 3) pada Judul Paket Semua Program (Sedekah, Infaq, Zakat, Wakaf) di Database PostgreSQL & Sanitasi Komponen UI",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-SEDEKAH-CONTENT-COPY-01",
+      "name": "Pbaruan Total Narasi, Paket & Rincian Deliverables Program Sedekah Sesuai Dokumen Revisi Resmi (Pangan, Fasilitas, Pendidikan, Keahlian & Jasa) Tanpa Mengubah Database Donatur",
+      "status": "closed"
+    },
+    {
+      "id": "CUSTOM-AESTHETIC-SCROLLBAR-01",
+      "name": "Implementasi Custom UI Scrollbar Estetik & Modern Global (Slim Floating Pill, Brand Blue Hover, Eliminasi Tombol Panah Kaku & Dukungan Cross-Browser)",
+      "status": "closed"
+    },
+    {
+      "id": "TENTANG-KAMI-EKOSISTEM-4-REAL-PHOTOS-01",
+      "name": "Penerapan 4 Foto Riil Autentik Unggahan Pengguna pada Seksi Ekosistem 'Satu Kepedulian Menghidupkan Banyak Kebermanfaatan' Halaman Tentang Kami (Pendidikan, Keagamaan, Hunian, Kemandirian & Ketahanan Pangan)",
+      "status": "closed"
+    },
+    {
+      "id": "ABOUT-INTRO-CLEAN-ALIGN-01",
+      "name": "Refactor Seksi Mengenal GVF (Tentang Kami): Eliminasi Kotak 3 Hektare, Penyatuan Alur Narasi Kolom Kiri & Showcase Visual Gedung Megah Kolom Kanan",
+      "status": "closed"
+    },
+    {
+      "id": "TENTANG-KAMI-EKOSISTEM-REDESIGN-01",
+      "name": "Redesain Seksi Pengembangan Ekosistem Halaman Tentang Kami Menjadi 5 Pilar Keberlanjutan Sesuai Referensi & Integrasi Penuh S3",
+      "status": "closed"
+    },
+    {
+      "id": "MOBILE-FRIENDLY-ALL-PAGES-MENU-SECTIONS-01",
+      "name": "Audit & Implementasi Standarisasi Mobile-Friendly Komprehensif pada Seluruh Menu, Drawer Navigasi, Seksi, Halaman Publik Donatur, Program, dan Beranda",
+      "status": "closed"
+    },
+    {
+      "id": "PUBLIC-DONOR-PAGE-AND-ADMIN-INTEG-01",
+      "name": "Pembuatan Halaman Khusus Publik Donatur (/donatur) Lengkap dengan Filter Program, Pencarian Real-Time, Pagination Interaktif, Kolom No Angka Murni, Serta Integrasi Langsung dengan Dashboard Admin CMS (/admin/donatur)",
+      "status": "closed"
+    },
+    {
+      "id": "REDESIGN-DONOR-TABLE-GRID-2-COL-01",
+      "name": "Redesain UI Tabel Donatur Landing Page Program Menjadi Format Ringkas 8 Baris Terkini dengan Kolom No Murni Angka, Tanpa Avatar Inisial Bulat, dan Tombol Akses Cepat ke Halaman Publik Donatur",
+      "status": "closed"
+    },
+    {
+      "id": "REDESIGN-DONOR-GRID-2-COL-01",
+      "name": "Redesain UI Feed Donatur Menjadi Grid 2 Kolom Berpenomoran Resmi Tanpa Avatar Inisial Bulat Serta Fitur Live Search & Load More",
+      "status": "closed"
+    },
+    {
+      "id": "MIGRATE-DONORS-PGBASE-TO-NEON-01",
+      "name": "Migrasi & Sinkronisasi 65 Data Donatur dan 61 Transaksi Donasi Riil dari PGbase ke Neon PostgreSQL dengan Reset Identity Aman",
+      "status": "closed"
+    },
+    {
+      "id": "ELIMINATE-NESTED-CARDS-GOODS-DONATION-01",
+      "name": "Eliminasi Anti-Pattern UI AI-Slop Nested Card (Kotak di dalam Kotak) pada GoodsDonationSection.astro, contact.astro, WakafLandSliderSection.astro, & SedekahChipsSection.astro Menjadi Clean Architectural Hairline Rows Berstandar Taste-Skill & Impeccable",
+      "status": "closed"
+    },
+    {
+      "id": "NAVBAR-MENU-ORDER-ALIGN-01",
+      "name": "Penyelarasan Urutan Menu Navigasi (Beranda, Tentang Kami, Program, Kemitraan, Kabar, Kontak) dan Standarisasi Bahasa Indonesia di Navbar Desktop & Mobile Drawer",
+      "status": "closed"
+    },
+    {
+      "id": "PURGE-ALL-ISAVO-REFERENCES-01",
+      "name": "Pembersihan Total Seluruh Referensi, Nama Class CSS, Komentar, dan Properti 'isavo' Menjadi 'gvf' di Seluruh Kode Sumber astro-web (0 Match Ditemukan & Lulus Build 100%)",
+      "status": "closed"
+    },
+    {
+      "id": "REMOVE-ALL-SECTION-DIVIDER-LINES-01",
+      "name": "Penghapusan Seluruh Garis Pembatas Horizontal Seksi (Full-Width Border Lines & List Dividers) di Semua Halaman (Beranda, Program, Tentang Kami, Kemitraan)",
+      "status": "closed"
+    },
+    {
+      "id": "REMOVE-ALL-SECTION-PILL-BADGES-01",
+      "name": "Penghapusan Seluruh UI Pill Badge Section (Dot Halo & Pen Badge Pill) di Seluruh Halaman (Beranda, Tentang Kami, Kemitraan, Kontak, Kabar, & Program)",
+      "status": "closed"
+    },
+    {
+      "id": "ABOUT-SPLIT-CLEAN-BACKDROP-01",
+      "name": "Penyelarasan Visual AboutSplitSection: Eliminasi Background Hebel Semen Kasar ke Deep Navy Mesh Arsitektural & Foto Duta Santri Berprestasi 100% Unik",
+      "status": "closed"
+    },
+    {
+      "id": "FOOTER-BG-ARCH-RED-BRICK-01",
+      "name": "Pembaruan Background Footer dengan Foto Riil Arsitektur Gedung Bata Merah Atap Segitiga Sukasirna Jonggol (Focal Point 35% & Darkening Gradient)",
+      "status": "closed"
+    },
+    {
+      "id": "MASONRY-PURGE-RENDERING-01",
+      "name": "Penggantian 3 Aset Rendering ke Foto Riil Lapangan 100% Unik (Zero Duplicate Across All Pages) di MasonryGrid Showcase",
+      "status": "closed"
+    },
+    {
+      "id": "MASONRY-GRID-PURE-PHOTO-CENTER-01",
+      "name": "Integrasi Murni Foto MasonryGrid (Tanpa Teks Tambahan Sesuai Prompt Asli), Centering Simetris Container 1280px, & Proteksi Scroll Header",
+      "status": "closed"
+    },
+    {
+      "id": "VIDEO-SECTION-INLINE-AESTHETIC-01",
+      "name": "Redesain UI Play Button Estetik Berlapis & Video YouTube In-Place Section Presisi di VideoSection.astro",
+      "status": "closed"
+    },
+    {
+      "id": "MASONRY-GRID-CLEAN-UI-01",
+      "name": "Integrasi Komponen MasonryGrid 3D Tilt React Sesuai Prompt dengan Desain Kartu Rapi (Foto Jernih, Footer Keterangan Terpisah Bersih, Tanpa Overlap Berantakan, Terverifikasi Build 100%)",
+      "status": "closed"
+    },
+    {
+      "id": "MASONRY-GRID-REPLACE-ACCORDION-01",
+      "name": "Penggantian Galeri Akordeon Vertikal (ElasticGallery) dengan Komponen React MasonryGrid (3D Tilt & Framer Motion) di Halaman Beranda (ShowcaseSection), Tentang Kami, dan Kemitraan",
+      "status": "closed"
+    },
+    {
+      "id": "ALL-PAGES-REAL-IMAGES-ZERO-DUP-01",
+      "name": "Master Plan & Implementasi Pemetaan Foto Riil Lapangan (Zero-Repetition / Tanpa Duplikasi) di Seluruh Halaman Website GVF (Home, 4 Program, Tentang Kami, Kemitraan, Kontak) Bebas dari Folder design-masjid",
+      "status": "closed"
+    },
+    {
+      "id": "HIDE-LEADERSHIP-DB-01",
+      "name": "Nonaktifkan Seksi Struktur Kepengurusan (Dewan Pembina, Pengawas & Pengelola GVF) di Seluruh Halaman via Database Neon PostgreSQL",
+      "status": "closed"
+    },
+    {
+      "id": "PURGE-NON-NEON-01",
+      "name": "Pembersihan Total Database & Storage Non-Neon di astro-web (Hanya Sisakan Neon Serverless PostgreSQL & Neon S3 Storage Bucket gvf-website)",
+      "status": "closed"
+    },
+    {
+      "id": "GVF-CONTENT-REVISION-IMPLEMENT-01",
+      "name": "Implementasi Komprehensif Revisi Narasi & Konten Website GVF Sesuai Dokumen Revisi (Hero Slide 1, Intro 4 Pilar, Rincian 4 Pilar Infak/Sedekah/Zakat/Wakaf A-D, Komponen Donasi Barang WhatsApp, Nilai Ekosistem Skill Village & Footer)",
+      "status": "closed"
+    },
+    {
+      "id": "HERO-SLIDER-S3-ALIGN-01",
+      "name": "Perbaikan Path URL 4 Hero Slides Beranda & Audit Aset Gambar S3 Neon Bucket gvf-website Terverifikasi HTTP 200 & Deploy Cloudflare Pages",
+      "status": "closed"
+    },
+    {
+      "id": "CF-PAGES-DEPLOY-WORKER-TEARDOWN-01",
+      "name": "Eksekusi Deployment Cloudflare Pages wakaf-astro, Konfigurasi Environment Neon DB, Pengujian Endpoint Live, dan Teardown Cloudflare Worker Lama",
+      "status": "closed"
+    },
+    {
+      "id": "CF-PAGES-NEON-DB-01",
+      "name": "Migrasi Driver Neon Serverless HTTP untuk Cloudflare Pages & Workers, Eliminasi Fallback Socket Tailscale, serta Pembuatan Konfigurasi Deploy Pages Terverifikasi Build 100%",
+      "status": "closed"
+    },
+    {
+      "id": "PROGRAM-VISUAL-AUDIT-DEEP-CLEAN-01",
+      "name": "Audit Visual Mendalam Seluruh Gambar Halaman Program (/program/wakaf, /program/infaq, /program/sedekah, /program/zakat), Eliminasi 3D Render & Hebel Semen Mentah, Standarisasi Zakat ke Beras & Mustahik Dhuafa, Serta Perbaikan Fallback Gambar Rusak",
+      "status": "closed"
+    },
+    {
+      "id": "KABAR-DETAIL-SLOP-FIX-01",
+      "name": "Eliminasi Garis Vertikal Slop pada Lead Artikel & Pemolesan Tipografi Editorial Halaman Detail Warta (/kabar/[slug])",
+      "status": "closed"
+    },
+    {
+      "id": "BLOSSOM-CAROUSEL-INTEG-01",
+      "name": "Instalasi @blossom-carousel/web, Komponen Reusable BlossomCarousel.astro, & Integrasi Carousel Kabar Terverifikasi Build",
+      "status": "closed"
+    },
+    {
+      "id": "PLAN-REVISI-KONTEN-MASTER-GVF",
+      "name": "Implementasi & Penyelarasan Revisi Master Konten Website GVF (YPCI, 4 Pilar ZISWAF, Beranda, Tentang Kami, Kemitraan, Kontak & Foto Riil Lapangan)",
+      "status": "closed"
+    },
+    {
+      "id": "GENERATE-MASTER-DOCX-WITH-EMBEDDED-IMAGES",
+      "name": "Pembuatan 1 File Master Dokumen Word (.docx) Inventarisasi Konten & Visual GVF Terpadu dengan 42 Thumbnail Foto Asli Tersemat Langsung di Tabel",
+      "status": "closed"
+    },
+    {
+      "id": "GENERATE-2-DOCX-CONTENT-INVENTORY",
+      "name": "Pembuatan 2 Dokumen Word (.docx) Inventarisasi Konten, Narasi & Aset Gambar GVF untuk Diskusi & Pengisian Tim Terverifikasi",
+      "status": "closed"
+    },
+    {
+      "id": "ABOUT-REMOVE-REDUNDANT-TEXT-01",
+      "name": "Eliminasi Redundansi Teks 'Tentang Kami' pada Hero Banner Breadcrumb dan Badge Pill Section Intro",
+      "status": "closed"
+    },
+    {
+      "id": "ABOUT-PAGE-TITLES-ALIGN",
+      "name": "Penyelarasan Judul Banner Hero (Tentang Kami) dan Judul Section Intro (Mengenal Global Village Fund)",
+      "status": "closed"
+    },
+    {
+      "id": "HERO-CONTROLS-SUBTLE-MINI-01",
+      "name": "Pengecilan Ukuran & Pengurangan Kontras Kontrol Slide Manual Hero agar Lebih Halus dan Elegan (Opacity 0.55, Tombol 22px, Dot 14px)",
+      "status": "closed"
+    },
+    {
+      "id": "HERO-MANUAL-CONTROLS-01",
+      "name": "Implementasi Tombol Kontrol Manual & Indikator Slide Hero Beranda (Prev, Next, Dots, & Pause)",
+      "status": "closed"
+    },
+    {
+      "id": "HERO-SLIDE-1-VERTICAL-ALIGN",
+      "name": "Penyesuaian Posisi Vertikal Konten & Framing Slide 1 Hero Beranda agar Tidak Terpotong ke Atas (Lift Deck -24px, Padding Efisien & Object Position 80%)",
+      "status": "closed"
+    },
+    {
+      "id": "HERO-4-SLIDES-REAL-ASSETS",
+      "name": "Penyelarasan 4 Slide Hero Beranda GVF dengan 4 Foto Riil Autentik Lapangan (Masjid Konstruksi, Kajian Whiteboard, Halaqah Adab, & Lorong Asrama Bata Merah) S3 Terverifikasi Build",
+      "status": "closed"
+    },
+    {
+      "id": "HOME-HERO-SLIDES-01",
+      "name": "Pembaruan Teks 4 Slide Hero Beranda (Membangun Kebaikan, Menghubungkan Kebaikan, Dari Kepedulian Menuju Kemandirian, Menguatkan Ekosistem)",
+      "status": "closed"
+    },
+    {
+      "id": "DIFF-IMAGES-PAGES-01",
+      "name": "Diversifikasi Gambar Unik Non-Repetitif per Halaman Berbasis 70 Aset Riil MinIO S3",
+      "status": "closed"
+    },
+    {
+      "id": "CONTENT-S3-ALIGN-01",
+      "name": "Pembaruan Gambar dan Teks Diskusi Mendalam Terintegrasi Penuh MinIO S3 (Hero, Tentang Kami, Program, dan Showcase)",
+      "status": "closed"
+    },
+    {
+      "id": "LP-UIUX-WAKAFRUTIN-01",
+      "name": "Redesain UI/UX Landing Page Masjid Khairu Ummah Sugro berbasis Desain Sistem Wakaf-Rutin dengan Konten, Aset & Video Asli",
+      "status": "in_progress"
+    },
+    {
+      "id": "ADMIN-TAB-PERSIST-01",
+      "name": "Persistensi Tab Aktif (Roles & Users di /admin/roles dan Donatur & Alokasi di /admin/donatur) via URL Hash & LocalStorage saat Refresh",
+      "status": "closed"
+    },
+    {
+      "id": "ADMIN-USER-PW-EYE-01",
+      "name": "Fitur Toggle Show/Hide Password dengan Ikon Mata (Lucide SVG Eye & EyeOff) pada Modal Input/Edit Akun Pengguna di /admin/roles",
+      "status": "closed"
+    },
+    {
+      "id": "ADMIN-USER-CRUD-01",
+      "name": "Fitur CRUD Pengguna Admin (Tambah Akun Baru, Edit Profil/Password/Role, Hapus Akun, Validasi Bcrypt & Proteksi Akun Sendiri di /admin/roles)",
+      "status": "closed"
+    },
+    {
+      "id": "DONATUR-INPUT-KODE-TGL-01",
+      "name": "Penambahan Kolom Input Kode Transaksi & Tanggal Transaksi pada Form Donasi Admin (/admin/donatur), Integrasi API Create & Update, serta Drizzle ORM",
+      "status": "closed"
+    },
+    {
+      "id": "DONATUR-LABEL-CRUD-01",
+      "name": "Fitur Label & CRUD Label Donatur (Tabel labels & donor_labels PostgreSQL, API CRUD, Modal Kelola Label, Penandaan di Drawer, Badge di Tabel, & Filter Label)",
+      "status": "closed"
+    },
+    {
+      "id": "ADMIN-FILTER-NOMINAL-CUSTOM-01",
+      "name": "Kolom Input Dinamis Filter Rentang Nominal Min & Max (Format Rupiah & Integrasi Preset) di /admin/donatur",
+      "status": "closed"
+    },
+    {
+      "id": "ADMIN-FILTER-NOMINAL-01",
+      "name": "Filter menurut nominal donasi (preset rentang nominal & kalkulasi realtime dengan pagination) di /admin/donatur",
+      "status": "closed"
+    },
+    {
+      "id": "ADMIN-RBAC-ROLES-01",
+      "name": "Sistem Role & Hak Akses Menu Dinamis dengan Checkbox (Cekbk) Per Menu di Admin CMS & Pengaturan Izin Akses Sidebar",
+      "status": "closed"
+    },
+    {
+      "id": "ADMIN-SIDEBAR-COLLAPSE-01",
+      "name": "Fitur Sidebar Collapsible (Expand/Collapse Compact Mode) di AdminLayout dengan Persistensi State LocalStorage",
+      "status": "closed"
+    },
+    {
+      "id": "ADMIN-PAGINATION-01",
+      "name": "Komponen Pagination Interaktif untuk Tabel Donatur & Penerimaan serta Tabel Realisasi Alokasi Kas (Page Selector, Prev/Next, & Status Items)",
+      "status": "closed"
+    },
+    {
+      "id": "CASH-ALLOC-TABS-01",
+      "name": "Implementasi Tab Realisasi Alokasi Kas (Debit-Kredit-Saldo) di /admin/donatur Terintegrasi DB PostgreSQL (Drizzle ORM), API CRUD, & MinIO S3",
+      "status": "closed"
+    },
+    {
+      "id": "DONATUR-SEED-MKU-01",
+      "name": "Seeding 57 Transaksi Donasi Masjid Khairu Ummah ke Shodaqoh/Sedekah (/program/sedekah) Senilai Rp 55.927.000, Update Kredensial Admin, & Standardisasi 4 Program Resmi Web (Wakaf, Infaq, Sedekah, Zakat)",
+      "status": "closed"
+    },
+    {
+      "id": "BRAND-LOGO-GVF-01",
+      "name": "Penerapan Logo Baru Global Village Fund (3D Silver-Gold) di Komponen Publik (Program Consultation Box, Footer, dan Navbar)",
+      "status": "closed"
+    },
+    {
+      "id": "PROGRAM-PACKAGES-CMS-01",
+      "name": "Sinkronisasi Skema DB PostgreSQL & Visual Package Editor di Admin CMS untuk Seluruh Halaman Program (Wakaf, Infaq, Sedekah, Zakat) Secara Paralel",
+      "status": "closed"
+    },
+    {
+      "id": "PROGRAM-DONORS-FEED-01",
+      "name": "Transformasi Tabel Add-on Tambahan menjadi Live Donatur Feed per Kategori Program di Halaman Publik (Wakaf, Infaq, Sedekah, Zakat) Terintegrasi DB PostgreSQL",
+      "status": "closed"
+    },
+    {
+      "id": "DONATUR-ACTION-DEBUG-01",
+      "name": "Investigasi dan Perbaikan Tombol Aksi di Menu Donatur (/admin/donatur)",
+      "status": "closed"
+    },
+    {
+      "id": "MINIO-S3-INTEG-01",
+      "name": "Integrasi Penuh MinIO S3 (Upload di Section Editor Admin, Perbaikan PathStyle Client & Migrasi Batch Gambar ke S3) secara Paralel",
+      "status": "closed"
+    },
+    {
+      "id": "SIDEBAR-ROBUST-01",
+      "name": "Perbaikan Log & Ketahanan Menu Sidebar Admin CMS (Pencegahan CONNECT_TIMEOUT Tailscale, Fallback DB Safe-Mode & Penghapusan Konflik ClientRouter)",
+      "status": "closed"
+    },
+    {
+      "id": "DONATUR-DB-01",
+      "name": "Penambahan skema donors & donations di Drizzle ORM serta eksekusi DDL migrasi PostgreSQL",
+      "status": "closed"
+    },
+    {
+      "id": "DONATUR-API-01",
+      "name": "Pembuatan API endpoint CRUD donatur, upload bukti MinIO S3, dan verifikasi pembayaran",
+      "status": "closed"
+    },
+    {
+      "id": "DONATUR-UI-01",
+      "name": "Pembuatan halaman dashboard /admin/donatur dengan kartu ringkasan, tabel data, dan filter",
+      "status": "closed"
+    },
+    {
+      "id": "DONATUR-DRAWER-01",
+      "name": "Implementasi Slide-Over Drawer samping kanan 70% untuk form tambah/edit donatur & transaksi",
+      "status": "closed"
+    },
+    {
+      "id": "DONATUR-WA-01",
+      "name": "Integrasi generator link WhatsApp konfirmasi/kwitansi dan navigasi sidebar AdminLayout",
+      "status": "closed"
+    },
+    {
+      "id": "DONATUR-TEST-01",
+      "name": "Pengujian end-to-end, validasi TypeScript (tsc --noEmit), dan build verifikasi",
+      "status": "closed"
+    },
+    {
+      "id": "UIVERSE-BTN-01",
+      "name": "Penerapan Efek Animasi Tombol Uiverse (Circle Ripple Expansion Biru ISAVO) pada Hero, Program Portofolio, About & Kontak WA secara Paralel",
+      "status": "closed"
+    },
+    {
+      "id": "HUMANIZE-FIX-01",
+      "name": "Perbaikan Humanize-UI Home & Navigasi Global (Ghost links, Kontak WA, Kontras News, A11y Leadership, Bersihkan Kode Mati)",
+      "status": "closed"
+    },
+    {
+      "id": "HUMANIZE-FIX-02",
+      "name": "Perbaikan Humanize-UI Program GVF & Data Filantropi (Copywriting Filantropi, Rincian Alokasi, Data Jonggol, SVG Icons)",
+      "status": "closed"
+    },
+    {
+      "id": "HUMANIZE-FIX-03",
+      "name": "Perbaikan Humanize-UI Halaman Pendukung, Admin CMS & ElasticGallery (Mobile Drawer Admin, WA Redirect, Font & Asset Lokal)",
+      "status": "closed"
+    },
+    {
+      "id": "HUMANIZE-AUDIT-01",
+      "name": "Audit Menyeluruh Humanize-UI Per Halaman & Section secara Paralel (Beranda, Program GVF, Pendukung & Admin)",
+      "status": "closed"
+    },
+    {
+      "id": "TASTE-ALIGN-01",
+      "name": "Penyelarasan Taste-Skill Frontend Art Direction & Micro-Interactions (Per Halaman & Section)",
+      "status": "closed"
+    },
+    {
+      "id": "ANTISLOP-CODE-01",
+      "name": "Pembersihan Komentar Slop (Decorative Separators, Workflow Narration, Card Numbering & Empty Labels) di Template Astro, Style & Data",
+      "status": "closed"
+    },
+    {
+      "id": "CMS-FASE-01",
+      "name": "Setup Astro Adapter SSR (@astrojs/node) & Database Client (Drizzle ORM / postgres)",
+      "status": "closed"
+    },
+    {
+      "id": "CMS-FASE-02",
+      "name": "Skema PostgreSQL & Seeding Awal Seluruh Halaman & Section",
+      "status": "closed"
+    },
+    {
+      "id": "CMS-FASE-03",
+      "name": "Sistem Autentikasi Admin, Session Cookie & Halaman Login (/admin/login)",
+      "status": "closed"
+    },
+    {
+      "id": "CMS-FASE-04",
+      "name": "Dashboard Admin UI & Section Manager Editor (/admin, /admin/pages/[slug])",
+      "status": "closed"
+    },
+    {
+      "id": "CMS-FASE-05",
+      "name": "Integrasi SSR Dynamic Sections & Toggle Visibility di Frontend Publik",
+      "status": "closed"
+    },
+    {
+      "id": "CMS-FASE-06",
+      "name": "Uji Coba End-to-End Realtime Section Management",
+      "status": "closed"
+    },
+    {
+      "id": "ELASTIC-GALLERY-CENTER",
+      "name": "Presisikan Elastic Gallery Accordion agar mengisi penuh 100% kontainer dan terpusat simetris",
+      "status": "closed"
+    },
+    {
+      "id": "IMPECCABLE-01",
+      "name": "Standardisasi Tipografi & Palet Warna Royal Blue (Golos Text & Royal Blue, eliminasi Inter & #006B3E)",
+      "status": "closed"
+    },
+    {
+      "id": "IMPECCABLE-02",
+      "name": "Penguatan Aksesibilitas Kritis (Pause Carousel Hero, ARIA Tab Layanan, Focus Trap Modal & Label Form)",
+      "status": "closed"
+    },
+    {
+      "id": "IMPECCABLE-03",
+      "name": "Optimasi Performa & Anti-Slop Layout (Eliminasi Layout Thrashing Width/Padding, Touch Target 44px, Eliminasi Gradien AI)",
+      "status": "closed"
+    },
+    {
+      "id": "SEC-01",
+      "name": "Section 1: Header / Navbar",
+      "status": "closed"
+    },
+    {
+      "id": "SEC-02",
+      "name": "Section 2: Hero Section with Active Carousel",
+      "status": "closed"
+    },
+    {
+      "id": "SEC-03",
+      "name": "Section 3: Empat Pilar Kebaikan",
+      "status": "closed"
+    },
+    {
+      "id": "SEC-04",
+      "name": "Section 4: Tentang Kami Wadah Kolaborasi",
+      "status": "closed"
+    },
+    {
+      "id": "SEC-05",
+      "name": "Section 5: Jelajahi Ekosistem Terpadu Interactive",
+      "status": "closed"
+    },
+    {
+      "id": "SEC-06",
+      "name": "Section 6: Empat Pilar Filantropi",
+      "status": "closed"
+    },
+    {
+      "id": "SEC-07",
+      "name": "Section 7: Dokumentasi Riil & Masterplan",
+      "status": "closed"
+    },
+    {
+      "id": "SEC-08",
+      "name": "Section 8: Temui Dewan & Pengurus GVF Interactive",
+      "status": "closed"
+    },
+    {
+      "id": "SEC-09",
+      "name": "Section 9: Video Dokumentasi Satu Kebaikan",
+      "status": "closed"
+    },
+    {
+      "id": "SEC-10",
+      "name": "Section 10: Kabar GVF 3-Column Symmetrical Grid",
+      "status": "closed"
+    },
+    {
+      "id": "SEC-11",
+      "name": "Section 11: Final CTA Konsultasi",
+      "status": "closed"
+    },
+    {
+      "id": "SEC-12",
+      "name": "Section 12: Footer Global",
+      "status": "closed"
+    },
+    {
+      "id": "PROG-01",
+      "name": "Halaman Program GVF Alignment Pen.dev",
+      "status": "closed"
+    },
+    {
+      "id": "INFAQ-SEC-01",
+      "name": "Infaq Section 1: Page Header & Breadcrumb Banner",
+      "status": "closed"
+    },
+    {
+      "id": "INFAQ-SEC-02",
+      "name": "Infaq Section 2: Pilihan Paket & Add-on Table",
+      "status": "closed"
+    },
+    {
+      "id": "INFAQ-SEC-03",
+      "name": "Infaq Section 3: Deep-Dive Program 2-Kolom",
+      "status": "closed"
+    },
+    {
+      "id": "INFAQ-SEC-04",
+      "name": "Infaq Section 4: FAQ Accordion & Eliminasi Non-Pendev",
+      "status": "closed"
+    },
+    {
+      "id": "WAKAF-SEC-01",
+      "name": "Wakaf Section 1: Page Header & Breadcrumb Banner",
+      "status": "closed"
+    },
+    {
+      "id": "WAKAF-SEC-02",
+      "name": "Wakaf Section 2: Pilihan Paket & Add-on Table",
+      "status": "closed"
+    },
+    {
+      "id": "WAKAF-SEC-03",
+      "name": "Wakaf Section 3: Deep-Dive Program 2-Kolom",
+      "status": "closed"
+    },
+    {
+      "id": "WAKAF-SEC-04",
+      "name": "Wakaf Section 4: FAQ Accordion Pen.dev",
+      "status": "closed"
+    },
+    {
+      "id": "SEDEKAH-SEC-01",
+      "name": "Sedekah Section 1: Page Header & Breadcrumb Banner",
+      "status": "closed"
+    },
+    {
+      "id": "SEDEKAH-SEC-02",
+      "name": "Sedekah Section 2: Pilihan Paket Nutrisi & Eliminasi Add-on Non-Pendev",
+      "status": "closed"
+    },
+    {
+      "id": "SEDEKAH-SEC-03",
+      "name": "Sedekah Section 3: Deep-Dive Program 2-Kolom",
+      "status": "closed"
+    },
+    {
+      "id": "SEDEKAH-SEC-04",
+      "name": "Sedekah Section 4: FAQ Accordion Pen.dev",
+      "status": "closed"
+    },
+    {
+      "id": "ZAKAT-SEC-01",
+      "name": "Zakat Section 1: Page Header & Breadcrumb Banner",
+      "status": "closed"
+    },
+    {
+      "id": "ZAKAT-SEC-02",
+      "name": "Zakat Section 2: Pilihan Paket Zakat & Eliminasi Add-on Non-Pendev",
+      "status": "closed"
+    },
+    {
+      "id": "ZAKAT-SEC-03",
+      "name": "Zakat Section 3: Deep-Dive Program 2-Kolom",
+      "status": "closed"
+    },
+    {
+      "id": "ZAKAT-SEC-04",
+      "name": "Zakat Section 4: FAQ Accordion Pen.dev",
+      "status": "closed"
+    },
+    {
+      "id": "ABOUT-SEC-01",
+      "name": "Halaman Tentang Kami sesuai Pen.dev BtC15",
+      "status": "closed"
+    },
+    {
+      "id": "PARTNER-SEC-01",
+      "name": "Halaman Kemitraan sesuai Pen.dev EHsHA",
+      "status": "closed"
+    },
+    {
+      "id": "CONTACT-SEC-01",
+      "name": "Halaman Kontak sesuai Pen.dev AlCVn",
+      "status": "closed"
+    },
+    {
+      "id": "3D-GALLERY-01",
+      "name": "Optimasi 3D Parallax Gallery: Light Mode, Full Viewport, Ringan 60fps & Eliminasi Teks Berulang",
+      "status": "closed"
+    },
+    {
+      "id": "ABOUT-GALLERY-ELASTIC",
+      "name": "Ganti Galeri Tentang Kami ke Elastic Gallery (Horizontal Accordion)",
+      "status": "closed"
+    },
+    {
+      "id": "SEO-FND-01",
+      "name": "Fondasi Meta Tags, Canonical URL Dinamis, Twitter Cards, & OpenGraph di BaseLayout & Halaman Publik",
+      "status": "closed"
+    },
+    {
+      "id": "SEO-ROBOTS-SITEMAP-01",
+      "name": "Implementasi robots.txt & Dynamic SSR Sitemap XML (/sitemap.xml) di Astro",
+      "status": "closed"
+    },
+    {
+      "id": "SEO-SCHEMA-JSONLD-01",
+      "name": "Utility Generator Schema.org & Integrasi JSON-LD (Organization, WebSite, FAQPage, DonateAction, BreadcrumbList, NewsArticle)",
+      "status": "closed"
+    },
+    {
+      "id": "SEO-GEO-LLMSTXT-01",
+      "name": "Generative Engine Optimization (GEO/AEO) via llms.txt & llms-full.txt",
+      "status": "closed"
+    },
+    {
+      "id": "SEO-IMG-VERIFY-01",
+      "name": "Image SEO (Alt, Loading Lazy, Decoding Async) & Uji Validasi Build Empiris (TypeScript Check & Astro Build)",
+      "status": "closed"
+    },
+    {
+      "id": "NAVBAR-CONTRAST-01",
+      "name": "Perbaikan Kontras & Visibilitas Navbar pada Halaman Berlatar Terang (/kabar dan /kabar/[slug]) dengan Architectural Dark Banner Standar ISAVO",
+      "status": "closed"
+    },
+    {
+      "id": "ASSETS-CLEAN-KEBAB-CASE-01",
+      "name": "Pembersihan Symlink Duplikat & Rename Permanen Folder/File Bahan Konten ke Kebab-Case",
+      "status": "closed"
+    },
+    {
+      "id": "HOME-FONT-GOLOS-ALIGN-01",
+      "name": "Penyelarasan Tipografi Halaman Beranda dengan Halaman Lain Menggunakan Font Resmi Golos Text Penuh",
+      "status": "closed"
+    },
+    {
+      "id": "HOME-FONT-WEIGHT-LOCAL-01",
+      "name": "Penyelarasan Font Weight Heading Beranda (400 ke 600/700 Tebal) & Font Lokal Woff2 Golos Text",
+      "status": "closed"
+    },
+    {
+      "id": "MASONRY-GRID-VISIBILITY-FIX-01",
+      "name": "Perbaikan Blank Putih MasonryGrid Eliminasi useInView Opacity 0 Framer Motion",
+      "status": "closed"
+    },
+    {
+      "id": "RESTORE-ELASTIC-GALLERY-01",
+      "name": "Restorasi Galeri Beranda ke Komponen Resmi ElasticGallery Horizontal Accordion ISAVO",
+      "status": "closed"
+    },
+    {
+      "id": "TEXT-JUSTIFY-SECTIONS-01",
+      "name": "Penyelarasan Text-Align Justify pada Seluruh Paragraf, Lead Text, Deskripsi Program & Konten Editorial di Semua Seksi Website",
+      "status": "closed"
+    },
+    {
+      "id": "MODULARIZE-PHASE-1-DATA-DB-01",
+      "name": "Modularisasi & Pemecahan File Data programs.ts dan Database lib/db/index.ts (Maksimal < 1.000 Baris Tanpa Breaking Changes)",
+      "status": "closed"
+    },
+    {
+      "id": "MODULARIZE-PHASE-2-FRONTEND-LAYOUT-01",
+      "name": "Modularisasi Frontend Publik & Layout Stylesheet Extraction (ProgramLayout.astro, kabar/[slug].astro, ZakatCalculatorSection.astro < 1.000 Baris)",
+      "status": "closed"
+    },
+    {
+      "id": "MODULARIZE-PHASE-3-ADMIN-CMS-01",
+      "name": "Modularisasi Admin Panel CMS & Client Scripts (donatur/index.astro, kabar/index.astro, pages/[slug].astro, roles/index.astro < 1.000 Baris)",
+      "status": "closed"
+    },
+    {
+      "id": "FORMAT-ZAKAT-CLEAN-COPY-01",
+      "name": "Penyempurnaan Format & Tipografi Narasi Zakat (Fitrah, Maal, Penghasilan) Tanpa Penomoran Kaku pada Program Data & Dokumentasi GVF",
+      "status": "closed"
+    },
+    {
+      "id": "FORMAT-ALL-PROGRAMS-CLEAN-COPY-01",
+      "name": "Standardisasi Penulisan Tipografi Narasi & Paket Seluruh Program (Infak, Sedekah, Wakaf) Tanpa Prefiks Huruf & Angka Kaku",
+      "status": "closed"
+    },
+    {
+      "id": "TEXT-JUSTIFY-COMPREHENSIVE-ALIGN-01",
+      "name": "Penyelarasan Global Text-Align Justify untuk Seluruh Paragraf, Deliverables, Lead Text & Intro Program di Semua Halaman Website",
+      "status": "closed"
+    },
+    {
+      "id": "MIGRATE-GOODS-DONATION-TO-INFAQ-01",
+      "name": "Migrasi & Penyelarasan Donasi Natura Barang (Semen) ke Kategori Program Infaq pada Database Neon PostgreSQL & Frontend Live Feed",
+      "status": "closed"
+    },
+    {
+      "id": "PURGE-REKOMENDASI-PROGRAM-BADGES-01",
+      "name": "Eliminasi Menyeluruh Badge Gimmick 'Rekomendasi Program' & Border Tebal Populer pada Kartu Paket Program (Infaq, Sedekah, Wakaf, Zakat) Sesuai Standar Anti-Slop",
+      "status": "closed"
+    },
+    {
+      "id": "FIX-PAGE-BANNER-OVERLAYS-01",
+      "name": "Perjelas foto latar & seragamkan overlay gelap netral di semua header banner halaman",
+      "status": "closed"
+    },
+    {
+      "id": "FIX-TENTANG-BANNER-TITLE-1LINE-01",
+      "name": "Jadikan judul banner halaman Tentang Kami tampil 1 baris pada desktop",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-HERO-SLIDE-4-ZAKAT-01",
+      "name": "Pembaruan konten Slide 4 Hero Beranda (Zakat Mal & Zakat Fitrah) di frontend & Neon DB",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-MASJID-SUM-TARGET-01",
+      "name": "Perbarui formula Dana Terhimpun Masjid (ikutkan sedekah berakad masjid) & ubah target kebutuhan ke Rp 1.310.753.350",
+      "status": "closed"
+    },
+    {
+      "id": "REMOVE-PROGRAM-HERO-CAPSULE-01",
+      "name": "Hapus kapsul badge hero pada seluruh halaman Program (/program, Pembangunan Masjid, GOTA SSM)",
+      "status": "closed"
+    },
+    {
+      "id": "HALLMARK-AUDIT-FIX-PROGRAM-01",
+      "name": "Refactor 3 halaman Program sesuai Hallmark Floor & Craft: CSS berbasis token, hapus nested card/eyebrow/kapsul, tambah foto banner /program & accordion arsitektural",
+      "status": "closed"
+    },
+    {
+      "id": "REMOVE-ALL-PUBLIC-CAPSULES-01",
+      "name": "Hapus seluruh kapsul badge dekoratif (Hero, Beranda, Tentang Kami, Kontribusi, Donatur, Kabar, Edukasi, Kontak) di seluruh halaman publik",
+      "status": "closed"
+    },
+    {
+      "id": "FIX-TS2339-CONTACT-TENTANG-01",
+      "name": "Tambahkan tipe eksplisit HeroSectionContent pada contact.astro dan tentang-kami.astro untuk mengatasi 12 error TS2339",
+      "status": "closed"
+    },
+    {
+      "id": "CREATE-KONTRIBUSI-HUB-01",
+      "name": "Pembuatan Halaman Hub Bentuk Kontribusi (/kontribusi) dengan Urutan Infak, Sedekah, Zakat, Wakaf, dan Penutup Mari Ambil Bagian",
+      "status": "closed"
+    },
+    {
+      "id": "HIDE-KABAR-TAB-PUBLIC-01",
+      "name": "Sembunyikan sementara tab Kabar & Progres pada halaman /kabar dan arahkan tab default ke Laporan",
+      "status": "closed"
+    },
+    {
+      "id": "HIDE-INTERACTIVE-SERVICES-HOME-01",
+      "name": "Sembunyikan sementara section InteractiveServicesSection pada halaman Beranda (index.astro)",
+      "status": "closed"
+    },
+    {
+      "id": "HIDE-OUR-PROGRAMS-HOME-01",
+      "name": "Sembunyikan sementara section OurProgramsSection (Satu Wadah, Empat Pilar Kebaikan) pada halaman Beranda (index.astro)",
+      "status": "closed"
+    },
+    {
+      "id": "HIDE-NEWS-SECTION-HOME-01",
+      "name": "Sembunyikan sementara section NewsSection (Kabar GVF) pada halaman Beranda (index.astro)",
+      "status": "closed"
+    },
+    {
+      "id": "RESTORE-OUR-PROGRAMS-NEW-COPY-01",
+      "name": "Tampilkan kembali OurProgramsSection di halaman Beranda dengan narasi baru 4 pilar (Infak, Sedekah, Zakat, Wakaf)",
+      "status": "closed"
+    },
+    {
+      "id": "HIDE-WORKFLOW-TENTANG-01",
+      "name": "Sembunyikan sementara section Bagaimana Kebaikan Bergerak Membangun Ekosistem pada halaman Tentang Kami",
+      "status": "closed"
+    },
+    {
+      "id": "FIX-FACILITY-TITLE-1LINE-01",
+      "name": "Jadikan judul Dokumentasi Kawasan & Fasilitas Skill Village tampil 1 baris di desktop pada tentang-kami.astro",
+      "status": "closed"
+    },
+    {
+      "id": "HIDE-TENTANG-KAMI-MENU-01",
+      "name": "Sembunyikan sementara menu Tentang Kami pada Navbar (desktop & mobile) dan Footer",
+      "status": "closed"
+    },
+    {
+      "id": "ADD-REPORT-GALLERY-IMAGES-01",
+      "name": "Tambah fitur galeri foto dokumentasi pada menu Laporan (/kabar?tab=laporan) beserta upload multi-foto MinIO S3 di Admin (/admin/kabar)",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-LAPORAN-HEADING-COPY-01",
+      "name": "Perbarui judul dan subjudul bagian Laporan Transparansi & Dokumentasi pada halaman /kabar",
+      "status": "closed"
+    },
+    {
+      "id": "FIX-REPORT-CARD-GRID-WIDTH-01",
+      "name": "Perbaiki lebar kartu laporan di .kabar-reports-grid agar proporsional (auto-fill) saat hanya ada 1 laporan",
+      "status": "closed"
+    },
+    {
+      "id": "HIDE-REPORT-PDF-LIST-01",
+      "name": "Sembunyikan sementara daftar kartu dokumen PDF laporan pada tab Laporan (/kabar) sambil mempertahankan rekap donasi, tombol daftar donatur, dan galeri dokumentasi",
+      "status": "closed"
+    },
+    {
+      "id": "REMOVE-PERCENTAGE-TEXT-01",
+      "name": "Hapus teks persentase (4%) pada halaman Program, Pembangunan Masjid, InfaqMaterialSection, dan DonaturTransparencySection",
+      "status": "closed"
+    },
+    {
+      "id": "ADD-TWO-FOCUS-TENTANG-01",
+      "name": "Tambahkan seksi Dua Fokus Utama, Satu Gerakan Kebaikan (Masjid & GOTA) pada halaman Tentang Kami tanpa menghapus teks lama",
+      "status": "closed"
+    },
+    {
+      "id": "REMOVE-AB-PREFIX-TENTANG-01",
+      "name": "Hapus awalan huruf A dan B pada judul kartu Dua Fokus Utama di tentang-kami.astro",
+      "status": "closed"
+    },
+    {
+      "id": "HIDE-GOODS-DONATION-HOME-01",
+      "name": "Sembunyikan sementara section GoodsDonationSection (Ingin Berdonasi dalam Bentuk Barang?) pada halaman Beranda (index.astro)",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-TENTANG-KAMI-PHILANTHROPY-SECTION-01",
+      "name": "Ganti seksi Menghidupkan Banyak Kebermanfaatan di halaman Tentang Kami (/tentang-kami) menjadi Menghadirkan Kebermanfaatan melalui Filantropi (2 program utama: Masjid & GOTA) dan kembalikan Beranda ke kondisi semula",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-HOME-OUR-PROGRAMS-HEADING-01",
+      "name": "Perbarui judul dan deskripsi seksi OurProgramsSection di halaman Beranda menjadi Pilihan Kebaikan Untuk Mendukung Sesama",
+      "status": "closed"
+    },
+    {
+      "id": "HIDE-WORKFLOW-SECTION-HOME-01",
+      "name": "Sembunyikan sementara section WorkflowSection (Infak, Sedekah, Zakat, dan Wakaf: Empat Instrumen Filantropi) pada halaman Beranda (index.astro)",
+      "status": "closed"
+    },
+    {
+      "id": "REORDER-HOME-VIDEO-AFTER-PROGRAMS-01",
+      "name": "Pindahkan VideoSection tepat setelah section Pilihan Kebaikan Untuk Mendukung Sesama (OurProgramsSection) pada halaman Beranda (index.astro)",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-HOME-ABOUT-SPLIT-PRINSIP-01",
+      "name": "Perbarui konten AboutSplitSection pada Beranda menjadi Prinsip Pengelolaan GVF (6 poin prinsip pengelolaan) pada komponen dan Neon DB",
+      "status": "closed"
+    },
+    {
+      "id": "UPDATE-HOME-FINAL-CTA-COPY-01",
+      "name": "Perbarui judul, deskripsi, dan teks tombol FinalCtaSection pada halaman Beranda menjadi Mari Terhubung dengan Global Village Fund",
+      "status": "closed"
+    },
+    {
+      "id": "ADD-META-PIXEL-GVF-01",
+      "name": "Pembuatan Meta Pixel baru GVF (gvf.permatacendekia.or.id) di Ad Account Skillage Ads dan integrasi tracking PageView, ViewContent, dan Contact WA di Astro Web",
+      "status": "closed"
+    },
+    {
+      "id": "GVF-CO-01",
+      "name": "Validasi kontrak alur dan operasional (S)",
+      "status": "in_review",
+      "description": "Dependensi: tidak ada. Lingkup: konfigurasi empat program, model transaksi, peta konsumen API.\n\nPenerimaan: (1) Matriks jenis kontribusi/tujuan/rekening/akad disepakati berdasarkan CMS dan konfirmasi pengelola. (2) Status, minimum nominal, penolakan bukti dan kebijakan masa berlaku terdokumentasi. (3) Jalur lama dan pengaruh ke laporan/admin dipetakan.\n\nVerifikasi: baca sumber dan konfigurasi aktual, cocokkan satu contoh untuk setiap program; tidak melakukan transaksi produksi. Berkas kandidat: data program, schema, donations, API submit. Ketidakpastian rekening/akad diselesaikan sebelum jalur bersangkutan dirilis.",
+      "plan": "astro-web/tasks/plan.md",
+      "dependencies": [],
+      "verification": "8 unit + 6 integration tests passed on isolated MySQL; tsc and build passed; Chromium mobile/desktop checked. Astro check blocked by existing TypeScript 7 incompatibility. No production activation or live Meta/storage verification.",
+      "implementation_notes": "astro-web/tasks/checkout-activation.md"
+    },
+    {
+      "id": "GVF-CO-02",
+      "name": "Pilot Sedekah: catat sebelum transfer (M)",
+      "status": "in_review",
+      "description": "Dependensi: 01. Lingkup: model transaksi, API pembuatan, instruksi pembayaran pilot.\n\nPenerimaan: (1) Satu pengajuan membuat satu transaksi menunggu pembayaran tanpa memerlukan bukti, baik dari paket tetap yang sekarang maupun Nominal lainnya. (2) Server memvalidasi program, mode nominal, paket/harga atau nominal bebas; retry tidak menggandakan transaksi. (3) Instruksi dapat dibuka kembali dengan token dan snapshot yang sama, termasuk mode dan peruntukan yang dipilih.\n\nVerifikasi: tes integrasi kedua mode, manipulasi harga paket, nominal kosong/nol/negatif/di luar batas, perpindahan pilihan, klik ganda, akses token salah, dan refresh. Kandidat: schema/migrasi bila diperlukan, donations, endpoint baru, komponen instruksi; maksimum sekitar lima berkas per potongan implementasi, pecah jika lebih luas.",
+      "plan": "astro-web/tasks/plan.md",
+      "dependencies": [
+        "GVF-CO-01"
+      ],
+      "verification": "8 unit + 6 integration tests passed on isolated MySQL; tsc and build passed; Chromium mobile/desktop checked. Astro check blocked by existing TypeScript 7 incompatibility. No production activation or live Meta/storage verification.",
+      "implementation_notes": "astro-web/tasks/checkout-activation.md"
+    },
+    {
+      "id": "GVF-CO-03",
+      "name": "Pilot Sedekah: unggah sekali dan selesai (M)",
+      "status": "in_review",
+      "description": "Dependensi: 02. Lingkup: endpoint bukti, UI konfirmasi, akses bukti.\n\nPenerimaan: (1) Unggah menempel pada transaksi yang sama dan mengubah status menjadi menunggu verifikasi. (2) Gagal unggah bisa dicoba lagi tanpa kehilangan instruksi atau membuat donasi baru. (3) WhatsApp opsional dan tidak perlu mengirim bukti ulang.\n\nVerifikasi: format/ukuran berkas, token salah, retry jaringan, unggah ulang dan pesan status. Kandidat: endpoint bukti, storage helper, PricingPackagesSection dan komponen status.",
+      "plan": "astro-web/tasks/plan.md",
+      "dependencies": [
+        "GVF-CO-02"
+      ],
+      "verification": "8 unit + 6 integration tests passed on isolated MySQL; tsc and build passed; Chromium mobile/desktop checked. Astro check blocked by existing TypeScript 7 incompatibility. No production activation or live Meta/storage verification.",
+      "implementation_notes": "astro-web/tasks/checkout-activation.md"
+    },
+    {
+      "id": "GVF-CO-04",
+      "name": "Admin memverifikasi status baru (M)",
+      "status": "in_review",
+      "description": "Dependensi: 03. Lingkup: daftar/admin verifikasi dan agregat donasi.\n\nPenerimaan: (1) Admin membedakan belum bayar, menunggu verifikasi, bukti perlu diperbaiki, dan lunas. (2) Pengunjung dapat melihat alasan perbaikan tanpa membuka data orang lain. (3) Hanya lunas masuk total terhimpun dan feed publik; donasi lama tetap terbaca.\n\nVerifikasi: uji setiap transisi, izin admin, rekonsiliasi total sebelum/sesudah dan perilaku event pembayaran. Kandidat: donations, API admin, skrip admin donatur, tabel admin dan status publik.",
+      "plan": "astro-web/tasks/plan.md",
+      "dependencies": [
+        "GVF-CO-03"
+      ],
+      "verification": "8 unit + 6 integration tests passed on isolated MySQL; tsc and build passed; Chromium mobile/desktop checked. Astro check blocked by existing TypeScript 7 incompatibility. No production activation or live Meta/storage verification.",
+      "implementation_notes": "astro-web/tasks/checkout-activation.md"
+    },
+    {
+      "id": "GVF-CO-05",
+      "name": "Tautan iklan dan perluasan empat program (M)",
+      "status": "in_review",
+      "description": "Dependensi: 01, 04. Lingkup: rute checkout/tautan kampanye dan konfigurasi program.\n\nPenerimaan: (1) Tautan valid langsung memilih tujuan yang sesuai iklan; parameter salah memberi pemulihan yang jelas. (2) Keempat program mempertahankan paket/nominal tetap yang sekarang dan menyediakan nominal custom dalam satu form yang dibuka dari satu tombol per kartu; nominal bebas tidak menjanjikan unit manfaat paket. (3) Nama publik/doa tidak menghambat pembayaran, jalur nonuang tetap tersedia; modal dapat discroll sampai seluruh kolom dan tombol kirim.\n\nVerifikasi: dua skenario lengkap per program (paket tetap dan Nominal lainnya), perpindahan mode tanpa total/isian keliru, kecocokan paket/harga lama dengan CMS/fallback, tautan lama, serta UI HP 360/390px dan desktop. Kandidat: rute checkout, konfigurasi kampanye, komponen checkout, tautan CTA dan stylesheet.",
+      "plan": "astro-web/tasks/plan.md",
+      "dependencies": [
+        "GVF-CO-01",
+        "GVF-CO-04"
+      ],
+      "verification": "8 unit + 6 integration tests passed on isolated MySQL; tsc and build passed; Chromium mobile/desktop checked. Astro check blocked by existing TypeScript 7 incompatibility. No production activation or live Meta/storage verification.",
+      "implementation_notes": "astro-web/tasks/checkout-activation.md"
+    },
+    {
+      "id": "GVF-CO-06",
+      "name": "Atribusi dan funnel iklan (M)",
+      "status": "in_review",
+      "description": "Dependensi: 02, 05. Lingkup: penyimpanan atribusi dan pengiriman event.\n\nPenerimaan: (1) Atribusi UTM/fbclid dan identifier Meta yang relevan bertahan dari landing ke transaksi sesuai pengaturan privasi. (2) Bedakan checkout dimulai, instruksi dibuat, bukti diterima, dan pembayaran lunas; Purchase hanya dari lunas terverifikasi. (3) Retry/verifikasi ulang tidak menggandakan event Purchase dan tidak mengirim data pribadi mentah ke analytics.\n\nVerifikasi: transaksi uji, pemeriksaan payload dan deduplikasi memakai mekanisme pengujian yang tersedia; tidak mengirim event donasi palsu ke produksi. Kandidat: MetaPixel, API create, donations, meta-donations, migrasi bila dibutuhkan. Integrasi mengikuti dokumentasi resmi terbaru saat implementasi.",
+      "plan": "astro-web/tasks/plan.md",
+      "dependencies": [
+        "GVF-CO-02",
+        "GVF-CO-05"
+      ],
+      "verification": "8 unit + 6 integration tests passed on isolated MySQL; tsc and build passed; Chromium mobile/desktop checked. Astro check blocked by existing TypeScript 7 incompatibility. No production activation or live Meta/storage verification.",
+      "implementation_notes": "astro-web/tasks/checkout-activation.md"
+    },
+    {
+      "id": "GVF-CO-07",
+      "name": "Rilis bertahap dan evaluasi (S)",
+      "status": "open",
+      "description": "Dependensi: checkpoint B. Lingkup: aktivasi satu kampanye pilot lalu perluasan.\n\nPenerimaan: (1) Rilis dan rollback dapat dilakukan tanpa menghapus transaksi baru. (2) Funnel pilot dibandingkan dengan baseline per program/perangkat/sumber yang sebanding. (3) Keputusan perluasan didasarkan pada pembayaran lunas, masalah operasional dan cukup data; tidak menjanjikan kenaikan persentase tanpa bukti.\n\nVerifikasi: smoke test setelah rilis, rekonsiliasi transaksi dan observasi satu siklus verifikasi admin. Berkas kandidat: konfigurasi aktivasi dan catatan rilis. Publikasi produksi merupakan tindakan terpisah dari penyusunan rencana ini.",
+      "plan": "astro-web/tasks/plan.md",
+      "dependencies": []
+    },
+    {
+      "id": "GVF-CO-08",
+      "name": "Evaluasi pembayaran otomatis (S, backlog lanjutan)",
+      "status": "in_review",
+      "description": "Dependensi: 01; dapat diteliti sebelum pilot selesai, bukan syarat tahap manual.\n\nPenerimaan: (1) Bandingkan penyedia QRIS dinamis/VA berdasarkan kelayakan lembaga, biaya, settlement, kanal dan rekonsiliasi. (2) Pengelola memilih penyedia serta rekening/akad yang tepat. (3) Susun rencana terpisah untuk sandbox, verifikasi signature webhook, idempotensi dan pembayaran terlambat.\n\nVerifikasi: dokumentasi resmi dan sandbox setelah penyedia dipilih. Tidak memasang gateway atau menjanjikan QRIS sebelum keputusan tersebut.",
+      "plan": "astro-web/tasks/plan.md",
+      "dependencies": [
+        "GVF-CO-01"
+      ],
+      "implementation_notes": "Pengguna memilih VeraPay. Implementasi GVF-CO-09; biaya/channel merchant dan uji live belum diverifikasi."
+    },
+    {
+      "id": "GVF-CO-09",
+      "name": "Integrasi VeraPay: metode manual/otomatis dalam satu form dan callback authoritative",
+      "status": "in_review",
+      "description": "Dependensi: 02, 05, 06, 08. Status: in review, belum deploy. Lingkup: client provider, invoice idempoten, callback, rekonsiliasi server dan metode bayar pada form lama/baru.\n\nPenerimaan: (1) Satu form dengan nominal tetap/custom dan metode manual/otomatis; rahasia hanya di server. (2) Satu intent menghasilkan satu invoice; callback hanya melunaskan setelah konfirmasi order, nominal dan IDR dari server provider, tanpa menggandakan total saat retry. (3) Manual tetap berfungsi dan otomatis tanpa unggah bukti.\n\nVerifikasi: 9 unit + 7 integrasi lokal dengan provider dimock, tsc/build, serta UI browser tanpa pembayaran live. Detail migrasi dan kontrak callback unsigned ada pada verapay-integration.md.",
+      "dependencies": [
+        "GVF-CO-02",
+        "GVF-CO-05",
+        "GVF-CO-06",
+        "GVF-CO-08"
+      ],
+      "plan": "astro-web/tasks/verapay-integration.md",
+      "verification": "9 unit + 7 integration tests passed with mocked provider; tsc/build passed; mobile UI checked; no live invoice, deployment or payment."
+    }
   ]
 }
