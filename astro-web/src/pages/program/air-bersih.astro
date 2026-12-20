@@ -1,0 +1,365 @@
+---
+// src/pages/program/air-bersih.astro
+export const prerender = false;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getBreadcrumbSchema, getFaqSchema } from '../../lib/seo-schema';
+import '../../styles/program/program-pages.css';
+
+const coverImage = '/assets/program/air-bersih/air-keran-jernih.jpg';
+const galleryItems = [
+  {
+    image: '/assets/program/air-bersih/santri-wudhu.jpg',
+    category: 'Kebutuhan Ibadah',
+    title: 'Akses air bersih untuk wudhu dan keseharian santri',
+  },
+  {
+    image: '/assets/program/air-bersih/air-keran-jernih.jpg',
+    category: 'Ilustrasi / Referensi',
+    title: 'Aliran air bersih layak pakai bagi lingkungan pesantren',
+  },
+  {
+    image: '/assets/program/air-bersih/ilustrasi-menara-air.jpg',
+    category: 'Ilustrasi / Referensi',
+    title: 'Contoh konstruksi menara air dan tandon penampungan',
+  },
+  {
+    image: '/assets/program/air-bersih/ilustrasi-sumur-bor.jpg',
+    category: 'Ilustrasi / Referensi',
+    title: 'Contoh tahapan pengeboran sumur air bersih',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Untuk apa saja air bersih dari program ini dimanfaatkan?',
+    answer: 'Air bersih dimanfaatkan untuk kebutuhan utama pesantren, meliputi wudhu dan ibadah di masjid, sanitasi asrama, pendidikan, serta aktivitas keseharian para santri dan seluruh lingkungan pesantren.',
+  },
+  {
+    question: 'Apakah program ini sudah berjalan dan terbuka untuk partisipasi?',
+    answer: 'Ya, program sudah berjalan dan terbuka untuk partisipasi melalui kanal Sedekah Global Village Fund. Pembaruan teknis dan laporan pelaksanaan akan disampaikan berkala.',
+  },
+  {
+    question: 'Bagaimana cara mendapatkan informasi perkembangan program?',
+    answer: 'Perkembangan survei, pelaksanaan pengeboran, dan dokumentasi pembangunan akan diperbarui berkala melalui halaman ini dan kanal layanan donatur resmi Global Village Fund.',
+  },
+];
+
+const siteUrl = (Astro.site ? Astro.site.toString() : 'https://globalvillagefund.org').replace(/\/$/, '');
+const schemas = [
+  getBreadcrumbSchema(
+    [
+      { name: 'Beranda', url: '/' },
+      { name: 'Program', url: '/program' },
+      { name: 'Sedekah Jariyah Air Bersih', url: '/program/air-bersih' },
+    ],
+    siteUrl
+  ),
+  getFaqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title="Sedekah Jariyah Air Bersih: Sumur Bor & Menara Air Pesantren • Global Village Fund"
+  description="Air bersih merupakan kebutuhan utama dalam kehidupan pesantren. Bersama wujudkan pembangunan sumur bor dan menara air bagi santri dan seluruh lingkungan pesantren."
+  ogImage={coverImage}
+  schema={schemas}
+>
+  <section class="prog-detail-page">
+    <div class="prog-container">
+      <nav class="prog-detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="/program">Program</a>
+        <span aria-hidden="true">/</span>
+        <span>Sedekah Jariyah Air Bersih</span>
+      </nav>
+
+      <div class="prog-detail-grid">
+        <!-- Left Column: Cover + Title + Interactive Tabs -->
+        <div class="prog-detail-main">
+          <div class="prog-detail-cover">
+            <img
+              src={coverImage}
+              alt="Sedekah Jariyah Air Bersih: Sumur Bor dan Menara Air Pesantren"
+              loading="eager"
+            />
+          </div>
+
+          <div class="prog-detail-meta-row">
+            <span class="prog-detail-tag">Air Bersih</span>
+            <span>Program Berjalan</span>
+          </div>
+
+          <h1 class="prog-detail-title">
+            Sedekah Jariyah Air Bersih: Wujudkan Sumur Bor &amp; Menara Air Pesantren
+          </h1>
+
+          <p class="prog-detail-lead">
+            Dukungan Anda menjadi investasi kebaikan yang manfaatnya terus mengalir untuk kebutuhan ibadah, pendidikan, dan kehidupan sehari-hari para santri.
+          </p>
+
+          <!-- Underline Tabs -->
+          <div class="prog-detail-tabs" role="tablist" aria-label="Detail program air bersih">
+            <button type="button" id="tab-a-proyek" class="prog-detail-tab is-active" role="tab" aria-selected="true" aria-controls="panel-a-proyek" data-tab="proyek">
+              Proyek
+            </button>
+            <button type="button" id="tab-a-dokumentasi" class="prog-detail-tab" role="tab" aria-selected="false" aria-controls="panel-a-dokumentasi" tabindex="-1" data-tab="dokumentasi">
+              Dokumentasi &amp; Referensi
+            </button>
+            <button type="button" id="tab-a-faq" class="prog-detail-tab" role="tab" aria-selected="false" aria-controls="panel-a-faq" tabindex="-1" data-tab="faq">
+              FAQ
+            </button>
+          </div>
+
+          <!-- Tab 1: Proyek -->
+          <div id="panel-a-proyek" class="prog-detail-panel is-active prog-detail-prose" role="tabpanel" aria-labelledby="tab-a-proyek" data-panel="proyek">
+            <h2>Wujudkan Akses Air Bersih untuk Pesantren</h2>
+            <p>
+              Air bersih merupakan kebutuhan utama dalam kehidupan pesantren. Melalui program ini, kami mengajak masyarakat untuk bersama-sama mewujudkan pembangunan sumur bor dan menara air guna menyediakan akses air bersih bagi santri dan seluruh lingkungan pesantren.
+            </p>
+            <p>
+              Dukungan Anda menjadi investasi kebaikan yang manfaatnya terus mengalir untuk kebutuhan ibadah, pendidikan, dan kehidupan sehari-hari para santri.
+            </p>
+
+            <div class="prog-detail-arch-card">
+              <img
+                src="/assets/program/air-bersih/santri-wudhu.jpg"
+                alt="Santri berwudhu menggunakan air bersih"
+                loading="lazy"
+              />
+              <div>
+                <h2 style="font-size: 1.08rem;">Manfaat Berkelanjutan untuk Santri</h2>
+                <p style="margin-bottom: 0; font-size: 0.9rem;">
+                  Setiap tetes air yang mengalir untuk wudhu, bersuci, dan aktivitas harian santri menjadi amal jariyah yang insyaAllah terus mendatangkan manfaat bagi seluruh lingkungan pesantren.
+                </p>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px; padding: 20px; border-radius: 14px; background: #eef5f2; border: 1px solid #d2e0da;">
+              <h2 style="font-size: 1.08rem;">Status Program</h2>
+              <p style="font-size: 0.92rem; margin-bottom: 0;">
+                Program <strong>sedang berjalan</strong> dan terbuka untuk partisipasi masyarakat. Pembaruan progres dan dokumentasi lapangan akan ditampilkan berkala di halaman ini.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tab 2: Dokumentasi & Referensi -->
+          <div id="panel-a-dokumentasi" class="prog-detail-panel prog-detail-prose" role="tabpanel" aria-labelledby="tab-a-dokumentasi" data-panel="dokumentasi">
+            <h2>Dokumentasi &amp; Referensi Program</h2>
+            <p>
+              Sebagian gambar di bawah ini merupakan foto ilustrasi/referensi fasilitas sumur bor dan menara air selama proses persiapan dokumentasi resmi lokasi pesantren berlangsung.
+            </p>
+            <div class="prog-gallery-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+              {galleryItems.map((item) => (
+                <figure class="prog-figure">
+                  <div class="prog-figure-media">
+                    <img src={item.image} alt={item.title} class="prog-figure-img" loading="lazy" />
+                  </div>
+                  <figcaption class="prog-figure-caption">
+                    <span class="prog-category-label">{item.category}</span>
+                    <h3 class="prog-item-title">{item.title}</h3>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+
+          <!-- Tab 3: FAQ -->
+          <div id="panel-a-faq" class="prog-detail-panel prog-detail-prose" role="tabpanel" aria-labelledby="tab-a-faq" data-panel="faq">
+            <h2>Pertanyaan Seputar Program Air Bersih</h2>
+            <div class="prog-faq-list">
+              {faqs.map((f, idx) => (
+                <details class="prog-faq-item" open={idx === 0}>
+                  <summary class="prog-faq-summary">
+                    <span>{f.question}</span>
+                    <svg class="prog-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                  </summary>
+                  <p class="prog-faq-answer">{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Donation Sidebar -->
+        <aside aria-label="Ringkasan donasi dan pilihan nominal">
+          <div class="prog-donate-card">
+            <div class="prog-donate-head">
+              <div class="prog-donate-percent-pill" style="font-size: 0.9rem; min-width: auto; padding: 14px 18px;">
+                Aktif
+              </div>
+              <div class="prog-donate-collected">
+                <small>Status program</small>
+                <strong style="font-size: 1rem;">Program Berjalan</strong>
+              </div>
+            </div>
+
+            <div class="prog-donate-body">
+              <div class="prog-donate-rows">
+                <div class="prog-donate-row">
+                  <span>Status</span>
+                  <strong>Terbuka untuk partisipasi</strong>
+                </div>
+                <div class="prog-donate-row">
+                  <span>Kanal penyaluran</span>
+                  <strong>Sedekah GVF</strong>
+                </div>
+              </div>
+
+              <span class="prog-donate-section-label">Mau Berkontribusi Berapa?</span>
+              <div class="prog-preset-grid">
+                <button type="button" class="prog-preset-btn" data-amount="50000">Rp 50.000</button>
+                <button type="button" class="prog-preset-btn is-active" data-amount="100000">Rp 100.000</button>
+                <button type="button" class="prog-preset-btn" data-amount="250000">Rp 250.000</button>
+                <button type="button" class="prog-preset-btn" data-amount="500000">Rp 500.000</button>
+              </div>
+
+              <label class="prog-donate-section-label" for="custom-nominal-air">
+                Atau Masukkan Nominal
+              </label>
+              <div class="prog-nominal-input-wrap">
+                <span class="prog-nominal-prefix">Rp</span>
+                <input
+                  id="custom-nominal-air"
+                  type="text"
+                  inputmode="numeric"
+                  class="prog-nominal-input"
+                  value="100.000"
+                  aria-label="Nominal kontribusi dalam Rupiah"
+                />
+              </div>
+            </div>
+
+            <div class="prog-donate-footer">
+              <div class="prog-donate-total">
+                <span>Saya Mau Berkontribusi</span>
+                <strong id="selected-nominal-air">Rp 100.000</strong>
+              </div>
+              <a href="/kontribusi/checkout?program=sedekah&nominal=100000" class="prog-donate-cta" id="air-donate-cta">
+                Donasi Sekarang
+              </a>
+              <a href="/contact" style="display: block; text-align: center; margin-top: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.85); text-decoration: underline; text-underline-offset: 3px;">
+                Tanya info program ke layanan donatur
+              </a>
+            </div>
+          </div>
+
+          <div class="prog-donate-share">
+            <span id="copy-air-status" aria-live="polite">Bagikan Program Ini</span>
+            <div class="prog-share-actions">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent('Sedekah Jariyah Air Bersih: Wujudkan Sumur Bor & Menara Air Pesantren - https://globalvillagefund.org/program/air-bersih')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="prog-share-btn"
+                aria-label="Bagikan ke WhatsApp"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="prog-share-btn"
+                id="copy-air-link"
+                aria-label="Salin tautan program"
+                title="Salin tautan"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('.prog-detail-tab'));
+      const panels = Array.from(document.querySelectorAll('.prog-detail-panel'));
+      const activateTab = (tab, moveFocus = false) => {
+        const target = tab.getAttribute('data-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('is-active', p.getAttribute('data-panel') === target);
+        });
+        if (moveFocus) tab.focus();
+      };
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); activateTab(tabs[(idx + 1) % tabs.length], true); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        });
+      });
+
+      const presetBtns = document.querySelectorAll('.prog-preset-btn');
+      const input = document.getElementById('custom-nominal-air');
+      const totalLabel = document.getElementById('selected-nominal-air');
+      const ctaLink = document.getElementById('air-donate-cta');
+      const fmt = (n) => Number(n || 0).toLocaleString('id-ID');
+
+      const buildCheckoutUrl = (amount) => {
+        const params = new URLSearchParams(window.location.search);
+        const next = new URLSearchParams();
+        next.set('program', 'sedekah');
+        if (amount >= 10000) next.set('nominal', String(amount));
+        for (const [k, v] of params.entries()) {
+          if (k.startsWith('utm_') || k === 'fbclid' || k === 'gclid') next.set(k, v);
+        }
+        return `/kontribusi/checkout?${next.toString()}`;
+      };
+
+      const setNominal = (amount) => {
+        const clean = Math.max(0, Number(String(amount).replace(/[^\d]/g, '')) || 0);
+        if (input) input.value = fmt(clean);
+        if (totalLabel) totalLabel.textContent = `Rp ${fmt(clean)}`;
+        if (ctaLink) ctaLink.setAttribute('href', buildCheckoutUrl(clean));
+        presetBtns.forEach((b) => {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-amount')) === clean);
+        });
+      };
+
+      setNominal(100000);
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setNominal(btn.getAttribute('data-amount')));
+      });
+
+      input?.addEventListener('input', (e) => {
+        const clean = Number(String(e.target.value).replace(/[^\d]/g, '')) || 0;
+        e.target.value = clean ? fmt(clean) : '';
+        if (totalLabel) totalLabel.textContent = `Rp ${fmt(clean)}`;
+        if (ctaLink) ctaLink.setAttribute('href', buildCheckoutUrl(clean));
+        presetBtns.forEach((b) => {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-amount')) === clean);
+        });
+      });
+
+      const copyBtn = document.getElementById('copy-air-link');
+      const copyStatus = document.getElementById('copy-air-status');
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          if (copyStatus) {
+            copyStatus.textContent = 'Tautan berhasil disalin';
+            setTimeout(() => { copyStatus.textContent = 'Bagikan Program Ini'; }, 2000);
+          }
+        } catch {}
+      });
+    })();
+  </script>
+</BaseLayout>

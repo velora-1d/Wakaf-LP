@@ -14,12 +14,8 @@ const isEnabled = (key: string) => activeSections.length === 0 || sectionMap.has
 const hero = (sectionMap.get('gota_hero')?.content as any) || {};
 const overview = (sectionMap.get('gota_overview')?.content as any) || {};
 const schemesSec = (sectionMap.get('gota_schemes')?.content as any) || {};
-const bridge = (sectionMap.get('gota_sedekah_bridge')?.content as any) || {};
 const impact = (sectionMap.get('gota_impact')?.content as any) || {};
 const faqSec = (sectionMap.get('gota_faq')?.content as any) || {};
-
-const heroPrimaryHref = String(hero.primaryCtaUrl || '/kontribusi/sedekah#paket-pilihan').replace('#dukungan-gota-ssm', '#paket-pilihan');
-const bridgePrimaryHref = String(bridge.primaryCtaUrl || '/kontribusi/sedekah#paket-pilihan').replace('#dukungan-gota-ssm', '#paket-pilihan');
 
 const schemes = Array.isArray(schemesSec.schemes) ? schemesSec.schemes : [];
 const impactItems = Array.isArray(impact.items) ? impact.items : [];
@@ -49,232 +45,376 @@ const schemas = [
   ogImage={hero.imageUrl}
   schema={schemas}
 >
-  {isEnabled('gota_hero') && (
-    <section class="prog-hero">
-      <div
-        class="prog-hero-bg"
-        style={`background-image: url('${heroBgImage}')`}
-        aria-hidden="true"
-      ></div>
-      <div class="prog-hero-scrim" aria-hidden="true"></div>
-      <div class="prog-hero-inner">
-        <h1 class="prog-hero-title">
-          GOTA SSM: Gerakan Orang Tua Asuh &amp; Sahabat Santri Mandiri
-        </h1>
-        <p class="prog-hero-lead">
-          Satu Kepedulian, Satu Kesempatan untuk Melanjutkan Pendidikan.
-        </p>
-        <div class="prog-hero-actions">
-          <a href={heroPrimaryHref} class="prog-btn-primary">
-            {hero.primaryCtaText || 'Salurkan Sedekah GOTA SSM'}
-          </a>
-          <a href={hero.secondaryCtaUrl || '/contact'} class="prog-btn-outline-light">
-            {hero.secondaryCtaText || 'Konsultasi Orang Tua Asuh'}
-          </a>
-        </div>
-      </div>
-    </section>
-  )}
+  <section class="prog-detail-page">
+    <div class="prog-container">
+      <nav class="prog-detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="/program">Program</a>
+        <span aria-hidden="true">/</span>
+        <span>GOTA SSM</span>
+      </nav>
 
-  {isEnabled('gota_overview') && (
-    <section class="prog-section-white">
-      <div class="prog-container">
-        <div class="prog-split-grid">
-          <div class="prog-split-copy">
-            <h2 class="prog-section-title">
-              Satu Kepedulian, Satu Kesempatan untuk Melanjutkan Pendidikan
-            </h2>
+      <div class="prog-detail-grid">
+        <!-- Left Column: Cover + Title + Accessible Underline Tabs -->
+        <div class="prog-detail-main">
+          <div class="prog-detail-cover">
+            <img
+              src={heroBgImage}
+              alt="GOTA SSM: Gerakan Orang Tua Asuh dan Sahabat Santri Mandiri"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+
+          <div class="prog-detail-meta-row">
+            <span class="prog-detail-tag">Pendidikan Santri</span>
+            <span>Program Rutin Aktif, 29 Santri</span>
+          </div>
+
+          <h1 class="prog-detail-title">
+            GOTA SSM: Gerakan Orang Tua Asuh &amp; Sahabat Santri Mandiri
+          </h1>
+
+          <p class="prog-detail-lead">
+            Satu Kepedulian, Satu Kesempatan untuk Melanjutkan Pendidikan. Mendukung keberlanjutan pendidikan dan kebutuhan bulanan 29 santri Pesantren Skill Village Islamic School.
+          </p>
+
+          <div class="prog-detail-tabs" role="tablist" aria-label="Detail program GOTA SSM">
+            <button
+              type="button"
+              id="tab-gota-proyek"
+              class="prog-detail-tab is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-gota-proyek"
+              data-tab="proyek"
+            >
+              Proyek
+            </button>
+            <button
+              type="button"
+              id="tab-gota-dokumentasi"
+              class="prog-detail-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-gota-dokumentasi"
+              tabindex="-1"
+              data-tab="dokumentasi"
+            >
+              Dokumentasi
+            </button>
+            <button
+              type="button"
+              id="tab-gota-faq"
+              class="prog-detail-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-gota-faq"
+              tabindex="-1"
+              data-tab="faq"
+            >
+              FAQ
+            </button>
+          </div>
+
+          <!-- Tab 1: Proyek -->
+          <div
+            id="panel-gota-proyek"
+            class="prog-detail-panel is-active prog-detail-prose"
+            role="tabpanel"
+            aria-labelledby="tab-gota-proyek"
+            data-panel="proyek"
+          >
+            <h2>Satu Kepedulian, Satu Kesempatan untuk Melanjutkan Pendidikan</h2>
             <p>
               Pendidikan merupakan kesempatan bagi setiap santri untuk membangun masa depan dan mengembangkan potensi dirinya. Namun, keterbatasan ekonomi dapat menjadi tantangan dalam memenuhi biaya pendidikan maupun kebutuhan sehari-hari selama menempuh pendidikan di pesantren.
             </p>
             <p>
-              Melalui <strong>Gerakan Orang Tua Asuh &amp; Sahabat Santri Mandiri (GOTA SSM)</strong>, Global Village Fund mengajak individu dan berbagai pihak untuk bersama-sama mendukung keberlanjutan pendidikan santri Pesantren Skill Village Islamic School. Program ini membuka ruang bagi siapa pun yang ingin mengambil peran sebagai orang tua asuh maupun sahabat santri.
+              Melalui <strong>Gerakan Orang Tua Asuh &amp; Sahabat Santri Mandiri (GOTA SSM)</strong>, Global Village Fund mengajak individu dan berbagai pihak untuk bersama-sama mendukung keberlanjutan pendidikan santri Pesantren Skill Village Islamic School.
             </p>
-          </div>
-          <div class="prog-split-media">
-            <img
-              src={overview.imageUrl || 'https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/kegiatan-dan-prestasi-santri/ustadz-menulis-materi-di-whiteboard.webp'}
-              alt="Pembinaan Santri GOTA SSM"
-              class="prog-split-img"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-  )}
 
-  <section class="prog-section-canvas">
-    <div class="prog-container">
-      <div class="prog-gota-split">
-        <div class="prog-gota-col">
-          <h2 class="prog-section-title">Santri yang Membutuhkan Dukungan</h2>
-          <p class="prog-section-desc">
-            Saat ini, terdapat 29 santri yang membutuhkan dukungan pembiayaan, dengan rincian:
-          </p>
-
-          <div class="prog-gota-rows">
-            <div class="prog-gota-row">
-              <span class="prog-gota-row-label">Kelas X</span>
-              <strong class="prog-gota-row-val">21 santri</strong>
-            </div>
-            <div class="prog-gota-row">
-              <span class="prog-gota-row-label">Kelas XI</span>
-              <strong class="prog-gota-row-val">4 santri</strong>
-            </div>
-            <div class="prog-gota-row">
-              <span class="prog-gota-row-label">Kelas XII</span>
-              <strong class="prog-gota-row-val">4 santri</strong>
-            </div>
-          </div>
-
-          <div class="prog-ledger-fund">
-            <span class="prog-ledger-label">Pendanaan bulanan yang diperlukan</span>
-            <div class="prog-ledger-amount">Rp22.310.000</div>
-            <p class="prog-section-desc">
-              Setiap bulan untuk membantu memenuhi kebutuhan pendidikan dan kebutuhan bulanan seluruh santri tersebut.
-            </p>
-          </div>
-        </div>
-
-        <div class="prog-gota-col">
-          <h2 class="prog-section-title">Bentuk Dukungan</h2>
-          <p class="prog-section-desc">
-            Melalui GOTA SSM, Anda dapat mengambil bagian melalui dua bentuk partisipasi:
-          </p>
-
-          <div class="prog-gota-rows">
-            <div class="prog-gota-support-item">
-              <span class="prog-gota-index">01</span>
-              <div class="prog-gota-support-body">
-                <h3 class="prog-item-title">Orang Tua Asuh</h3>
-                <p class="prog-item-desc">
-                  Mengambil peran dalam mendukung pembiayaan pendidikan dan kebutuhan bulanan santri secara berkelanjutan.
+            <div class="prog-detail-arch-card">
+              <img
+                src={overview.imageUrl || 'https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/kegiatan-dan-prestasi-santri/ustadz-menulis-materi-di-whiteboard.webp'}
+                alt="Pembinaan Santri GOTA SSM"
+                loading="lazy"
+              />
+              <div>
+                <h2 style="font-size: 1.08rem;">Santri yang Membutuhkan Dukungan (29 Santri)</h2>
+                <p style="margin-bottom: 6px; font-size: 0.9rem;">
+                  Kelas X: <strong>21 santri</strong>, Kelas XI: <strong>4 santri</strong>, Kelas XII: <strong>4 santri</strong>
+                </p>
+                <p style="margin-bottom: 0; font-size: 0.9rem;">
+                  Pendanaan bulanan yang diperlukan: <strong>Rp 22.310.000 / bulan</strong>.
                 </p>
               </div>
             </div>
-            <div class="prog-gota-support-item">
-              <span class="prog-gota-index">02</span>
-              <div class="prog-gota-support-body">
-                <h3 class="prog-item-title">Sahabat Santri</h3>
-                <p class="prog-item-desc">
-                  Memberikan kontribusi sesuai kemampuan untuk membantu memenuhi kebutuhan pendidikan dan keseharian santri.
-                </p>
+
+            {isEnabled('gota_schemes') && schemes.length > 0 && (
+              <div style="margin-top: 24px;">
+                <h2>{schemesSec.heading || 'Skema Dukungan Orang Tua Asuh GOTA SSM'}</h2>
+                <div class="prog-schemes-grid" style="margin-top: 14px;">
+                  {schemes.map((sch: any) => (
+                    <div class="prog-scheme-card">
+                      <h3 class="prog-item-title">{sch.title}</h3>
+                      <div class="prog-scheme-price-row">
+                        <strong class="prog-scheme-amount">{sch.amount}</strong>
+                        <span class="prog-scheme-period">{sch.period}</span>
+                      </div>
+                      <p class="prog-card-desc">{sch.desc}</p>
+                      <a href="/kontribusi/checkout?program=sedekah&paket=sedekah-beasiswa-santri" class="prog-btn-soft">
+                        Pilih Skema Ini
+                      </a>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
+          </div>
+
+          <!-- Tab 2: Dokumentasi -->
+          <div
+            id="panel-gota-dokumentasi"
+            class="prog-detail-panel prog-detail-prose"
+            role="tabpanel"
+            aria-labelledby="tab-gota-dokumentasi"
+            data-panel="dokumentasi"
+          >
+            <h2>{impact.heading || 'Aktivitas & Pembinaan Santri Skill Village'}</h2>
+            {impact.subheading && <p>{impact.subheading}</p>}
+            {impactItems.length > 0 ? (
+              <div class="prog-gallery-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+                {impactItems.map((item: any) => (
+                  <figure class="prog-figure">
+                    <div class="prog-figure-media">
+                      <img src={item.image} alt={item.title} class="prog-figure-img" loading="lazy" />
+                    </div>
+                    <figcaption class="prog-figure-caption">
+                      <span class="prog-category-label">{item.category}</span>
+                      <h3 class="prog-item-title">{item.title}</h3>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <p>Dokumentasi terbaru akan diperbarui secara berkala.</p>
+            )}
+          </div>
+
+          <!-- Tab 3: FAQ -->
+          <div
+            id="panel-gota-faq"
+            class="prog-detail-panel prog-detail-prose"
+            role="tabpanel"
+            aria-labelledby="tab-gota-faq"
+            data-panel="faq"
+          >
+            <h2>{faqSec.heading || 'Pertanyaan Seputar GOTA SSM'}</h2>
+            {faqs.length > 0 ? (
+              <div class="prog-faq-list">
+                {faqs.map((f: any, idx: number) => (
+                  <details class="prog-faq-item" open={idx === 0}>
+                    <summary class="prog-faq-summary">
+                      <span>{f.question}</span>
+                      <svg class="prog-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                      </svg>
+                    </summary>
+                    <p class="prog-faq-answer">{f.answer}</p>
+                  </details>
+                ))}
+              </div>
+            ) : (
+              <p>Hubungi layanan donatur GVF jika ada pertanyaan seputar program GOTA SSM.</p>
+            )}
           </div>
         </div>
+
+        <!-- Right Column: Sticky Donation Sidebar -->
+        <aside aria-label="Ringkasan donasi GOTA SSM">
+          <div class="prog-donate-card">
+            <div class="prog-donate-head">
+              <div class="prog-donate-percent-pill" style="font-size: 0.9rem; min-width: auto; padding: 14px 18px;">
+                Aktif
+              </div>
+              <div class="prog-donate-collected">
+                <small>Kebutuhan / bulan</small>
+                <strong>Rp 22.310.000</strong>
+              </div>
+            </div>
+
+            <div class="prog-donate-body">
+              <div class="prog-donate-rows">
+                <div class="prog-donate-row">
+                  <span>Penerima manfaat</span>
+                  <strong>29 Santri (X, XI, XII)</strong>
+                </div>
+                <div class="prog-donate-row">
+                  <span>Kanal penyaluran</span>
+                  <strong>Sedekah GVF</strong>
+                </div>
+              </div>
+
+              <span class="prog-donate-section-label">Mau Berkontribusi Berapa?</span>
+              <div class="prog-preset-grid">
+                <button type="button" class="prog-preset-btn" data-amount="100000">Rp 100.000</button>
+                <button type="button" class="prog-preset-btn is-active" data-amount="200000">Rp 200.000</button>
+                <button type="button" class="prog-preset-btn" data-amount="500000">Rp 500.000</button>
+                <button type="button" class="prog-preset-btn" data-amount="1000000">Rp 1.000.000</button>
+              </div>
+
+              <label class="prog-donate-section-label" for="custom-nominal-gota">
+                Atau Masukkan Nominal
+              </label>
+              <div class="prog-nominal-input-wrap">
+                <span class="prog-nominal-prefix">Rp</span>
+                <input
+                  id="custom-nominal-gota"
+                  type="text"
+                  inputmode="numeric"
+                  class="prog-nominal-input"
+                  value="200.000"
+                  aria-label="Nominal kontribusi dalam Rupiah"
+                />
+              </div>
+            </div>
+
+            <div class="prog-donate-footer">
+              <div class="prog-donate-total">
+                <span>Saya Mau Donasi</span>
+                <strong id="selected-nominal-gota">Rp 200.000</strong>
+              </div>
+              <a href="/kontribusi/checkout?program=sedekah&nominal=200000" class="prog-donate-cta" id="gota-donate-cta">
+                Donasi Sekarang
+              </a>
+              <a href="/kontribusi/checkout?program=sedekah&paket=sedekah-beasiswa-santri" style="display: block; text-align: center; margin-top: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.85); text-decoration: underline; text-underline-offset: 3px;">
+                Atau pilih paket Beasiswa Santri
+              </a>
+            </div>
+          </div>
+
+          <div class="prog-donate-share">
+            <span id="copy-gota-status" aria-live="polite">Bagikan Program Ini</span>
+            <div class="prog-share-actions">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent('GOTA SSM — Gerakan Orang Tua Asuh & Sahabat Santri Mandiri - https://globalvillagefund.org/program/gota-ssm')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="prog-share-btn"
+                aria-label="Bagikan ke WhatsApp"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="prog-share-btn"
+                id="copy-gota-link"
+                aria-label="Salin tautan program"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  {isEnabled('gota_schemes') && schemes.length > 0 && (
-    <section class="prog-section-canvas">
-      <div class="prog-container">
-        <div class="prog-section-header">
-          <h2 class="prog-section-title">
-            {schemesSec.heading || 'Skema Dukungan Orang Tua Asuh GOTA SSM'}
-          </h2>
-          {schemesSec.subheading && (
-            <p class="prog-section-desc">{schemesSec.subheading}</p>
-          )}
-        </div>
+  <script is:inline>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('.prog-detail-tab'));
+      const panels = Array.from(document.querySelectorAll('.prog-detail-panel'));
 
-        <div class="prog-schemes-grid">
-          {schemes.map((sch: any, idx: number) => (
-            <div class="prog-scheme-card">
-              <h3 class="prog-item-title">{sch.title}</h3>
-              <div class="prog-scheme-price-row">
-                <strong class="prog-scheme-amount">{sch.amount}</strong>
-                <span class="prog-scheme-period">{sch.period}</span>
-              </div>
-              <p class="prog-card-desc">{sch.desc}</p>
-              <a href="/kontribusi/sedekah#paket-pilihan" class="prog-btn-soft">
-                Salurkan Melalui Sedekah
-              </a>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+      const activateTab = (tab, moveFocus = false) => {
+        const target = tab.getAttribute('data-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('is-active', p.getAttribute('data-panel') === target);
+        });
+        if (moveFocus) tab.focus();
+      };
 
-  {isEnabled('gota_sedekah_bridge') && (
-    <section class="prog-section-dark">
-      <div class="prog-container">
-        <div class="prog-bridge-row">
-          <div class="prog-bridge-copy">
-            <h2 class="prog-section-title prog-section-title-on-dark">
-              Mari Menjadi Bagian dari Perjalanan Mereka
-            </h2>
-            <p class="prog-section-desc prog-section-desc-on-dark" style="margin-bottom: 12px;">
-              Dukungan Anda bukan sekadar bantuan untuk memenuhi kebutuhan hari ini, tetapi juga bagian dari upaya menjaga kesempatan santri untuk terus belajar, bertumbuh, dan mempersiapkan masa depannya.
-            </p>
-            <p class="prog-section-desc prog-section-desc-on-dark">
-              Mari bergabung dalam Gerakan Orang Tua Asuh &amp; Sahabat Santri Mandiri. Bersama, kita bantu lebih banyak santri melanjutkan pendidikan dan meraih cita-citanya.
-            </p>
-          </div>
-          <div>
-            <a href={bridgePrimaryHref} class="prog-btn-primary">
-              {bridge.primaryCtaText || 'Pilih Paket Dukungan GOTA SSM'}
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  )}
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activateTab(tabs[(idx + 1) % tabs.length], true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          }
+        });
+      });
 
-  {isEnabled('gota_impact') && impactItems.length > 0 && (
-    <section class="prog-section-white">
-      <div class="prog-container">
-        <div class="prog-section-header">
-          <h2 class="prog-section-title">
-            {impact.heading || 'Aktivitas & Capaian Santri Binaan'}
-          </h2>
-          {impact.subheading && (
-            <p class="prog-section-desc">{impact.subheading}</p>
-          )}
-        </div>
-        <div class="prog-gallery-grid-3">
-          {impactItems.map((item: any) => (
-            <figure class="prog-figure">
-              <div class="prog-figure-media">
-                <img src={item.image} alt={item.title} class="prog-figure-img" loading="lazy" />
-              </div>
-              <figcaption class="prog-figure-caption">
-                <span class="prog-category-label">{item.category}</span>
-                <h3 class="prog-item-title">{item.title}</h3>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+      const presetBtns = document.querySelectorAll('.prog-preset-btn');
+      const input = document.getElementById('custom-nominal-gota');
+      const totalLabel = document.getElementById('selected-nominal-gota');
+      const ctaLink = document.getElementById('gota-donate-cta');
+      const fmt = (n) => Number(n || 0).toLocaleString('id-ID');
 
-  {isEnabled('gota_faq') && faqs.length > 0 && (
-    <section class="prog-section-canvas prog-section-last">
-      <div class="prog-container-narrow">
-        <div class="prog-section-header">
-          <h2 class="prog-section-title">
-            {faqSec.heading || 'Pertanyaan Seputar Program GOTA SSM'}
-          </h2>
-        </div>
-        <div class="prog-faq-list">
-          {faqs.map((f: any, idx: number) => (
-            <details class="prog-faq-item" open={idx === 0}>
-              <summary class="prog-faq-summary">
-                <span>{f.question}</span>
-                <svg class="prog-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-              </summary>
-              <p class="prog-faq-answer">{f.answer}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+      const buildCheckoutUrl = (amount) => {
+        const params = new URLSearchParams(window.location.search);
+        const next = new URLSearchParams();
+        next.set('program', 'sedekah');
+        if (amount >= 10000) next.set('nominal', String(amount));
+        for (const [k, v] of params.entries()) {
+          if (k.startsWith('utm_') || k === 'fbclid' || k === 'gclid') next.set(k, v);
+        }
+        return `/kontribusi/checkout?${next.toString()}`;
+      };
+
+      const setNominal = (amount) => {
+        const clean = Math.max(0, Number(String(amount).replace(/[^\d]/g, '')) || 0);
+        if (input) input.value = fmt(clean);
+        if (totalLabel) totalLabel.textContent = `Rp ${fmt(clean)}`;
+        if (ctaLink) ctaLink.setAttribute('href', buildCheckoutUrl(clean));
+        presetBtns.forEach((b) => {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-amount')) === clean);
+        });
+      };
+
+      setNominal(200000);
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setNominal(btn.getAttribute('data-amount')));
+      });
+
+      input?.addEventListener('input', (e) => {
+        const clean = Number(String(e.target.value).replace(/[^\d]/g, '')) || 0;
+        e.target.value = clean ? fmt(clean) : '';
+        if (totalLabel) totalLabel.textContent = `Rp ${fmt(clean)}`;
+        if (ctaLink) ctaLink.setAttribute('href', buildCheckoutUrl(clean));
+        presetBtns.forEach((b) => {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-amount')) === clean);
+        });
+      });
+
+      const copyBtn = document.getElementById('copy-gota-link');
+      const copyStatus = document.getElementById('copy-gota-status');
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          if (copyStatus) {
+            copyStatus.textContent = 'Tautan berhasil disalin';
+            setTimeout(() => {
+              copyStatus.textContent = 'Bagikan Program Ini';
+            }, 2000);
+          }
+        } catch {}
+      });
+    })();
+  </script>
 </BaseLayout>

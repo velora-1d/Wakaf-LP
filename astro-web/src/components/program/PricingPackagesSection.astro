@@ -294,7 +294,7 @@ function formatRelativeDate(date: Date | string): string {
         ) : (
           <div class="donatur-empty-state">
             <div class="empty-icon-wrap">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0969da" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0f563b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
               </svg>
             </div>
@@ -428,7 +428,7 @@ function formatRelativeDate(date: Date | string): string {
         <div class="gvf-field">
           <label for="gvfBuktiFile" class="gvf-label">Unggah Bukti Transfer (JPG, PNG, WEBP, PDF maks. 15MB) <span class="gvf-req">*</span></label>
           <label for="gvfBuktiFile" class="gvf-upload-dropzone" id="gvfUploadDropzone">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0969da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f563b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="17 8 12 3 7 8"></polyline>
               <line x1="12" x2="12" y1="3" y2="15"></line>
@@ -511,27 +511,24 @@ function formatRelativeDate(date: Date | string): string {
   .gvf-nominal-options { display: grid; gap: 8px; border: 0; padding: 0; margin: 16px 0 0; }
   .gvf-nominal-options legend { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
   .gvf-nominal-options label { display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 10px 12px; border: 1px solid #94a3b8; border-radius: 8px; cursor: pointer; font-size: 14px; }
-  .gvf-nominal-options label:has(input:checked) { border-color: #0969da; background: #eff6ff; }
+  .gvf-nominal-options label:has(input:checked) { border-color: #0f563b; background: #eef5f2; }
   .gvf-nominal-options label:has(input:disabled) { opacity: .6; cursor: default; }
-  .gvf-nominal-options input { width: 18px; height: 18px; accent-color: #0969da; flex-shrink: 0; }
-  .gvf-nominal-options input:focus-visible { outline: 2px solid #0969da; outline-offset: 3px; }
+  .gvf-nominal-options input { width: 18px; height: 18px; accent-color: #0f563b; flex-shrink: 0; }
+  .gvf-nominal-options input:focus-visible { outline: 2px solid #0f563b; outline-offset: 3px; }
   .gvf-custom-note { font-size: 12px; color: #475569; line-height: 1.5; margin: 8px 0 0; }
   /* =========================================================================
      VANILLA SCOPED CSS UNTUK PAKET PRICING PEN.DEV
      ========================================================================= */
   .pen-pricing-section {
-    background-color: #f4f7fb;
-    background-image:
-      radial-gradient(circle at 50% 35%, rgba(244, 247, 251, 0.45) 0%, rgba(244, 247, 251, 0.08) 80%, #f4f7fb 100%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none'%3E%3Cg stroke='rgba(9,105,218,0.16)' stroke-width='1.2'%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3Crect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 100% 100%, 72px 72px;
-    padding: 80px 24px 100px;
+    background-color: #f4f7f6;
+    background-image: none;
+    padding: 64px 24px 80px;
     width: 100%;
     box-sizing: border-box;
   }
 
   .pricing-container {
-    max-width: 1380px;
+    max-width: 1200px;
     margin: 0 auto;
     width: 100%;
     box-sizing: border-box;
@@ -540,8 +537,8 @@ function formatRelativeDate(date: Date | string): string {
   /* Header Section */
   .pricing-header-wrap {
     text-align: center;
-    max-width: 800px;
-    margin: 0 auto 56px;
+    max-width: 720px;
+    margin: 0 auto 36px;
   }
 
   .pricing-badge-pill {
@@ -559,7 +556,7 @@ function formatRelativeDate(date: Date | string): string {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #0969da;
+    background-color: #0f563b;
   }
 
   .badge-text {
@@ -589,66 +586,75 @@ function formatRelativeDate(date: Date | string): string {
     max-width: 720px;
   }
 
-  /* 3 or 4 Pricing Cards Grid */
-  .pricing-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-    align-items: stretch;
-    margin-bottom: 70px;
-  }
-
+  /* Opsi A: Compact Modern Horizontal List Cards */
+  .pricing-cards-grid,
   .pricing-cards-grid.pricing-cards-grid-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
-  }
-
-  @media (max-width: 1180px) {
-    .pricing-cards-grid.pricing-cards-grid-4 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    .pricing-cards-grid,
-    .pricing-cards-grid.pricing-cards-grid-4 {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
-    }
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
   }
 
   .pkg-card {
     background: #ffffff;
-    border-radius: 24px;
-    border: 1px solid #e3e3e8;
-    padding: 44px 32px 36px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    border-radius: 16px;
+    border: 1px solid #d2e0da;
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 24px;
+    align-items: center;
     position: relative;
     box-sizing: border-box;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 2px 16px rgba(0, 57, 51, 0.04);
+    transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 150ms ease, border-color 150ms ease;
+  }
+
+  .pkg-card:has(.pkg-card-media) {
+    grid-template-columns: 180px minmax(0, 1fr) 210px;
   }
 
   .pkg-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+    border-color: #267959;
+    box-shadow: 0 10px 26px rgba(0, 57, 51, 0.08);
+  }
+
+  .card-content-top {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.9fr) minmax(0, 1.3fr);
+    grid-template-areas:
+      "title bar"
+      "title list";
+    column-gap: 28px;
+    row-gap: 6px;
+    align-items: start;
+    min-width: 0;
   }
 
   .card-title-group {
-    text-align: center;
-    margin-bottom: 24px;
+    grid-area: title;
+    text-align: left;
+    margin-bottom: 0;
+    padding-right: 20px;
+    border-right: 1px solid #e6efeb;
+  }
+
+  .what-do-you-get-bar {
+    grid-area: bar;
+  }
+
+  .card-deliverables-list {
+    grid-area: list;
   }
 
   .pkg-card-media {
     width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: 14px;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
     overflow: hidden;
-    margin-bottom: 20px;
-    background-color: #f1f5f9;
+    margin-bottom: 0;
+    background-color: #dceae4;
   }
 
   .pkg-card-media img {
@@ -660,39 +666,68 @@ function formatRelativeDate(date: Date | string): string {
 
   .card-title {
     font-family: 'Golos Text', system-ui, sans-serif;
-    font-size: 24px;
-    color: #191919;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: #003933;
     margin: 0 0 4px;
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .card-subtitle {
     font-family: 'Golos Text', system-ui, sans-serif;
-    font-size: 13px;
-    color: #4d4d52;
-    margin: 0 0 18px;
+    font-size: 0.82rem;
+    color: #5c6b66;
+    margin: 0 0 12px;
   }
 
   .card-price-val {
     font-family: 'Golos Text', system-ui, sans-serif;
-    font-size: 36px;
-    font-weight: 700;
-    color: #191919;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #0f563b;
     margin: 0 0 4px;
-    line-height: 1.1;
+    line-height: 1.15;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
 
   .pricing-cards-grid-4 .pkg-card {
-    padding: 32px 22px 28px;
+    padding: 22px 24px;
   }
 
   .pricing-cards-grid-4 .card-title {
-    font-size: 19px;
+    font-size: 1.1rem;
   }
 
   .pricing-cards-grid-4 .card-price-val {
-    font-size: clamp(20px, 1.7vw, 24px);
-    line-height: 1.2;
+    font-size: 1.45rem;
+    line-height: 1.15;
+  }
+
+  @media (max-width: 1024px) {
+    .pkg-card,
+    .pkg-card:has(.pkg-card-media) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      padding: 20px;
+    }
+    .card-content-top {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "title"
+        "bar"
+        "list";
+      gap: 14px;
+    }
+    .card-title-group {
+      padding-right: 0;
+      padding-bottom: 14px;
+      border-right: 0;
+      border-bottom: 1px solid #e6efeb;
+    }
+    .card-price-val {
+      white-space: normal;
+    }
   }
 
   .card-price-desc {
@@ -708,32 +743,32 @@ function formatRelativeDate(date: Date | string): string {
     font-family: 'Golos Text', sans-serif;
     font-size: 13px;
     font-weight: 600;
-    color: #0752a8;
+    color: #003933;
     margin-top: 4px;
   }
 
   .what-do-you-get-bar {
-    border-bottom: 2px solid #0969da;
-    padding-bottom: 6px;
-    margin-bottom: 16px;
+    border-bottom: 1.5px solid #d2e0da;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
   }
 
   .what-do-you-get-bar span {
     font-family: 'Golos Text', sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    color: #191919;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #0f563b;
     text-transform: uppercase;
   }
 
   .card-deliverables-list {
     list-style: none;
-    margin: 0 0 32px;
+    margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 8px;
   }
 
   .deliverable-item {
@@ -750,7 +785,7 @@ function formatRelativeDate(date: Date | string): string {
   }
 
   .check-icon-wrap {
-    color: #0969da;
+    color: #0f563b;
     width: 18px;
     height: 18px;
     flex-shrink: 0;
@@ -801,21 +836,21 @@ function formatRelativeDate(date: Date | string): string {
     justify-content: center;
     width: 100%;
     height: 52px;
-    background-color: #0969da;
+    background-color: #0f563b;
     color: #ffffff !important;
     font-family: 'Golos Text', system-ui, sans-serif;
     font-size: 15px;
     border-radius: 100px;
     text-decoration: none;
     font-weight: 600;
-    box-shadow: 0 4px 12px rgba(9, 105, 218, 0.2);
+    box-shadow: 0 4px 12px rgba(15, 86, 59, 0.2);
     transition: background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .pkg-cta-button:hover {
-    background-color: #0752a8;
+    background-color: #003933;
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(9, 105, 218, 0.35);
+    box-shadow: 0 6px 16px rgba(15, 86, 59, 0.35);
   }
 
   .pkg-cta-button:active {
@@ -823,7 +858,7 @@ function formatRelativeDate(date: Date | string): string {
   }
 
   .pkg-cta-button:focus-visible {
-    outline: 2px solid #0969da;
+    outline: 2px solid #0f563b;
     outline-offset: 2px;
   }
 
@@ -864,7 +899,7 @@ function formatRelativeDate(date: Date | string): string {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: #0969da;
+    background: #0f563b;
     animation: livePing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
     opacity: 0.75;
   }
@@ -874,7 +909,7 @@ function formatRelativeDate(date: Date | string): string {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #0969da;
+    background: #0f563b;
   }
 
   @keyframes livePing {
@@ -940,8 +975,8 @@ function formatRelativeDate(date: Date | string): string {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    background: #eff6ff;
-    color: #0969da;
+    background: #eef5f2;
+    color: #0f563b;
   }
 
   .metric-chip-icon.text-green {
@@ -1010,8 +1045,8 @@ function formatRelativeDate(date: Date | string): string {
   }
 
   .donor-search-input:focus {
-    border-color: #0969da;
-    box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.12);
+    border-color: #0f563b;
+    box-shadow: 0 0 0 3px rgba(15, 86, 59, 0.12);
   }
 
   .donor-counter-badge {
@@ -1213,7 +1248,7 @@ function formatRelativeDate(date: Date | string): string {
   .amount-val {
     font-size: 13.5px;
     font-weight: 700;
-    color: #0969da;
+    color: #0f563b;
     display: block;
     letter-spacing: -0.01em;
   }
@@ -1253,7 +1288,7 @@ function formatRelativeDate(date: Date | string): string {
     align-items: center;
     gap: 8px;
     padding: 8px 16px;
-    background: #0969da;
+    background: #0f563b;
     color: #ffffff !important;
     border-radius: 8px;
     font-family: 'Golos Text', system-ui, sans-serif;
@@ -1264,7 +1299,7 @@ function formatRelativeDate(date: Date | string): string {
   }
 
   .btn-goto-all-donors:hover {
-    background: #0752a8;
+    background: #003933;
     transform: translateY(-1px);
   }
 
@@ -1289,7 +1324,7 @@ function formatRelativeDate(date: Date | string): string {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #0969da !important;
+    color: #0f563b !important;
     font-size: 13px;
     font-weight: 600;
     font-family: 'Golos Text', system-ui, sans-serif;
@@ -1298,7 +1333,7 @@ function formatRelativeDate(date: Date | string): string {
   }
 
   .btn-more-donors-link:hover {
-    color: #0752a8 !important;
+    color: #003933 !important;
     gap: 8px;
   }
 
@@ -1369,9 +1404,9 @@ function formatRelativeDate(date: Date | string): string {
     }
 
     .donatur-table .no-val {
-      background: #eff6ff;
-      color: #0969da;
-      border: 1px solid #dbeafe;
+      background: #eef5f2;
+      color: #0f563b;
+      border: 1px solid #dceae4;
       padding: 2px 7px;
       border-radius: 6px;
       font-size: 11px;
@@ -1470,12 +1505,12 @@ function formatRelativeDate(date: Date | string): string {
     width: 60px;
     height: 60px;
     border-radius: 16px;
-    background: #eff6ff;
+    background: #eef5f2;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 16px;
-    border: 1px solid #dbeafe;
+    border: 1px solid #dceae4;
   }
 
   .empty-title {
@@ -1499,21 +1534,21 @@ function formatRelativeDate(date: Date | string): string {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: #0969da;
+    background: #0f563b;
     color: #ffffff !important;
     padding: 10px 22px;
     border-radius: 9999px;
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
-    box-shadow: 0 4px 12px rgba(9, 105, 218, 0.2);
+    box-shadow: 0 4px 12px rgba(15, 86, 59, 0.2);
     transition: all 0.2s;
   }
 
   .empty-cta-btn:hover {
-    background: #0752a8;
+    background: #003933;
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(9, 105, 218, 0.3);
+    box-shadow: 0 6px 16px rgba(15, 86, 59, 0.3);
   }
 
   /* =========================================================================
@@ -1568,7 +1603,7 @@ function formatRelativeDate(date: Date | string): string {
     display: block;
     font-size: 12px;
     font-weight: 700;
-    color: #0969da;
+    color: #0f563b;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     margin-bottom: 4px;
@@ -1611,7 +1646,7 @@ function formatRelativeDate(date: Date | string): string {
   .gvf-done-close-btn:focus-visible,
   .gvf-input:focus-visible,
   .gvf-textarea:focus-visible {
-    outline: 2px solid #0969da;
+    outline: 2px solid #0f563b;
     outline-offset: 2px;
   }
 
@@ -1681,8 +1716,8 @@ function formatRelativeDate(date: Date | string): string {
   }
 
   .gvf-qty-btn:hover {
-    background: #eff6ff;
-    color: #0969da;
+    background: #eef5f2;
+    color: #0f563b;
   }
 
   .gvf-qty-val {
@@ -1706,12 +1741,12 @@ function formatRelativeDate(date: Date | string): string {
   .gvf-total-amount {
     font-size: 18px;
     font-weight: 800;
-    color: #0969da;
+    color: #0f563b;
   }
 
   .gvf-bank-card {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
+    background: #eef5f2;
+    border: 1px solid #b8d8cb;
     border-radius: 14px;
     padding: 14px 16px;
     margin-bottom: 18px;
@@ -1728,15 +1763,15 @@ function formatRelativeDate(date: Date | string): string {
   .gvf-bank-step {
     font-size: 12px;
     font-weight: 700;
-    color: #0752a8;
+    color: #003933;
   }
 
   .gvf-bank-code {
     font-size: 11px;
     font-weight: 700;
-    color: #0969da;
+    color: #0f563b;
     background: #ffffff;
-    border: 1px solid #bfdbfe;
+    border: 1px solid #b8d8cb;
     padding: 2px 8px;
     border-radius: 9999px;
   }
@@ -1760,7 +1795,7 @@ function formatRelativeDate(date: Date | string): string {
     font-size: 20px;
     font-weight: 800;
     letter-spacing: 0.04em;
-    color: #0969da;
+    color: #0f563b;
   }
 
   .gvf-copy-btn {
@@ -1770,9 +1805,9 @@ function formatRelativeDate(date: Date | string): string {
     min-height: 36px;
     padding: 6px 12px;
     border-radius: 8px;
-    border: 1px solid #93c5fd;
+    border: 1px solid #7ee0b8;
     background: #ffffff;
-    color: #0752a8;
+    color: #003933;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -1780,8 +1815,8 @@ function formatRelativeDate(date: Date | string): string {
   }
 
   .gvf-copy-btn:hover {
-    background: #dbeafe;
-    border-color: #0969da;
+    background: #dceae4;
+    border-color: #0f563b;
   }
 
   .gvf-bank-owner {
@@ -1847,7 +1882,7 @@ function formatRelativeDate(date: Date | string): string {
 
   .gvf-input:focus,
   .gvf-textarea:focus {
-    border-color: #0969da;
+    border-color: #0f563b;
     outline: none;
   }
 
@@ -1857,7 +1892,7 @@ function formatRelativeDate(date: Date | string): string {
     gap: 10px;
     min-height: 48px;
     padding: 10px 14px;
-    border: 1.5px dashed #93c5fd;
+    border: 1.5px dashed #7ee0b8;
     border-radius: 10px;
     background: #f8fafc;
     color: #334155;
@@ -1868,8 +1903,8 @@ function formatRelativeDate(date: Date | string): string {
   }
 
   .gvf-upload-dropzone:hover {
-    background: #eff6ff;
-    border-color: #0969da;
+    background: #eef5f2;
+    border-color: #0f563b;
   }
 
   .gvf-sr-only {
@@ -1902,18 +1937,18 @@ function formatRelativeDate(date: Date | string): string {
     margin-top: 6px;
     border: none;
     border-radius: 9999px;
-    background: #0969da;
+    background: #0f563b;
     color: #ffffff;
     font-family: inherit;
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 -4px 16px rgba(255, 255, 255, 0.9), 0 6px 16px rgba(9, 105, 218, 0.24);
+    box-shadow: 0 -4px 16px rgba(255, 255, 255, 0.9), 0 6px 16px rgba(15, 86, 59, 0.24);
     transition: background-color 0.18s ease, transform 0.15s ease;
   }
 
   .gvf-submit-btn:hover:not(:disabled) {
-    background: #0752a8;
+    background: #003933;
     transform: translateY(-1px);
   }
 
@@ -2001,23 +2036,23 @@ function formatRelativeDate(date: Date | string): string {
 
   .gvf-share-wa-btn {
     border: none;
-    background: #0969da;
+    background: #0f563b;
     color: #ffffff;
   }
 
   .gvf-share-wa-btn:hover {
-    background: #0752a8;
+    background: #003933;
     transform: translateY(-1px);
   }
 
   .gvf-copy-img-btn {
-    border: 1.5px solid #0969da;
-    background: #eff6ff;
-    color: #0752a8;
+    border: 1.5px solid #0f563b;
+    background: #eef5f2;
+    color: #003933;
   }
 
   .gvf-copy-img-btn:hover {
-    background: #dbeafe;
+    background: #dceae4;
   }
 
   .gvf-copy-img-hint {

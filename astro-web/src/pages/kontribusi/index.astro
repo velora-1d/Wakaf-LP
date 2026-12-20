@@ -83,73 +83,138 @@ const pageSchema = getBreadcrumbSchema(
   ogImage={heroImage}
   schema={pageSchema}
 >
-  <!-- 1. Split Hero -->
-  <section class="prog-v2-hero">
-    <div class="prog-container">
-      <div class="prog-v2-hero-grid">
-        <div class="prog-v2-hero-copy">
-          <h1 class="prog-v2-title">
-            Bentuk Kontribusi <span class="prog-v2-accent">Global Village Fund</span>
-          </h1>
-          <p class="prog-v2-lead">
-            Setiap kontribusi dapat menjadi langkah untuk mendukung kebutuhan yang berbeda. Pilih bentuk kebaikan yang ingin Anda tunaikan—mulai dari infak, sedekah, zakat, hingga wakaf—untuk mendukung ibadah, pendidikan, serta pengembangan ekosistem pesantren.
-          </p>
-          <div class="prog-v2-hero-actions">
-            <a href="#daftar-kontribusi" class="prog-btn-primary">
-              Pilih Bentuk Kontribusi
-            </a>
-            <a href="/program" class="prog-btn-primary">
-              Lihat Program Unggulan
-            </a>
-          </div>
-        </div>
-        <div class="prog-v2-hero-media">
-          <img
-            src={heroImage}
-            alt="Ekosistem Global Village Fund di Pesantren Skill Village Islamic School"
-            class="prog-v2-hero-img"
-            loading="eager"
-          />
-        </div>
+  <div class="prog-woi-theme">
+  <!-- 1. Full-bleed Hero (Matches /program & Homepage HeroSection UI) -->
+  <section class="prog-home-hero" aria-label="Bentuk Kontribusi Global Village Fund">
+    <img
+      src={heroImage}
+      alt="Ekosistem Global Village Fund di Pesantren Skill Village Islamic School"
+      class="prog-home-hero-bg"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="prog-home-hero-overlay" aria-hidden="true"></div>
+    <div class="prog-container prog-home-hero-inner">
+      <h1 class="prog-home-hero-title">
+        Bentuk Kontribusi Global Village Fund
+      </h1>
+      <p class="prog-home-hero-lead">
+        Setiap kontribusi dapat menjadi langkah untuk mendukung kebutuhan yang berbeda. Pilih bentuk kebaikan yang ingin Anda tunaikan—mulai dari infak, sedekah, zakat, hingga wakaf—untuk mendukung ibadah, pendidikan, serta pengembangan ekosistem pesantren.
+      </p>
+      <div class="prog-home-hero-cta">
+        <a href="#daftar-kontribusi" class="prog-home-btn-primary">
+          Pilih Bentuk Kontribusi
+        </a>
+        <a href="/program" class="prog-home-btn-outline">
+          Lihat Program Unggulan
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 2. Zig-Zag 4 Bentuk Kontribusi: Infak, Sedekah, Zakat, Wakaf -->
-  <section class="prog-v2-zigzag-band" id="daftar-kontribusi">
+  <!-- 2. Modern 4-Column Contribution Grid (Matches /program UI) -->
+  <section class="prog-catalog-band" id="daftar-kontribusi" aria-labelledby="kontribusi-heading">
     <div class="prog-container">
-      <div class="prog-v2-zigzag-list">
+      <div class="prog-catalog-head">
+        <h2 id="kontribusi-heading" class="prog-catalog-title">
+          Pilih Bentuk Kebaikan Anda
+        </h2>
+        <p class="prog-catalog-subtitle">
+          Tunaikan infak, sedekah, zakat, atau wakaf sesuai niat dan peruntukan untuk mendukung ekosistem pesantren secara berkelanjutan.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="prog-filter-wrap" role="tablist" aria-label="Filter bentuk kontribusi">
+        <button type="button" class="prog-filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+          Semua Kontribusi
+        </button>
+        {kontribusiItems.map((item) => (
+          <button
+            type="button"
+            class="prog-filter-pill"
+            data-filter={item.id}
+            role="tab"
+            aria-selected="false"
+          >
+            {item.label.replace(/^\d+\.\s*/, '')}
+          </button>
+        ))}
+      </div>
+
+      <!-- 4-Column Responsive Card Grid -->
+      <div class="prog-card-grid" id="kontribusi-card-grid">
         {kontribusiItems.map((item) => (
           <article
-            class={`prog-v2-zigzag-row ${item.reversed ? 'is-reversed' : ''}`}
             id={`kontribusi-${item.id}`}
+            class="prog-card"
+            data-category={item.id}
           >
-            <div class="prog-v2-zigzag-copy">
-              <h2 class="prog-section-title">{item.heading}</h2>
-              {item.paragraphs.map((paragraph) => (
-                <p class="prog-section-desc">{paragraph}</p>
-              ))}
-              <div class="prog-hub-actions">
-                <a href={item.ctaHref} class="prog-btn-primary">
+            <a href={item.ctaHref} class="prog-card-media" aria-label={item.heading}>
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                loading="lazy"
+                class="prog-card-img"
+              />
+            </a>
+
+            <div class="prog-card-body">
+              <h3 class="prog-card-title">
+                <a href={item.ctaHref}>{item.heading}</a>
+              </h3>
+              <p class="prog-card-desc">{item.paragraphs[0]}</p>
+
+              <div class="prog-card-actions">
+                <a href={item.ctaHref} class="prog-card-btn-primary">
                   {item.ctaText}
                 </a>
-              </div>
-            </div>
-            <div class="prog-v2-zigzag-media">
-              <div class="prog-v2-diag-accent" aria-hidden="true"></div>
-              <div class="prog-v2-oval-frame">
-                <img
-                  src={item.image}
-                  alt={item.imageAlt}
-                  loading="lazy"
-                />
+                <a href={`/kontribusi/${item.id}`} class="prog-card-btn-link">
+                  <span>Pelajari {item.label.replace(/^\d+\.\s*/, '')}</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
               </div>
             </div>
           </article>
         ))}
       </div>
+
+      <div class="prog-catalog-footer">
+        <a href="/program" class="prog-catalog-more-btn">
+          <span>Lihat Semua Program Berjalan</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
     </div>
   </section>
+
+  <script is:inline>
+    (() => {
+      const pills = document.querySelectorAll('#daftar-kontribusi .prog-filter-pill');
+      const cards = document.querySelectorAll('#kontribusi-card-grid .prog-card');
+      if (!pills.length || !cards.length) return;
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const filter = pill.getAttribute('data-filter') || 'all';
+          pills.forEach((p) => {
+            const active = p === pill;
+            p.classList.toggle('is-active', active);
+            p.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          cards.forEach((card) => {
+            const match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.toggleAttribute('hidden', !match);
+          });
+        });
+      });
+    })();
+  </script>
 
   <!-- 3. Bottom CTA Band: Mari Ambil Bagian -->
   <section class="prog-v2-cta-band">
@@ -175,4 +240,5 @@ const pageSchema = getBreadcrumbSchema(
       </div>
     </div>
   </section>
+  </div>
 </BaseLayout>

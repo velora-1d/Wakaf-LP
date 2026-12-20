@@ -27,6 +27,8 @@ const masjidPercentLabel =
     ? masjidRawPercent.toFixed(2)
     : Math.round(Math.min(100, masjidRawPercent)).toString();
 const masjidCollectedLabel = `Rp ${masjidSummary.totalNominal.toLocaleString('id-ID')}`;
+const masjidTargetLabel = `Rp ${masjidTarget.toLocaleString('id-ID')}`;
+const masjidBarWidth = Math.max(0, Math.min(100, masjidRawPercent));
 const masjidHero = masjidMap.get('masjid_hero') || {};
 const masjidArch = masjidMap.get('masjid_architecture') || {};
 const masjidGallery = Array.isArray(masjidMap.get('masjid_gallery')?.items)
@@ -92,6 +94,93 @@ const programHubHeroImage =
   masjidHero.imageUrl ||
   '/assets/ekosistem/keagamaan.webp';
 
+const programCards = [
+  {
+    id: 'pembangunan-masjid',
+    category: 'masjid',
+    categoryLabel: 'Masjid & Ibadah',
+    title: 'Pembangunan Masjid Taman Khairu Ummah Sughro',
+    desc: 'Membangun pusat ibadah, halaqah Al-Qur\'an, dan pembinaan karakter santri di ekosistem pesantren.',
+    image: masjidArch.imageUrl || masjidHero.imageUrl || '/media-lp/masjid-tampak-dalam-konstruksi.webp',
+    alt: 'Pembangunan Masjid Taman Khairu Ummah Sughro',
+    hasProgress: true,
+    collectedLabel: masjidCollectedLabel,
+    percentLabel: `${masjidPercentLabel}%`,
+    barWidth: masjidBarWidth,
+    targetLabel: masjidTargetLabel,
+    statusNote: '',
+    primaryLabel: 'Donasi',
+    primaryHref: '/kontribusi/checkout?program=infaq&nominal=250000',
+    detailHref: '/program/pembangunan-masjid',
+    detailLabel: 'Detail Program',
+  },
+  {
+    id: 'gota-ssm',
+    category: 'pendidikan',
+    categoryLabel: 'Pendidikan Santri',
+    title: 'GOTA SSM — Gerakan Orang Tua Asuh & Sahabat Santri Mandiri',
+    desc: 'Mendukung keberlanjutan pendidikan dan kebutuhan bulanan 29 santri Kelas X, XI, dan XII.',
+    image: gotaOverview.imageUrl || gotaHero.imageUrl || '/assets/ekosistem/pendidikan.webp',
+    alt: 'Program GOTA SSM Santri Skill Village',
+    hasProgress: false,
+    collectedLabel: 'Rp 22.310.000',
+    percentLabel: '29 santri',
+    barWidth: 0,
+    targetLabel: 'Kebutuhan / bulan',
+    statusNote: 'Program Rutin Aktif',
+    primaryLabel: 'Donasi',
+    primaryHref: '/kontribusi/checkout?program=sedekah&paket=sedekah-beasiswa-santri',
+    detailHref: '/program/gota-ssm',
+    detailLabel: 'Detail Program',
+  },
+  {
+    id: 'air-bersih',
+    category: 'air-bersih',
+    categoryLabel: 'Air Bersih',
+    title: 'Sedekah Jariyah Air Bersih: Wujudkan Sumur Bor & Menara Air Pesantren',
+    desc: 'Air bersih merupakan kebutuhan utama dalam kehidupan pesantren. Bersama wujudkan sumur bor dan menara air bagi santri dan seluruh lingkungan pesantren.',
+    image: '/assets/program/air-bersih/ilustrasi-menara-air.jpg',
+    alt: 'Sedekah Jariyah Air Bersih: Sumur Bor dan Menara Air Pesantren',
+    hasProgress: false,
+    collectedLabel: 'Program Berjalan',
+    percentLabel: '',
+    barWidth: 0,
+    targetLabel: 'Terbuka untuk partisipasi',
+    statusNote: 'Program Aktif',
+    primaryLabel: 'Dukung Program',
+    primaryHref: '/kontribusi/checkout?program=sedekah&nominal=100000',
+    detailHref: '/program/air-bersih',
+    detailLabel: 'Detail Program',
+  },
+  {
+    id: 'listrik-stabil',
+    category: 'energi',
+    categoryLabel: 'Energi & Listrik',
+    title: 'Satu Tiang, Seribu Cahaya: Wujudkan Listrik Stabil untuk Asrama dan Masjid Santri',
+    desc: 'Penerangan dan listrik stabil mendukung aktivitas pesantren. Bersama kuatkan infrastruktur kelistrikan asrama dan masjid agar belajar serta ibadah berjalan optimal.',
+    image: '/assets/ekosistem/hunian.webp',
+    alt: 'Satu Tiang, Seribu Cahaya: Listrik Stabil untuk Asrama dan Masjid Santri',
+    hasProgress: false,
+    collectedLabel: 'Program Berjalan',
+    percentLabel: '',
+    barWidth: 0,
+    targetLabel: 'Terbuka untuk partisipasi',
+    statusNote: 'Program Aktif',
+    primaryLabel: 'Dukung Program',
+    primaryHref: '/kontribusi/checkout?program=infaq&nominal=100000',
+    detailHref: '/contact',
+    detailLabel: 'Tanya Detail',
+  },
+];
+
+const programFilters = [
+  { key: 'all', label: 'Semua Program' },
+  { key: 'masjid', label: 'Masjid & Ibadah' },
+  { key: 'pendidikan', label: 'Pendidikan Santri' },
+  { key: 'air-bersih', label: 'Air Bersih' },
+  { key: 'energi', label: 'Energi & Listrik' },
+];
+
 const siteUrl = (Astro.site ? Astro.site.toString() : 'https://globalvillagefund.org').replace(/\/$/, '');
 const pageSchema = getBreadcrumbSchema(
   [
@@ -104,116 +193,187 @@ const pageSchema = getBreadcrumbSchema(
 
 <BaseLayout
   title="Program Global Village Fund • Wakaf Produktif & Pendidikan Santri"
-  description="Global Village Fund mendukung program-program yang dikembangkan berdasarkan kebutuhan ekosistem pesantren: Pembangunan Masjid Taman Khairu Ummah Sughro dan GOTA SSM."
+  description="Global Village Fund mendukung program ekosistem pesantren: Pembangunan Masjid Taman Khairu Ummah Sughro, GOTA SSM, Sedekah Jariyah Air Bersih, dan Satu Tiang, Seribu Cahaya."
   ogImage={programHubHeroImage}
   schema={pageSchema}
 >
-  <!-- 1. Split Hero -->
-  <section class="prog-v2-hero">
-    <div class="prog-container">
-      <div class="prog-v2-hero-grid">
-        <div class="prog-v2-hero-copy">
-          <h1 class="prog-v2-title">
-            Program <span class="prog-v2-accent">Global Village Fund</span>
-          </h1>
-          <p class="prog-v2-lead">
-            Global Village Fund mendukung program-program yang dikembangkan berdasarkan kebutuhan ekosistem pesantren. Melalui pengelolaan kontribusi sosial dan kolaborasi berbagai pihak, GVF berupaya menghadirkan dukungan yang terarah bagi pengembangan sarana ibadah serta keberlanjutan pendidikan santri.
-          </p>
-          <div class="prog-v2-hero-actions">
-            <a href="/program/pembangunan-masjid" class="prog-btn-primary">
-              Pembangunan Masjid
-            </a>
-            <a href="/program/gota-ssm" class="prog-btn-primary">
-              Program GOTA SSM
-            </a>
-          </div>
-        </div>
-        <div class="prog-v2-hero-media">
-          <img
-            src={programHubHeroImage}
-            alt="Kawasan Pesantren Skill Village Islamic School Global Village Fund"
-            class="prog-v2-hero-img"
-            loading="eager"
-          />
-        </div>
+  <div class="prog-woi-theme">
+  <!-- 1. Full-bleed Hero (Matches Homepage HeroSection UI) -->
+  <section class="prog-home-hero" aria-label="Program Global Village Fund">
+    <img
+      src={programHubHeroImage}
+      alt="Kawasan Pesantren Skill Village Islamic School Global Village Fund"
+      class="prog-home-hero-bg"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="prog-home-hero-overlay" aria-hidden="true"></div>
+    <div class="prog-container prog-home-hero-inner">
+      <h1 class="prog-home-hero-title">
+        Program Global Village Fund
+      </h1>
+      <p class="prog-home-hero-lead">
+        Global Village Fund mendukung program-program yang dikembangkan berdasarkan kebutuhan ekosistem pesantren. Melalui pengelolaan kontribusi sosial dan kolaborasi berbagai pihak, GVF menghadirkan dukungan terarah bagi sarana ibadah serta keberlanjutan pendidikan santri.
+      </p>
+      <div class="prog-home-hero-cta">
+        <a href="#daftar-program" class="prog-home-btn-primary">
+          Lihat Daftar Program
+        </a>
+        <a href="/kontribusi" class="prog-home-btn-outline">
+          Salurkan Kontribusi
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 2. Zig-Zag 2 Program Utama -->
-  <section class="prog-v2-zigzag-band">
+  <!-- 2. Modern Program Catalog Grid (BWA-inspired, cleaner & modern) -->
+  <section class="prog-catalog-band" id="daftar-program" aria-labelledby="catalog-heading">
     <div class="prog-container">
-      <div class="prog-v2-zigzag-list">
-        <!-- Program 01: Pembangunan Masjid -->
-        <article class="prog-v2-zigzag-row">
-          <div class="prog-v2-zigzag-copy">
-            <h2 class="prog-section-title">
-              Pembangunan Masjid Taman Khairu Ummah Sughro
-            </h2>
-            <p class="prog-section-desc">
-              Membangun pusat ibadah dan interaksi dalam ekosistem Pesantren Skill Village Islamic School secara bertahap untuk menunjang ibadah, pembinaan karakter, dan pengembangan kompetensi santri.
-            </p>
-            <div class="prog-hub-metric">
-              <span>Dana terhimpun</span>
-              <strong>{masjidCollectedLabel}</strong>
-            </div>
-            <div class="prog-hub-actions">
-              <a href="/program/pembangunan-masjid" class="prog-btn-primary">
-                Detail Pembangunan Masjid
-              </a>
-              <a href="/kontribusi/infaq#paket-pilihan" class="prog-btn-outline-dark">
-                Kontribusi Infak
-              </a>
-            </div>
-          </div>
-          <div class="prog-v2-zigzag-media">
-            <div class="prog-v2-diag-accent" aria-hidden="true"></div>
-            <div class="prog-v2-oval-frame">
-              <img
-                src={masjidArch.imageUrl || masjidHero.imageUrl || '/media-lp/masjid-tampak-dalam-konstruksi.webp'}
-                alt="Pembangunan Masjid Taman Khairu Ummah Sughro"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </article>
+      <div class="prog-catalog-head">
+        <h2 id="catalog-heading" class="prog-catalog-title">
+          Program Yang Sedang Berjalan
+        </h2>
+        <p class="prog-catalog-subtitle">
+          Pilih program kebaikan yang ingin Anda dukung untuk menguatkan ibadah, pendidikan, dan infrastruktur pesantren.
+        </p>
+      </div>
 
-        <!-- Program 02: GOTA SSM (Reversed) -->
-        <article class="prog-v2-zigzag-row is-reversed">
-          <div class="prog-v2-zigzag-copy">
-            <h2 class="prog-section-title">
-              GOTA SSM — Gerakan Orang Tua Asuh &amp; Sahabat Santri Mandiri
-            </h2>
-            <p class="prog-section-desc">
-              Satu Kepedulian, Satu Kesempatan untuk Melanjutkan Pendidikan. Mendukung keberlanjutan pendidikan dan kebutuhan bulanan 29 santri Pesantren Skill Village Islamic School (Kelas X, XI, dan XII).
-            </p>
-            <div class="prog-hub-metric">
-              <span>Kebutuhan bulanan</span>
-              <strong>Rp22.310.000 / bulan (29 santri)</strong>
-            </div>
-            <div class="prog-hub-actions">
-              <a href="/program/gota-ssm" class="prog-btn-primary">
-                Detail Program GOTA SSM
-              </a>
-              <a href="/kontribusi/sedekah#paket-pilihan" class="prog-btn-outline-dark">
-                Dukungan Sedekah
-              </a>
-            </div>
-          </div>
-          <div class="prog-v2-zigzag-media">
-            <div class="prog-v2-diag-accent" aria-hidden="true"></div>
-            <div class="prog-v2-oval-frame">
+      <!-- Category Filter Pills -->
+      <div class="prog-filter-wrap" role="tablist" aria-label="Filter kategori program">
+        {programFilters.map((f, idx) => (
+          <button
+            type="button"
+            class={`prog-filter-pill ${idx === 0 ? 'is-active' : ''}`}
+            data-filter={f.key}
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- 4-Column Responsive Card Grid -->
+      <div class="prog-card-grid" id="program-card-grid">
+        {programCards.map((item) => (
+          <article
+            id={item.id}
+            class="prog-card"
+            data-category={item.category}
+          >
+            <a href={item.detailHref} class="prog-card-media" aria-label={item.title}>
               <img
-                src={gotaOverview.imageUrl || gotaHero.imageUrl || '/assets/ekosistem/pendidikan.webp'}
-                alt="Program GOTA SSM Santri Skill Village"
+                src={item.image}
+                alt={item.alt}
                 loading="lazy"
+                class="prog-card-img"
               />
+              <span class="prog-card-badge">{item.categoryLabel}</span>
+            </a>
+
+            <div class="prog-card-body">
+              <h3 class="prog-card-title">
+                <a href={item.detailHref}>{item.title}</a>
+              </h3>
+              <p class="prog-card-desc">{item.desc}</p>
+
+              <div class="prog-card-metrics">
+                {item.hasProgress ? (
+                  <>
+                    <div class="prog-card-metric-top">
+                      <span class="prog-card-label">Perolehan</span>
+                      <span class="prog-card-percent">{item.percentLabel}</span>
+                    </div>
+                    <div class="prog-card-amount">{item.collectedLabel}</div>
+                    <div
+                      class="prog-card-progress"
+                      role="progressbar"
+                      aria-valuenow={Math.round(item.barWidth)}
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-label={`Progres pendanaan ${item.title}`}
+                    >
+                      <span class="prog-card-progress-fill" style={`width: ${item.barWidth}%;`}></span>
+                    </div>
+                    <div class="prog-card-metric-bottom">
+                      <span class="prog-card-label">Target</span>
+                      <span class="prog-card-target">{item.targetLabel}</span>
+                    </div>
+                  </>
+                ) : item.statusNote === 'Program Rutin Aktif' ? (
+                  <>
+                    <div class="prog-card-metric-top">
+                      <span class="prog-card-label">{item.targetLabel}</span>
+                      <span class="prog-card-percent">{item.percentLabel}</span>
+                    </div>
+                    <div class="prog-card-amount">{item.collectedLabel}</div>
+                    <div class="prog-card-status-row">
+                      <span>{item.statusNote}</span>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div class="prog-card-metric-top">
+                      <span class="prog-card-label">Status</span>
+                    </div>
+                    <div class="prog-card-amount is-upcoming">{item.collectedLabel}</div>
+                    <div class="prog-card-status-row">
+                      <span>{item.targetLabel}</span>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <div class="prog-card-actions">
+                <a href={item.primaryHref} class="prog-card-btn-primary">
+                  {item.primaryLabel}
+                </a>
+                <a href={item.detailHref} class="prog-card-btn-link">
+                  <span>{item.detailLabel}</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        ))}
+      </div>
+
+      <div class="prog-catalog-footer">
+        <a href="/kontribusi" class="prog-catalog-more-btn">
+          <span>Lihat Semua Bentuk Kontribusi</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    (() => {
+      const pills = document.querySelectorAll('.prog-filter-pill');
+      const cards = document.querySelectorAll('.prog-card');
+      if (!pills.length || !cards.length) return;
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const filter = pill.getAttribute('data-filter') || 'all';
+          pills.forEach((p) => {
+            const active = p === pill;
+            p.classList.toggle('is-active', active);
+            p.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          cards.forEach((card) => {
+            const match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.toggleAttribute('hidden', !match);
+          });
+        });
+      });
+    })();
+  </script>
 
   <!-- 3. Fanned 3-Card Section -->
   <section class="prog-v2-fanned-band">
@@ -345,4 +505,5 @@ const pageSchema = getBreadcrumbSchema(
       </div>
     </div>
   </section>
+  </div>
 </BaseLayout>

@@ -3,6 +3,7 @@
 // Master Template Program GVF Presisi 100% Desain Pen.dev (global village fund.pen)
 import BaseLayout from './BaseLayout.astro';
 import '../styles/program-layout.css';
+import '../styles/program/program-pages.css';
 import type { ProgramData } from '../data/programs';
 import PricingPackagesSection from '../components/program/PricingPackagesSection.astro';
 import { getActivePageSections } from '../lib/db';
@@ -44,12 +45,12 @@ const programSchemas = [
   program.faqs ? getFaqSchema(program.faqs) : null,
 ].filter(Boolean);
 
-// Daftar link program untuk sticky sidebar
+// Daftar link program untuk sticky sidebar (tanpa angka)
 const programNavLinks = [
-  { slug: 'infaq', name: '01. Infak' },
-  { slug: 'sedekah', name: '02. Sedekah' },
-  { slug: 'zakat', name: '03. Zakat' },
-  { slug: 'wakaf', name: '04. Wakaf' },
+  { slug: 'infaq', name: 'Infak' },
+  { slug: 'sedekah', name: 'Sedekah' },
+  { slug: 'zakat', name: 'Zakat' },
+  { slug: 'wakaf', name: 'Wakaf' },
 ];
 
 // Value box vector SVG icons (Pahala Abadi, BWI, Akta AIW, Laporan Transparan)
@@ -94,240 +95,352 @@ const progFaqs = (Array.isArray(progFaqContent?.faqs) && progFaqContent.faqs.len
   schema={programSchemas}
 >
   <div class="pen-kontribusi-page">
-  {isEnabled('prog_hero') && (
-  <section
-    class="pen-prog-header relative overflow-hidden bg-cover bg-center flex flex-col justify-center items-center"
-    style={`background-image: url('${progHeroBgImage}'); background-color: #191919; min-height: 385px; padding-top: 140px; padding-bottom: 100px;`}
-  >
-    <div class="absolute inset-0 z-0" style="background: linear-gradient(180deg, rgba(12, 14, 18, 0.58) 0%, rgba(12, 14, 18, 0.48) 50%, rgba(12, 14, 18, 0.68) 100%);"></div>
-    <div class="relative z-10 max-w-[1795px] mx-auto px-4 w-full flex flex-col items-center justify-center text-center">
-      <h1
-        class="pen-hero-title"
-        style="color: #ffffff !important; font-family: 'Golos Text', system-ui, sans-serif !important; font-size: clamp(32px, 4.5vw, 64px) !important; font-weight: 500 !important; line-height: 1.2 !important; margin: 0 0 16px 0 !important; text-align: center !important; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);"
-      >
-        {progHeroTitle}
-      </h1>
-      <p
-        style="max-width: 720px; margin: 0 auto 20px; color: rgba(255, 255, 255, 0.92); font-family: var(--font-sans); font-size: 16px; line-height: 1.65; text-align: center; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);"
-      >
-        Global Village Fund membuka ruang bagi Anda untuk mengambil bagian dalam berbagai inisiatif kebaikan melalui zakat, wakaf, infak, dan sedekah. Setiap kontribusi menjadi bagian dari upaya mendukung pembangunan masjid, keberlanjutan pendidikan santri, dan pengembangan ekosistem pesantren. Pilih bentuk kontribusi yang ingin Anda tunaikan dan temukan berbagai cara untuk turut mendukung program serta kebutuhan yang dikelola oleh Global Village Fund.
-      </p>
+  <section class="prog-detail-page">
+    <div class="prog-container">
+      <nav class="prog-detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="/kontribusi">Bentuk Kontribusi</a>
+        <span aria-hidden="true">/</span>
+        <span>{program.slug.charAt(0).toUpperCase() + program.slug.slice(1)}</span>
+      </nav>
+
+      <div class="prog-detail-grid">
+        <!-- Left Column: Cover + Title + Interactive Tabs -->
+        <div class="prog-detail-main">
+          {isEnabled('prog_hero') && (
+            <>
+              <div class="prog-detail-cover">
+                <img
+                  src={progHeroBgImage}
+                  alt={progHeroTitle}
+                  loading="eager"
+                />
+              </div>
+
+              <div class="prog-detail-meta-row">
+                <span class="prog-detail-tag">{program.slug.charAt(0).toUpperCase() + program.slug.slice(1)}</span>
+                <span>Yayasan Permata Cendekia Indonesia</span>
+              </div>
+
+              <h1 class="prog-detail-title">{progHeroTitle}</h1>
+              <p class="prog-detail-lead">{program.heroSubtitle}</p>
+            </>
+          )}
+
+          <!-- Underline Tabs -->
+          <div class="prog-detail-tabs" role="tablist" aria-label="Detail kontribusi">
+            <button type="button" id="tab-k-proyek" class="prog-detail-tab is-active" role="tab" aria-selected="true" aria-controls="panel-k-proyek" data-tab="proyek">
+              Ringkasan
+            </button>
+            <button type="button" id="tab-k-dokumentasi" class="prog-detail-tab" role="tab" aria-selected="false" aria-controls="panel-k-dokumentasi" tabindex="-1" data-tab="dokumentasi">
+              Dokumentasi
+            </button>
+            <button type="button" id="tab-k-faq" class="prog-detail-tab" role="tab" aria-selected="false" aria-controls="panel-k-faq" tabindex="-1" data-tab="faq">
+              FAQ
+            </button>
+          </div>
+
+          <!-- Tab 1: Ringkasan -->
+          <div id="panel-k-proyek" class="prog-detail-panel is-active prog-detail-prose" role="tabpanel" aria-labelledby="tab-k-proyek" data-panel="proyek">
+            {isEnabled('prog_details') && (
+              <>
+                <h2>{progDetailsTitle}</h2>
+                <p>{progDetailsLead}</p>
+                {progDetailsStory1 && <p>{progDetailsStory1}</p>}
+                {progDetailsStory2 && <p>{progDetailsStory2}</p>}
+
+                <div class="pen-value-grid" style="margin-top: 24px;">
+                  {progValueBoxes.map((vb: any, idx: number) => (
+                    <div class="pen-value-item">
+                      <div class="pen-value-icon" style="background: #eef5f2; color: #0f563b;">
+                        <Fragment set:html={valueBoxIcons[idx % valueBoxIcons.length]} />
+                      </div>
+                      <div>
+                        <h4 class="pen-value-title">{vb.title}</h4>
+                        <p class="pen-value-desc">{vb.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {progGuarantees.length > 0 && (
+                  <div class="pen-guarantees-grid" style="margin-top: 24px;">
+                    {progGuarantees.map((g: string) => (
+                      <div class="pen-guarantee-item">
+                        <span class="pen-guarantee-check" style="background: #dceae4; color: #0f563b;">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        <span>{g}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          <!-- Tab 2: Dokumentasi -->
+          <div id="panel-k-dokumentasi" class="prog-detail-panel prog-detail-prose" role="tabpanel" aria-labelledby="tab-k-dokumentasi" data-panel="dokumentasi">
+            <h2>{progSubblock1Title}</h2>
+            {progSubblock1Desc1 && <p>{progSubblock1Desc1}</p>}
+            {progSubblock1Desc2 && <p>{progSubblock1Desc2}</p>}
+
+            <div class="pen-twins-img-grid" style="margin: 20px 0;">
+              <img
+                src={progTwinImages ? progTwinImages[0] : "https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/kegiatan-dan-prestasi-santri/halaqah-santri-melingkar.webp"}
+                alt="Dokumentasi Fasilitas Jonggol 1"
+                class="pen-twin-img"
+                loading="lazy"
+              />
+              <img
+                src={progTwinImages ? progTwinImages[1] : "https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/drone-lahan-dan-pemukiman.webp"}
+                alt="Dokumentasi Fasilitas Jonggol 2"
+                class="pen-twin-img"
+                loading="lazy"
+              />
+            </div>
+
+            <h2>{progSubblock2Title}</h2>
+            {progSubblock2Desc1 && <p>{progSubblock2Desc1}</p>}
+            {progSubblock2Desc2 && <p>{progSubblock2Desc2}</p>}
+
+            {progShowcaseItems.length > 0 && (
+              <div class="pen-portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 20px 0;">
+                {progShowcaseItems.map((item: any) => (
+                  <div class="pen-showcase-card">
+                    <div class="pen-showcase-img-box">
+                      <img src={item.image} alt={item.name} class="pen-showcase-img" loading="lazy" />
+                      <span class="pen-badge-arsitektur">{item.tag}</span>
+                    </div>
+                    <div class="pen-showcase-meta">
+                      <h4 class="pen-showcase-name">{item.name}</h4>
+                      <p class="pen-showcase-category">{item.category}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <!-- Tab 3: FAQ -->
+          <div id="panel-k-faq" class="prog-detail-panel prog-detail-prose" role="tabpanel" aria-labelledby="tab-k-faq" data-panel="faq">
+            <h2>{progFaqTitle}</h2>
+            {progFaqs.length > 0 ? (
+              <div class="prog-faq-list">
+                {progFaqs.map((faq: any, idx: number) => (
+                  <details class="prog-faq-item" open={idx === 0}>
+                    <summary class="prog-faq-summary">
+                      <span>{faq.question}</span>
+                      <svg class="prog-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                      </svg>
+                    </summary>
+                    <p class="prog-faq-answer">{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            ) : (
+              <p>Hubungi layanan donatur GVF jika ada pertanyaan seputar program ini.</p>
+            )}
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Donation Sidebar -->
+        <aside aria-label="Pilihan nominal dan navigasi kontribusi">
+          <div class="prog-donate-card">
+            <div class="prog-donate-head">
+              <div class="prog-donate-percent-pill" style="font-size: 1rem; min-width: auto; padding: 14px 18px;">
+                {program.slug.charAt(0).toUpperCase() + program.slug.slice(1)}
+              </div>
+              <div class="prog-donate-collected">
+                <small>Lembaga Pengelola</small>
+                <strong style="font-size: 0.95rem;">Global Village Fund</strong>
+              </div>
+            </div>
+
+            <div class="prog-donate-body">
+              <span class="prog-donate-section-label">Mau Berkontribusi Berapa?</span>
+              <div class="prog-preset-grid">
+                <button type="button" class="prog-preset-btn" data-amount="50000">Rp 50.000</button>
+                <button type="button" class="prog-preset-btn is-active" data-amount="100000">Rp 100.000</button>
+                <button type="button" class="prog-preset-btn" data-amount="250000">Rp 250.000</button>
+                <button type="button" class="prog-preset-btn" data-amount="500000">Rp 500.000</button>
+              </div>
+
+              <label class="prog-donate-section-label" for="custom-nominal-kontribusi">
+                Atau Masukkan Nominal
+              </label>
+              <div class="prog-nominal-input-wrap">
+                <span class="prog-nominal-prefix">Rp</span>
+                <input
+                  id="custom-nominal-kontribusi"
+                  type="text"
+                  inputmode="numeric"
+                  class="prog-nominal-input"
+                  value="100.000"
+                  aria-label="Nominal kontribusi dalam Rupiah"
+                />
+              </div>
+            </div>
+
+            <div class="prog-donate-footer">
+              <div class="prog-donate-total">
+                <span>Saya Mau Berkontribusi</span>
+                <strong id="selected-nominal-kontribusi">Rp 100.000</strong>
+              </div>
+              <a
+                href={`/kontribusi/checkout?program=${program.slug}&nominal=100000`}
+                class="prog-donate-cta"
+                id="kontribusi-donate-cta"
+                data-program-slug={program.slug}
+              >
+                Donasi Sekarang
+              </a>
+              <a href="#paket-pilihan" style="display: block; text-align: center; margin-top: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.85); text-decoration: underline; text-underline-offset: 3px;">
+                Atau lihat pilihan paket
+              </a>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px; background: #ffffff; border: 1px solid #d2e0da; border-radius: 14px; padding: 14px 16px;">
+            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: #5c6b66; margin-bottom: 10px;">
+              Bentuk Kontribusi Lain
+            </span>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+              {programNavLinks.map((link) => (
+                <a
+                  href={`/kontribusi/${link.slug}`}
+                  style={`display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; text-decoration: none; ${
+                    link.slug === program.slug
+                      ? 'background: #0f563b; color: #ffffff; border: 1px solid #0f563b;'
+                      : 'background: #f4f7f6; color: #003933; border: 1px solid #d2e0da;'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="prog-donate-share">
+            <span id="copy-kontribusi-status" aria-live="polite">Bagikan Halaman Ini</span>
+            <div class="prog-share-actions">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`${progHeroTitle} - https://globalvillagefund.org/kontribusi/${program.slug}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="prog-share-btn"
+                aria-label="Bagikan ke WhatsApp"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="prog-share-btn"
+                id="copy-kontribusi-link"
+                aria-label="Salin tautan"
+                title="Salin tautan"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
-  )}
 
   {isEnabled('prog_pricing') && <PricingPackagesSection program={program} />}
 
-  {isEnabled('prog_details') && (
-  <section class="pen-deepdive-section" id="tentang-program">
-    <div class="pen-deepdive-container">
-      <aside class="pen-deepdive-sidebar">
-        <div style="background: #ffffff; border-radius: 24px; padding: 32px; border: 1px solid #e3e3e8; box-shadow: 0 4px 16px rgba(0,0,0,0.02);">
-          <h3 style="font-family: 'Golos Text', system-ui, sans-serif; font-size: 22px; color: #191919; margin: 0 0 20px 0; font-weight: 600;">Bentuk Kontribusi</h3>
-          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
-            {programNavLinks.map(link => (
-              <li>
-                <a
-                  href={`/kontribusi/${link.slug}`}
-                  style={`display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 12px; text-decoration: none; font-family: 'Golos Text', system-ui, sans-serif; font-size: 15px; transition: background-color 0.2s, color 0.2s; ${
-                    link.slug === program.slug
-                      ? 'background-color: #0969da; color: #ffffff !important;'
-                      : 'color: #191919; background-color: #f8fafc; border: 1px solid #e2e8f0;'
-                  }`}
-                >
-                  <span style={`width: 7px; height: 7px; border-radius: 50%; shrink: 0; ${link.slug === program.slug ? 'background-color: #ffffff;' : 'background-color: #0969da;'}`}></span>
-                  <span>{link.name}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+  <script is:inline>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('.prog-detail-tab'));
+      const panels = Array.from(document.querySelectorAll('.prog-detail-panel'));
+      const activateTab = (tab, moveFocus = false) => {
+        const target = tab.getAttribute('data-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('is-active', p.getAttribute('data-panel') === target);
+        });
+        if (moveFocus) tab.focus();
+      };
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); activateTab(tabs[(idx + 1) % tabs.length], true); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        });
+      });
 
-        <div style="position: relative; border-radius: 24px; overflow: hidden; padding: 48px 24px; text-align: center; color: #ffffff; min-height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.12); background-image: url('https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/fasilitas-dan-infrastruktur/dinding-hebel-ventilasi-roster-1.webp'); background-size: cover; background-position: center;">
-          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 14, 18, 0.58) 0%, rgba(12, 14, 18, 0.72) 100%); z-index: 0;"></div>
-          <div style="position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; width: 100%;">
-            <img src="/logo-gvf-3d.png" alt="Global Village Fund Logo" style="height: 54px; width: auto; object-fit: contain; margin-bottom: 16px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));" />
-            <span style="font-family: var(--font-sans); font-size: 12px; color: #38bdf8; font-weight: 600; margin-bottom: 8px;">
-              Layanan Konsultasi
-            </span>
-            <h4 style="font-family: 'Golos Text', system-ui, sans-serif; font-size: 22px; color: #ffffff; margin: 0 0 12px 0; font-weight: 600;">
-              {program.slug === 'zakat' ? 'Konsultasi Perhitungan Zakat' : program.slug === 'infaq' ? 'Konsultasi Penyaluran Infaq' : program.slug === 'sedekah' ? 'Konsultasi Sedekah Santri' : 'Konsultasi Ikrar Wakaf'}
-            </h4>
-            <div style="font-family: 'Golos Text', system-ui, sans-serif; font-size: 32px; color: #ffffff; margin: 8px 0; letter-spacing: 1px; font-weight: 700; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">
-              0812-2683-2326
-            </div>
-            <div style="font-family: 'Golos Text', sans-serif; font-size: 13px; color: rgba(255, 255, 255, 0.8); margin-bottom: 24px;">
-              www.globalvillagefund.org
-            </div>
-            <a
-              href="https://wa.me/6281226832326?text=Assalamualaikum%20Layanan%20Donatur%20GVF%2C%20saya%20ingin%20konsultasi%20program%20GVF."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="uiverse-ripple-btn uiverse-ripple-btn-dark pen-sidebar-cta"
-            >
-              <span>Layanan Donatur</span>
-            </a>
-          </div>
-        </div>
-      </aside>
+      const presetBtns = document.querySelectorAll('.prog-preset-btn');
+      const input = document.getElementById('custom-nominal-kontribusi');
+      const totalLabel = document.getElementById('selected-nominal-kontribusi');
+      const ctaLink = document.getElementById('kontribusi-donate-cta');
+      const programSlug = ctaLink?.getAttribute('data-program-slug') || '';
+      const fmt = (n) => Number(n || 0).toLocaleString('id-ID');
 
-      <!-- Kolom Kanan: Konten Narasi Utama (Flex 1) -->
-      <div class="pen-deepdive-content">
-        <div class="pen-deepdive-card">
-          <!-- Main Hero Image -->
-          <div class="pen-deepdive-hero-img-wrap">
-            <img
-              src={progDetailsImage}
-              alt={progDetailsTitle}
-              class="pen-deepdive-hero-img"
-              loading="lazy"
-            />
-          </div>
+      const buildCheckoutUrl = (amount) => {
+        const params = new URLSearchParams(window.location.search);
+        const next = new URLSearchParams();
+        if (programSlug) next.set('program', programSlug);
+        if (amount >= 10000) next.set('nominal', String(amount));
+        for (const [k, v] of params.entries()) {
+          if (k.startsWith('utm_') || k === 'fbclid' || k === 'gclid') next.set(k, v);
+        }
+        return `/kontribusi/checkout?${next.toString()}`;
+      };
 
-          <!-- Deep Dive Lead Text -->
-          <div class="pen-deepdive-lead-block">
-            <h2 class="pen-deepdive-lead-title">
-              {progDetailsTitle}
-            </h2>
-            <p class="pen-deepdive-para">
-              {progDetailsLead}
-            </p>
-            <p class="pen-deepdive-para">
-              {progDetailsStory1}
-            </p>
-            <p class="pen-deepdive-para">
-              {progDetailsStory2}
-            </p>
-          </div>
+      const setNominal = (amount) => {
+        const clean = Math.max(0, Number(String(amount).replace(/[^\d]/g, '')) || 0);
+        if (input) input.value = fmt(clean);
+        if (totalLabel) totalLabel.textContent = `Rp ${fmt(clean)}`;
+        if (ctaLink && programSlug) ctaLink.setAttribute('href', buildCheckoutUrl(clean));
+        presetBtns.forEach((b) => {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-amount')) === clean);
+        });
+      };
 
-          <!-- 4 Value Box Icon Grid ala Pen.dev -->
-          <div class="pen-value-grid">
-            {progValueBoxes.map((vb: any, idx: number) => (
-              <div class="pen-value-item">
-                <div class="pen-value-icon">
-                  <Fragment set:html={valueBoxIcons[idx % valueBoxIcons.length]} />
-                </div>
-                <div>
-                  <h4 class="pen-value-title">{vb.title}</h4>
-                  <p class="pen-value-desc">{vb.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+      setNominal(100000);
 
-          <!-- 2 Side-by-side Images (Pen.dev) -->
-          <div class="pen-twins-img-grid">
-            <img
-              src={progTwinImages ? progTwinImages[0] : "https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/kegiatan-dan-prestasi-santri/halaqah-santri-melingkar.webp"}
-              alt="Dokumentasi Fasilitas Jonggol 1"
-              class="pen-twin-img"
-              loading="lazy"
-            />
-            <img
-              src={progTwinImages ? progTwinImages[1] : "https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/drone-lahan-dan-pemukiman.webp"}
-              alt="Dokumentasi Fasilitas Jonggol 2"
-              class="pen-twin-img"
-              loading="lazy"
-            />
-          </div>
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setNominal(btn.getAttribute('data-amount')));
+      });
 
-          <!-- Deep-dive Sub-block 1 (Pen.dev Exact) -->
-          <div class="pen-deepdive-subblock">
-            <h3 class="pen-subblock-title">
-              {progSubblock1Title}
-            </h3>
-            <p class="pen-deepdive-para">
-              {progSubblock1Desc1 || 'Masjid Khairu Ummah Sugro dirancang dengan arsitektur tropis ramah lingkungan yang memanfaatkan pencahayaan alami dan ventilasi silang, mengurangi konsumsi listrik dan menghadirkan suasana khusyuk bagi para jamaah.'}
-            </p>
-            <p class="pen-deepdive-para">
-              {progSubblock1Desc2 || 'Dilengkapi area mezzanine dua lantai untuk menampung kegiatan ibadah berjamaah, halaqah Quran, serta ruang belajar santri yang terintegrasi dengan keasrian alam sekitar Sukasirna Jonggol.'}
-            </p>
-          </div>
+      input?.addEventListener('input', (e) => {
+        const clean = Number(String(e.target.value).replace(/[^\d]/g, '')) || 0;
+        e.target.value = clean ? fmt(clean) : '';
+        if (totalLabel) totalLabel.textContent = `Rp ${fmt(clean)}`;
+        if (ctaLink && programSlug) ctaLink.setAttribute('href', buildCheckoutUrl(clean));
+        presetBtns.forEach((b) => {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-amount')) === clean);
+        });
+      });
 
-          <!-- Deep-dive Sub-block 2 (Pen.dev Exact) -->
-          <div class="pen-deepdive-subblock">
-            <h3 class="pen-subblock-title">
-              {progSubblock2Title}
-            </h3>
-            <p class="pen-deepdive-para">
-              {progSubblock2Desc1 || 'Dokumentasi progres pembangunan riil di Sukasirna Jonggol — dari pemancangan tiang, pengecoran lantai, pemasangan dinding bata ringan, hingga instalasi sanitasi.'}
-            </p>
-            <p class="pen-deepdive-para">
-              {progSubblock2Desc2 || 'Setiap kemajuan di lapangan adalah buah dari gotong royong dan ketulusan para muhsinin yang menyalurkan donasi terbaiknya.'}
-            </p>
-
-            <!-- 4 Portfolio Showcase Cards Grid (Pen.dev Exact) -->
-            <div class="pen-portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin: 30px 0;">
-              {progShowcaseItems.map((item: any) => (
-                <div class="pen-showcase-card">
-                  <div class="pen-showcase-img-box">
-                    <img src={item.image} alt={item.name} class="pen-showcase-img" loading="lazy" />
-                    <span class="pen-badge-arsitektur">{item.tag}</span>
-                  </div>
-                  <div class="pen-showcase-meta">
-                    <h4 class="pen-showcase-name">{item.name}</h4>
-                    <p class="pen-showcase-category">{item.category}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-            <!-- 8 Guarantees & Transparansi Badges Grid (Pen.dev Style) -->
-            <div class="pen-guarantees-grid">
-              {progGuarantees.map((g: string) => (
-                <div class="pen-guarantee-item">
-                  <span class="pen-guarantee-check">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </span>
-                  <span>{g}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-  </section>
-  )}
-
-  {isEnabled('prog_faq') && (
-  <section class="pen-faq-section" id="faq" style="position: relative; overflow: hidden; background-color: #f6f8fb; padding: 100px 24px 130px; width: 100%; box-sizing: border-box;">
-    <svg
-      viewBox="0 0 1200 220"
-      preserveAspectRatio="none"
-      fill="rgba(9, 105, 218, 0.12)"
-      aria-hidden="true"
-      style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 220px; pointer-events: none; z-index: 0;"
-    >
-      <path d="M0 220V165h110v-42h44V92c0-25 20-45 45-45s45 20 45 45v31h44v42h132v-48c0-44 48-78 90-78s90 34 90 78v48h132v-42h44V92c0-25 20-45 45-45s45 20 45 45v31h44v42h290v55H0z" />
-    </svg>
-    <div style="position: relative; z-index: 1; max-width: 1425px; margin: 0 auto; width: 100%;">
-      <div style="text-align: center; margin-bottom: 50px;">
-        <div style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid #72727240; border-radius: 9999px; padding: 6px 18px; background: #ffffff; margin-bottom: 16px;">
-          <span style="width: 6px; height: 6px; border-radius: 50%; background-color: #0969da;"></span>
-          <span style="font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: #191919;">FAQ</span>
-        </div>
-        <h2 style="font-family: 'Golos Text', system-ui, sans-serif; font-size: clamp(28px, 4vw, 48px); color: #0f172a; margin: 0; font-weight: 500; line-height: 1.2;">
-          {progFaqTitle}
-        </h2>
-      </div>
-
-      <div style="max-width: 100%; margin: 0 auto; display: flex; flex-direction: column;">
-        {progFaqs.map((faq: any, idx: number) => (
-          <details style="border-top: none; padding: 0;" open={idx === 0}>
-            <summary style="list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 22px 0; cursor: pointer; font-family: 'Golos Text', system-ui, sans-serif; font-size: 22px; color: #191919; transition: color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);" onmouseover="this.style.color='#0969da'" onmouseout="this.style.color='#191919'">
-              <span style="padding-right: 20px;">{faq.question}</span>
-              <span style="font-size: 20px; font-weight: bold; color: #0969da; flex-shrink: 0; width: 24px; text-align: center;">+</span>
-            </summary>
-            <div style="padding: 0 0 32px 0; font-family: 'Golos Text', system-ui, sans-serif; font-size: 16px; line-height: 27px; color: #4d4d52; max-width: 1100px;">
-              <p style="margin: 0;">{faq.answer}</p>
-            </div>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-  )}
+      const copyBtn = document.getElementById('copy-kontribusi-link');
+      const copyStatus = document.getElementById('copy-kontribusi-status');
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          if (copyStatus) {
+            copyStatus.textContent = 'Tautan berhasil disalin';
+            setTimeout(() => { copyStatus.textContent = 'Bagikan Halaman Ini'; }, 2000);
+          }
+        } catch {}
+      });
+    })();
+  </script>
   </div>
 
   <!-- SCRIPT INTERAKTIF: GSAP SCROLLTRIGGER ENGINE, SALIN REKENING & LIGHTBOX -->
