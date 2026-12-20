@@ -26,27 +26,17 @@ const targetLabel = airProgress.targetLabel || `Rp ${targetAmount.toLocaleString
 const shortfallAmount = Math.max(0, targetAmount - airSummary.totalNominal);
 const shortfallLabel = `Rp ${shortfallAmount.toLocaleString('id-ID')}`;
 
-const coverImage = airHero.imageUrl || '/assets/program/air-bersih/air-keran-jernih.webp';
+const coverImage = airHero.imageUrl || '/assets/program/air-bersih/ilustrasi-menara-air.webp';
 const galleryItems = [
   {
     image: '/assets/program/air-bersih/santri-wudhu.webp',
-    category: 'Kebutuhan Ibadah',
+    category: 'Dokumentasi Lapangan',
     title: 'Akses air bersih untuk wudhu dan keseharian santri',
-  },
-  {
-    image: '/assets/program/air-bersih/air-keran-jernih.webp',
-    category: 'Ilustrasi / Referensi',
-    title: 'Aliran air bersih layak pakai bagi lingkungan pesantren',
   },
   {
     image: '/assets/program/air-bersih/ilustrasi-menara-air.webp',
     category: 'Dokumentasi Lapangan',
     title: 'Kondisi menara air dan tandon penampungan di lingkungan pesantren',
-  },
-  {
-    image: '/assets/program/air-bersih/ilustrasi-sumur-bor.webp',
-    category: 'Ilustrasi / Referensi',
-    title: 'Contoh tahapan pengeboran sumur air bersih',
   },
 ];
 
@@ -167,11 +157,11 @@ const schemas = [
             </div>
           </div>
 
-          <!-- Tab 2: Dokumentasi & Referensi -->
+          <!-- Tab 2: Dokumentasi -->
           <div id="panel-a-dokumentasi" class="prog-detail-panel prog-detail-prose" role="tabpanel" aria-labelledby="tab-a-dokumentasi" data-panel="dokumentasi">
-            <h2>Dokumentasi &amp; Referensi Program</h2>
+            <h2>Dokumentasi Lapangan Program Air Bersih</h2>
             <p>
-              Sebagian gambar di bawah ini merupakan foto ilustrasi/referensi fasilitas sumur bor dan menara air selama proses persiapan dokumentasi resmi lokasi pesantren berlangsung.
+              Dokumentasi kondisi nyata akses air dan menara air di lingkungan pesantren.
             </p>
             <div class="prog-gallery-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
               {galleryItems.map((item) => (
