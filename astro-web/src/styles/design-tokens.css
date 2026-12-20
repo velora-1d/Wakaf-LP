@@ -5,9 +5,7 @@
    semantic color roles, motion tokens, easing library.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-/* Local Golos Text font-face fallback — guarantees font loads even if external CDN is blocked/slow */
+/* Local Golos Text font-face — guarantees zero external font requests */
 @font-face {
   font-family: 'Golos Text';
   font-style: normal;

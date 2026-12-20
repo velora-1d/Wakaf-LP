@@ -37,7 +37,7 @@ const defaultHeroSlides: HeroSlide[] = [
     title: 'Masjid sebagai Pusat Kebaikan,<br />Ekosistem sebagai Jalan Kebermanfaatan.',
     lead: "Lembaga keuangan sosial di bawah Yayasan Permata Cendekia Indonesia yang mengembangkan ekosistem pesantren dan Masjid Taman Khairu Ummah Sughro.",
     taglineEn: 'GLOBAL VILLAGE FUND',
-    image: 'https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/fasilitas-dan-infrastruktur/pelataran-depan-masjid.webp',
+    image: '/assets/bahan-konten/fasilitas-dan-infrastruktur/pelataran-depan-masjid.webp',
     buttons: [
       { text: 'Kenali GVF', href: '/tentang-kami', variant: 'primary' },
       { text: 'Ambil Bagian', href: '#program-kebaikan', variant: 'outline' }
@@ -52,7 +52,7 @@ const defaultHeroSlides: HeroSlide[] = [
     taglineEn: 'PROGRAM PEMBANGUNAN MASJID',
     title: 'Pembangunan Masjid Taman Khairu Ummah Sughro',
     lead: 'Mendukung pembangunan masjid sebagai pusat ibadah dan interaksi santri, sekaligus ruang bagi pembinaan karakter dan pengembangan kompetensi di lingkungan pesantren.',
-    image: 'https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/fasilitas-dan-infrastruktur/progres-konstruksi-gedung-dan-wudhu.webp',
+    image: '/assets/bahan-konten/fasilitas-dan-infrastruktur/progres-konstruksi-gedung-dan-wudhu.webp',
     buttons: [
       { text: 'Lihat Program', href: '/program/pembangunan-masjid', variant: 'primary' }
     ]
@@ -65,7 +65,7 @@ const defaultHeroSlides: HeroSlide[] = [
     taglineEn: 'PROGRAM GOTA SSM',
     title: 'GOTA SSM (Gerakan Orang Tua Asuh & Sahabat Santri Mandiri)',
     lead: 'Menghubungkan orang tua asuh dan sahabat santri untuk mendukung keberlanjutan pendidikan serta kebutuhan santri Pesantren Skill Village Islamic School.',
-    image: 'https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/halaqah-santri-melingkar.webp',
+    image: '/assets/bahan-konten/halaqah-santri-melingkar.webp',
     buttons: [
       { text: 'Lihat Program', href: '/program/gota-ssm', variant: 'primary' }
     ]
@@ -78,7 +78,7 @@ const defaultHeroSlides: HeroSlide[] = [
     taglineEn: 'ZAKAT GLOBAL VILLAGE FUND',
     title: 'Tunaikan Zakat Mal & Zakat Fitrah',
     lead: 'Bersihkan harta dengan zakat mal dan tunaikan kewajiban zakat lainnya. Sambut Idulfitri dengan menunaikan zakat fitrah, berbagi kebahagiaan, dan menghadirkan manfaat bagi sesama.',
-    image: 'https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/sections/1795526775417-slide-4-zakat.jpeg',
+    image: '/assets/sections/1795526775417-slide-4-zakat.webp',
     buttons: [
       { text: 'Tunaikan Zakat', href: '/kontribusi/zakat', variant: 'primary' }
     ]
@@ -98,7 +98,8 @@ const heroSlides: HeroSlide[] = Array.isArray(content?.slides) && content.slides
           src={slide.image}
           alt={slide.label}
           class="hero-bg-img"
-          loading="eager"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'low'}
           decoding="async"
         />
         <div class="hero-bg-overlay"></div>

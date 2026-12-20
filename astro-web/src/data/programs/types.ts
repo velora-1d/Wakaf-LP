@@ -1,7 +1,7 @@
 // src/data/programs/types.ts
 // Skema Tipe Data Resmi Program Global Village Fund (GVF) & YPCI
 
-export const S3_BASE = 'https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets';
+export const S3_BASE = '/assets';
 
 export interface DeliverableItem {
   bold: string;

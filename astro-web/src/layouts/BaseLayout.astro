@@ -90,10 +90,8 @@ const allSchemas = [...baseSchemas, ...customSchemas];
   <link rel="icon" type="image/webp" href="/favicon.webp" />
   <link rel="apple-touch-icon" href="/favicon.webp" />
 
-  <!-- Fonts Preconnect & Official Golos Text -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Official Golos Text (Local Preload — Zero External Font Request) -->
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/golos-text.woff2" crossorigin />
   <script is:inline>document.documentElement.classList.add('js-reveal');</script>
   <MetaPixel placement="head" />
 </head>

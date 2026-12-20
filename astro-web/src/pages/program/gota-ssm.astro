@@ -23,7 +23,7 @@ const faqs = Array.isArray(faqSec.faqs) ? faqSec.faqs : [];
 
 const heroBgImage =
   hero.imageUrl ||
-  'https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/kegiatan-dan-prestasi-santri/kbm-santri-ikhwan-menulis.webp';
+  '/assets/bahan-konten/kegiatan-dan-prestasi-santri/kbm-santri-ikhwan-menulis.webp';
 
 const siteUrl = (Astro.site ? Astro.site.toString() : 'https://globalvillagefund.org').replace(/\/$/, '');
 const schemas = [
@@ -136,7 +136,7 @@ const schemas = [
 
             <div class="prog-detail-arch-card">
               <img
-                src={overview.imageUrl || 'https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/kegiatan-dan-prestasi-santri/ustadz-menulis-materi-di-whiteboard.webp'}
+                src={overview.imageUrl || '/assets/bahan-konten/kegiatan-dan-prestasi-santri/ustadz-menulis-materi-di-whiteboard.webp'}
                 alt="Pembinaan Santri GOTA SSM"
                 loading="lazy"
               />

@@ -7,7 +7,7 @@ interface Props {
 
 const { content } = Astro.props;
 
-const DEFAULT_IMAGE = "https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/kegiatan-dan-prestasi-santri/foto-ustadz-bersama-duta-santri.webp";
+const DEFAULT_IMAGE = "/assets/bahan-konten/kegiatan-dan-prestasi-santri/foto-ustadz-bersama-duta-santri.webp";
 const imageUrl = content?.imageUrl || content?.mediaUrl || DEFAULT_IMAGE;
 
 const title = content?.heading || content?.title || "Prinsip Pengelolaan GVF";

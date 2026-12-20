@@ -202,14 +202,14 @@ export const zakatProgram: ProgramData = {
       name: 'Ir. H. Ahmad Nawawi',
       role: 'Dewan Pengawas Syariah',
       credentials: 'Pemerhati Syariat & Muamalah Islam',
-      image: `${S3_BASE}/media-lp/pengurus-2.jpg`,
+      image: `${S3_BASE}/media-lp/pengurus-2.webp`,
       quote: 'Memastikan seluruh dana zakat terpisah secara ketat dan disalurkan hanya kepada asnaf yang sah.'
     },
     {
       name: 'Dr. H. M. Hidayat, M.Si',
       role: 'Ketua Pembina YPCI',
       credentials: 'Pembina Lembaga',
-      image: `${S3_BASE}/media-lp/pengurus-1.jpg`,
+      image: `${S3_BASE}/media-lp/pengurus-1.webp`,
       quote: 'Zakat yang tepat sasaran menjadi wasilah mengangkat martabat dan kemandirian kaum dhuafa.'
     }
   ],

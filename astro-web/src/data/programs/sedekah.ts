@@ -203,7 +203,7 @@ export const sedekahProgram: ProgramData = {
       name: 'Ustadz Mahin Utsman',
       role: 'Direktur Eksekutif GVF',
       credentials: 'Penanggung Jawab Harian Pesantren',
-      image: `${S3_BASE}/media-lp/pengurus-3.jpg`,
+      image: `${S3_BASE}/media-lp/pengurus-3.webp`,
       quote: 'Setiap butir beras yang disedekahkan menjadi tenaga bagi santri dalam menuntut ilmu dan beribadah.'
     }
   ],

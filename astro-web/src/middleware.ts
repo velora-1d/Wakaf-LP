@@ -28,5 +28,31 @@ export const onRequest = defineMiddleware(async (context, next) => {
     (context.locals as any).adminUser = user;
   }
 
-  return next();
+  const response = await next();
+
+  // Long-lived immutable caching for static assets (improves repeat load & Pingdom Expires grade)
+  const isImmutableAsset =
+    pathname.startsWith('/_astro/') ||
+    pathname.startsWith('/fonts/') ||
+    pathname.startsWith('/assets/') ||
+    pathname === '/footer-bg.webp' ||
+    pathname === '/favicon.webp' ||
+    pathname === '/logo-gvf-3d.png';
+
+  const isPrivateRoute =
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/api') ||
+    pathname.startsWith('/kontribusi/checkout');
+
+  if (response.status === 200) {
+    if (isImmutableAsset && !response.headers.has('Cache-Control')) {
+      response.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (isImmutableAsset && response.headers.get('Cache-Control') === 'public, max-age=0') {
+      response.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (isPrivateRoute) {
+      response.headers.set('Cache-Control', 'private, no-store');
+    }
+  }
+
+  return response;
 });

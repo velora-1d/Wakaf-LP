@@ -2,7 +2,7 @@
    DESIGN TOKENS — GVF
    Font: Golos Text
    ========================================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&display=swap');
+/* Font loaded locally via /fonts/golos-text.woff2 in BaseLayout & design-tokens.css */
 
 :root {
   /* Font System */

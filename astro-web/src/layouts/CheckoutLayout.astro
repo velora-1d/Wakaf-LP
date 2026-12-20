@@ -13,7 +13,7 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
     <meta name="referrer" content="no-referrer" />
     <title>{title} | Global Village Fund</title>
     <link rel="icon" href="/favicon.webp" />
-    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/golos-text.woff2" crossorigin />
   </head>
   <body>
     <header class="checkout-header"><a href="/">Global Village Fund</a><span>Layanan donatur</span></header>
@@ -22,6 +22,7 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
   </body>
 </html>
 <style is:global>
+  @font-face{font-family:'Golos Text';font-style:normal;font-weight:400 900;font-display:swap;src:url('/fonts/golos-text.woff2') format('woff2')}
   :root{font-family:'Golos Text',sans-serif;color:#0f172a;background:#f7f7f8;color-scheme:light}
   *{box-sizing:border-box}body{margin:0}a{color:#0f563b}button,input,select,textarea{font:inherit}
   .checkout-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px max(20px,calc((100vw - 960px)/2));border-bottom:1px solid #dce1e7;background:white}

@@ -41,10 +41,10 @@ export function getOrganizationSchema(siteUrl = 'https://globalvillagefund.org')
     url: siteUrl,
     logo: {
       '@type': 'ImageObject',
-      url: `${siteUrl}/logo-gvf-3d.png`,
+      url: `${siteUrl}/assets/brand/logo-gvf-3d.webp`,
       caption: 'Global Village Fund Logo',
     },
-    image: `${siteUrl}/logo-gvf-3d.png`,
+    image: `${siteUrl}/assets/brand/logo-gvf-3d.webp`,
     description:
       'Wadah filantropi dan wakaf produktif untuk pembangunan Masjid Khairu Ummah Sugro dan Pesantren Integratif Holistik SMK Skill Village Islamic School di Jonggol, Jawa Barat.',
     address: {
@@ -133,7 +133,7 @@ export function getArticleSchema(
     ? article.coverImage.startsWith('http')
       ? article.coverImage
       : `${siteUrl}${article.coverImage.startsWith('/') ? '' : '/'}${article.coverImage}`
-    : `${siteUrl}/logo-gvf-3d.png`;
+    : `${siteUrl}/assets/brand/logo-gvf-3d.webp`;
 
   return {
     '@context': 'https://schema.org',

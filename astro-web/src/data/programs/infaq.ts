@@ -111,7 +111,7 @@ export const infaqProgram: ProgramData = {
   deepDiveLead: 'Pembangunan Masjid Taman Khairu Ummah Sughro di lingkungan Pesantren Skill Village Islamic School membutuhkan berbagai material dan perlengkapan untuk menunjang penyelesaian fasilitas masjid.',
   deepDiveStory1: 'Melalui katalog infak, Anda dapat melihat daftar kebutuhan pembangunan beserta jenis barang, satuan, dan harganya. Pilih material yang ingin Anda bantu, tentukan jumlahnya, dan lanjutkan kontribusi melalui proses pembayaran yang tersedia.',
   deepDiveStory2: '',
-  deepDiveBannerImage: `${S3_BASE}/bahan-konten/asrama-putra-baru/tampak-samping-asrama-ikhwan-baru-2.jpeg`,
+  deepDiveBannerImage: `${S3_BASE}/bahan-konten/asrama-putra-baru/tampak-samping-asrama-ikhwan-baru-2.webp`,
   valueBoxes: [
     {
       icon: 'book-open',
@@ -135,8 +135,8 @@ export const infaqProgram: ProgramData = {
     }
   ],
   deepDiveTwinImages: [
-    `${S3_BASE}/bahan-konten/masjid-dan-kelas/lorong-kelas.jpeg`,
-    `${S3_BASE}/bahan-konten/masjid-dan-kelas/bangunan-kelas-bagian-atas.jpeg`
+    `${S3_BASE}/bahan-konten/masjid-dan-kelas/lorong-kelas.webp`,
+    `${S3_BASE}/bahan-konten/masjid-dan-kelas/bangunan-kelas-bagian-atas.webp`
   ],
   deepDiveSubblock1Title: 'Kebutuhan Pembangunan dan Infrastruktur',
   deepDiveSubblock1Desc1: 'Mendukung pemenuhan berbagai kebutuhan konstruksi, material, dan perlengkapan untuk pembangunan, renovasi, serta pengembangan fasilitas: semen, pasir, split, besi beton, baja ringan, bata ringan, keramik, plafon, pintu, jendela, instalasi listrik, air, dan sanitasi.',
@@ -145,9 +145,9 @@ export const infaqProgram: ProgramData = {
   deepDiveSubblock2Desc1: 'Memenuhi kebutuhan operasional harian (bahan pangan pokok, dapur, air, listrik, gas, kebersihan, pemeliharaan) serta kebutuhan pendidikan (buku, ATK, komputer, alat praktik vokasi, perlengkapan bahasa).',
   deepDiveSubblock2Desc2: 'Diarahkan pula untuk pengembangan sarana produksi, unit usaha, dan fasilitas produktif (peralatan pertanian, greenhouse, peternakan, mesin pengolahan pangan, perangkat teknologi) yang menunjang kemandirian.',
   portfolioShowcaseItems: [
-    { tag: 'MATERIAL FISIK', name: 'Kebutuhan Material Bangunan', category: 'Konstruksi', image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/bahan-bangunan.jpeg` },
-    { tag: 'WUDHU & BERSUCI', name: 'Sarana Tempat Wudhu Ikhwan', category: 'Fasilitas Ibadah', image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/tempat-wudlu-ikhwan-2.jpeg` },
-    { tag: 'SANITASI KELAS', name: 'Fasilitas Sanitasi & Toilet', category: 'Infrastruktur', image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/toilet-kelas.jpeg` },
+    { tag: 'MATERIAL FISIK', name: 'Kebutuhan Material Bangunan', category: 'Konstruksi', image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/bahan-bangunan.webp` },
+    { tag: 'WUDHU & BERSUCI', name: 'Sarana Tempat Wudhu Ikhwan', category: 'Fasilitas Ibadah', image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/tempat-wudlu-ikhwan-2.webp` },
+    { tag: 'SANITASI KELAS', name: 'Fasilitas Sanitasi & Toilet', category: 'Infrastruktur', image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/toilet-kelas.webp` },
     { tag: 'RUANG BELAJAR', name: 'KBM Santri di Ruang Kelas', category: 'Pendidikan Vokasi', image: `${S3_BASE}/bahan-konten/kegiatan-dan-prestasi-santri/kbm-santri-putra-putri-kelas.webp` }
   ],
   guarantees: [
@@ -167,7 +167,7 @@ export const infaqProgram: ProgramData = {
       id: 'inf-1',
       title: 'Fasilitas Tempat Wudhu Ikhwan',
       category: 'Sarana Bersuci',
-      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/tempat-wudlu-ikhwan.jpeg`,
+      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/tempat-wudlu-ikhwan.webp`,
       status: 'Fasilitas Aktif',
       caption: 'Penyediaan sarana tempat wudhu santri yang bersih dan memadai.'
     },
@@ -175,7 +175,7 @@ export const infaqProgram: ProgramData = {
       id: 'inf-2',
       title: 'Konstruksi Tangga Asrama Baru',
       category: 'Infrastruktur Hunian',
-      image: `${S3_BASE}/bahan-konten/asrama-putra-baru/tangga-asrama-ikhwan-baru.jpeg`,
+      image: `${S3_BASE}/bahan-konten/asrama-putra-baru/tangga-asrama-ikhwan-baru.webp`,
       status: 'Dalam Pengerjaan',
       caption: 'Akses tangga cor semen kokoh penghubung lantai asrama santri baru.'
     },
@@ -183,7 +183,7 @@ export const infaqProgram: ProgramData = {
       id: 'inf-3',
       title: 'Sarana Sanitasi & Toilet Kelas',
       category: 'Sanitasi Sehat',
-      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/toilet-kelas.jpeg`,
+      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/toilet-kelas.webp`,
       status: 'Fasilitas Aktif',
       caption: 'Pemenuhan fasilitas toilet dan sanitasi higienis di area belajar santri.'
     }
@@ -221,14 +221,14 @@ export const infaqProgram: ProgramData = {
       name: 'Dr. H. M. Hidayat, M.Si',
       role: 'Ketua Pembina YPCI',
       credentials: 'Pembina Ekosistem Pendidikan & Pesantren',
-      image: `${S3_BASE}/media-lp/pengurus-1.jpg`,
+      image: `${S3_BASE}/media-lp/pengurus-1.webp`,
       quote: 'Sarana yang baik menjadi fondasi pembentukan generasi muda yang cerdas, beradab, dan mandiri.'
     },
     {
       name: 'Ustadz Mahin Utsman',
       role: 'Direktur Eksekutif GVF',
       credentials: 'Penanggung Jawab Operasional Program',
-      image: `${S3_BASE}/media-lp/pengurus-3.jpg`,
+      image: `${S3_BASE}/media-lp/pengurus-3.webp`,
       quote: 'Kami mengawal setiap bantuan material agar terpasang tepat sasaran sesuai kebutuhan lapangan.'
     }
   ],

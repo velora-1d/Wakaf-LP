@@ -67,7 +67,7 @@ const progHeroBgImage = progHeroContent?.imageUrl || program.heroBgImage;
 const progHeroTitle = progHeroContent?.heading || progHeroContent?.title || program.title;
 
 const progDetailsContent = sectionMap.get('prog_details')?.content;
-const progDetailsImage = progDetailsContent?.imageUrl || program.heroImage || program.deepDiveBannerImage || "https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/fasilitas-dan-infrastruktur/progres-konstruksi-gedung-dan-wudhu.webp";
+const progDetailsImage = progDetailsContent?.imageUrl || program.heroImage || program.deepDiveBannerImage || "/assets/bahan-konten/fasilitas-dan-infrastruktur/progres-konstruksi-gedung-dan-wudhu.webp";
 const progDetailsTitle = progDetailsContent?.heading || progDetailsContent?.title || program.deepDiveTitle;
 const progDetailsLead = progDetailsContent?.storyLead || progDetailsContent?.desc || progDetailsContent?.paragraph1 || program.deepDiveLead;
 const progDetailsStory1 = progDetailsContent?.story1 || progDetailsContent?.paragraph2 || program.deepDiveStory1;
@@ -188,13 +188,13 @@ const progFaqs = (Array.isArray(progFaqContent?.faqs) && progFaqContent.faqs.len
 
             <div class="pen-twins-img-grid" style="margin: 20px 0;">
               <img
-                src={progTwinImages ? progTwinImages[0] : "https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/kegiatan-dan-prestasi-santri/halaqah-santri-melingkar.webp"}
+                src={progTwinImages ? progTwinImages[0] : "/assets/bahan-konten/kegiatan-dan-prestasi-santri/halaqah-santri-melingkar.webp"}
                 alt="Dokumentasi Fasilitas Jonggol 1"
                 class="pen-twin-img"
                 loading="lazy"
               />
               <img
-                src={progTwinImages ? progTwinImages[1] : "https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/drone-lahan-dan-pemukiman.webp"}
+                src={progTwinImages ? progTwinImages[1] : "/assets/bahan-konten/drone-lahan-dan-pemukiman.webp"}
                 alt="Dokumentasi Fasilitas Jonggol 2"
                 class="pen-twin-img"
                 loading="lazy"

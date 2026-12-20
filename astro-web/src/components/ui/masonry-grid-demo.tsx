@@ -9,13 +9,13 @@ export interface MasonryItem {
   link?: string;
 }
 
-const S3_BASE = 'https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets';
+const S3_BASE = '/assets';
 
 // Koleksi Foto Faktual & Masterplan Kawasan Sukasirna Jonggol (100% Foto Bersih Tanpa Teks)
 export const defaultShowcaseItems: MasonryItem[] = [
   {
     id: 1,
-    src: `${S3_BASE}/bahan-konten/asrama-putra-baru/tangga-asrama-ikhwan-baru.jpeg`,
+    src: `${S3_BASE}/bahan-konten/asrama-putra-baru/tangga-asrama-ikhwan-baru.webp`,
     alt: 'Konstruksi Tangga Gedung Asrama Baru Santri Sukasirna',
   },
   {
@@ -35,12 +35,12 @@ export const defaultShowcaseItems: MasonryItem[] = [
   },
   {
     id: 5,
-    src: `${S3_BASE}/bahan-konten/masjid-dan-kelas/masjid-tampak-dalam.jpeg`,
+    src: `${S3_BASE}/bahan-konten/masjid-dan-kelas/masjid-tampak-dalam.webp`,
     alt: 'Suasana Dalam Masjid Khairu Ummah Sugro',
   },
   {
     id: 6,
-    src: `${S3_BASE}/bahan-konten/asrama-putra-baru/tampak-samping-asrama-ikhwan-baru.jpeg`,
+    src: `${S3_BASE}/bahan-konten/asrama-putra-baru/tampak-samping-asrama-ikhwan-baru.webp`,
     alt: 'Tampak Samping Gedung Asrama Ikhwan Baru',
   },
   {
@@ -50,7 +50,7 @@ export const defaultShowcaseItems: MasonryItem[] = [
   },
   {
     id: 8,
-    src: `${S3_BASE}/bahan-konten/masjid-dan-kelas/masjid-lantai-2-belum-jadi.jpeg`,
+    src: `${S3_BASE}/bahan-konten/masjid-dan-kelas/masjid-lantai-2-belum-jadi.webp`,
     alt: 'Progres Pembangunan Lantai 2 Masjid Khairu Ummah',
   },
   {
@@ -65,7 +65,7 @@ export const defaultShowcaseItems: MasonryItem[] = [
   },
   {
     id: 11,
-    src: `${S3_BASE}/bahan-konten/masjid-dan-kelas/masjid-tampak-dalam-2.jpeg`,
+    src: `${S3_BASE}/bahan-konten/masjid-dan-kelas/masjid-tampak-dalam-2.webp`,
     alt: 'Ruang Sholat Utama Masjid Khairu Ummah Sugro',
   },
   {

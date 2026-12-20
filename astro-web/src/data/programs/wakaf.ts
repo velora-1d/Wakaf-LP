@@ -94,7 +94,7 @@ export const wakafProgram: ProgramData = {
   deepDiveLead: 'Wakaf merupakan salah satu bentuk ibadah yang memungkinkan harta dimanfaatkan untuk kepentingan umat secara berkelanjutan. Melalui wakaf, Anda dapat turut mendukung penyediaan sarana dan aset untuk kepentingan ibadah, pendidikan, serta pengembangan ekosistem pesantren.',
   deepDiveStory1: 'Dengan pengelolaan sesuai ikrar dan ketentuan wakaf, aset yang diwakafkan diharapkan dapat terus memberikan manfaat bagi generasi mendatang.',
   deepDiveStory2: '',
-  deepDiveBannerImage: `${S3_BASE}/bahan-konten/asrama-putra-baru/tampak-samping-asrama-ikhwan-baru.jpeg`,
+  deepDiveBannerImage: `${S3_BASE}/bahan-konten/asrama-putra-baru/tampak-samping-asrama-ikhwan-baru.webp`,
   valueBoxes: [
     {
       icon: 'infinity',
@@ -118,8 +118,8 @@ export const wakafProgram: ProgramData = {
     }
   ],
   deepDiveTwinImages: [
-    `${S3_BASE}/bahan-konten/masjid-dan-kelas/masjid-lantai-2-belum-jadi.jpeg`,
-    `${S3_BASE}/bahan-konten/masjid-dan-kelas/asrama-ikhwan-dan-learning-room.jpeg`
+    `${S3_BASE}/bahan-konten/masjid-dan-kelas/masjid-lantai-2-belum-jadi.webp`,
+    `${S3_BASE}/bahan-konten/masjid-dan-kelas/asrama-ikhwan-dan-learning-room.webp`
   ],
   deepDiveSubblock1Title: 'Pusat Ibadah Masjid Khairu Ummah',
   deepDiveSubblock1Desc1: 'Masjid Khairu Ummah Sugro dirancang dengan konsep ramah lingkungan yang mengoptimalkan pencahayaan dan sirkulasi udara alami, menjadi pusat shalat berjamaah dan pembinaan karakter santri.',
@@ -128,7 +128,7 @@ export const wakafProgram: ProgramData = {
   deepDiveSubblock2Desc1: 'Hamparan lahan seluas 3 hektare dipersiapkan untuk mengintegrasikan sarana ibadah, asrama hunian santri, ruang belajar vokasi, dan unit pertanian terpadu.',
   deepDiveSubblock2Desc2: 'Setiap kemajuan pekerjaan di lapangan merupakan buah dari gotong royong para muhsinin yang menitipkan amanah wakaf terbaiknya.',
   portfolioShowcaseItems: [
-    { tag: 'ASRAMA IKHWAN', name: 'Tampak Depan Asrama Baru', category: 'Fasilitas Hunian', image: `${S3_BASE}/bahan-konten/asrama-putra-baru/tampak-depan-asrama-ikhwan-baru.jpeg` },
+    { tag: 'ASRAMA IKHWAN', name: 'Tampak Depan Asrama Baru', category: 'Fasilitas Hunian', image: `${S3_BASE}/bahan-konten/asrama-putra-baru/tampak-depan-asrama-ikhwan-baru.webp` },
     { tag: 'AGRO-TECHNOPARK', name: 'Budidaya Melon Greenhouse', category: 'Unit Produktif Mandiri', image: `${S3_BASE}/bahan-konten/fasilitas-dan-infrastruktur/kebun-melon-dalam-greenhouse.webp` },
     { tag: 'STRUKTUR AULA', name: 'Konstruksi Atap Paranet Aula', category: 'Fasilitas Serbaguna', image: `${S3_BASE}/bahan-konten/fasilitas-dan-infrastruktur/konstruksi-atap-aula-paranet.webp` },
     { tag: 'WUDHU & SANITASI', name: 'Progres Konstruksi Sanitasi', category: 'Infrastruktur', image: `${S3_BASE}/bahan-konten/fasilitas-dan-infrastruktur/progres-konstruksi-gedung-dan-wudhu.webp` }
@@ -152,7 +152,7 @@ export const wakafProgram: ProgramData = {
       id: 'gal-1',
       title: 'Akses Tangga Lantai 2',
       category: 'Akses Bangunan',
-      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/tangga-kelas-ke-lt2.jpeg`,
+      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/tangga-kelas-ke-lt2.webp`,
       status: 'Dalam Pengerjaan',
       caption: 'Tahapan konstruksi tangga penghubung lantai 2 gedung pembelajaran.'
     },
@@ -160,7 +160,7 @@ export const wakafProgram: ProgramData = {
       id: 'gal-2',
       title: 'Struktur Asrama Putri',
       category: 'Hunian Santri',
-      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/asrama-putri-yang-belum-jadi.jpeg`,
+      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/asrama-putri-yang-belum-jadi.webp`,
       status: 'Tahap Struktur',
       caption: 'Pembangunan asrama santriwati dalam kawasan terpadu Sukasirna.'
     },
@@ -168,7 +168,7 @@ export const wakafProgram: ProgramData = {
       id: 'gal-3',
       title: 'Perluasan Greenhouse Baru',
       category: 'Unit Usaha Agro',
-      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/green-house-yang-belum-jadi.jpeg`,
+      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/green-house-yang-belum-jadi.webp`,
       status: 'Unit Rintisan',
       caption: 'Fasilitas pengembangan pertanian hidroponik mandiri.'
     },
@@ -176,7 +176,7 @@ export const wakafProgram: ProgramData = {
       id: 'gal-4',
       title: 'Pengerjaan Bagian Atas Masjid',
       category: 'Sarana Ibadah',
-      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/bagian-atas-masjid.jpeg`,
+      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/bagian-atas-masjid.webp`,
       status: 'Dalam Pengerjaan',
       caption: 'Pemasangan atap permanen masjid penopang kegiatan ibadah santri.'
     },
@@ -184,7 +184,7 @@ export const wakafProgram: ProgramData = {
       id: 'gal-5',
       title: 'Pondasi Kelas Lantai 2',
       category: 'Pendidikan Vokasi',
-      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/pondasi-kelas-lt2.jpeg`,
+      image: `${S3_BASE}/bahan-konten/masjid-dan-kelas/pondasi-kelas-lt2.webp`,
       status: 'Tahap Pondasi',
       caption: 'Struktur pondasi ruang belajar vokasi santri terpadu.'
     },
@@ -230,21 +230,21 @@ export const wakafProgram: ProgramData = {
       name: 'Dr. H. M. Hidayat, M.Si',
       role: 'Ketua Pembina YPCI',
       credentials: 'Praktisi Pendidikan & Pengembangan Kelembagaan',
-      image: `${S3_BASE}/media-lp/pengurus-1.jpg`,
+      image: `${S3_BASE}/media-lp/pengurus-1.webp`,
       quote: 'Menjaga keberlangsungan ekosistem pendidikan dan sarana ibadah santri agar terus memberi manfaat abadi.'
     },
     {
       name: 'Ir. H. Ahmad Nawawi',
       role: 'Dewan Pengawas Syariah',
       credentials: 'Pemerhati Tata Kelola Filantropi Islam',
-      image: `${S3_BASE}/media-lp/pengurus-2.jpg`,
+      image: `${S3_BASE}/media-lp/pengurus-2.webp`,
       quote: 'Memastikan seluruh peruntukan wakaf dijalankan sesuai kaidah fiqih dan ketentuan syariah.'
     },
     {
       name: 'Ustadz Mahin Utsman',
       role: 'Direktur Eksekutif GVF',
       credentials: 'Pengelola Program & Kemitraan Pesantren',
-      image: `${S3_BASE}/media-lp/pengurus-3.jpg`,
+      image: `${S3_BASE}/media-lp/pengurus-3.webp`,
       quote: 'Mendedikasikan pengelolaan program untuk menghadirkan fasilitas nyata di lapangan Sukasirna Jonggol.'
     }
   ],

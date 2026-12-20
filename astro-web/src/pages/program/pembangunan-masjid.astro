@@ -43,7 +43,7 @@ const faqs = Array.isArray(faqSec.faqs) ? faqSec.faqs : [];
 
 const heroBgImage =
   hero.imageUrl ||
-  'https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/fasilitas-dan-infrastruktur/pelataran-depan-masjid.webp';
+  '/assets/bahan-konten/fasilitas-dan-infrastruktur/pelataran-depan-masjid.webp';
 
 const siteUrl = (Astro.site ? Astro.site.toString() : 'https://globalvillagefund.org').replace(/\/$/, '');
 const schemas = [
@@ -125,7 +125,7 @@ const schemas = [
             {isEnabled('masjid_architecture') && (
               <div class="prog-detail-arch-card">
                 <img
-                  src={arch.imageUrl || 'https://br-billowing-mountain-aomqpcdy.storage.c-2.ap-southeast-1.aws.neon.tech/gvf-website/gvf/assets/bahan-konten/masjid-dan-kelas/masjid-tampak-dalam-2.jpeg'}
+                  src={arch.imageUrl || '/assets/bahan-konten/masjid-dan-kelas/masjid-tampak-dalam-2.webp'}
                   alt={arch.heading || 'Arsitektur Masjid Khairu Ummah'}
                   loading="lazy"
                 />
