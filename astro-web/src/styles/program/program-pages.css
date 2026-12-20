@@ -1296,31 +1296,6 @@
   width: 100%;
 }
 
-.prog-home-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 32px;
-  margin-bottom: 18px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(4px);
-  font-family: var(--prog-font);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #ffffff;
-}
-
-.prog-home-hero-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #10b981;
-  flex-shrink: 0;
-}
-
 .prog-home-hero-title {
   margin: 0 0 18px;
   max-width: 780px;
@@ -1577,7 +1552,7 @@
 .prog-woi-theme .prog-faq-item {
   border-color: var(--prog-border);
   border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-1);
+  box-shadow: none;
 }
 
 .prog-woi-theme .prog-faq-summary {
@@ -1728,12 +1703,11 @@
   align-items: center;
   padding: 5px 11px;
   border-radius: 9999px;
-  background-color: rgba(0, 57, 51, 0.9);
+  background-color: rgba(0, 57, 51, 0.94);
   color: #ffffff;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  backdrop-filter: blur(6px);
 }
 
 .prog-card-body {
@@ -2012,14 +1986,14 @@
   min-width: 0;
   background-color: #ffffff;
   border: 1px solid #d2e0da;
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
 }
 
 .prog-detail-cover {
   position: relative;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   aspect-ratio: 16 / 9;
   background-color: #dceae4;
@@ -2168,7 +2142,7 @@
   top: 96px;
   background-color: #ffffff;
   border: 1px solid #d2e0da;
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 8px 30px rgba(0, 57, 51, 0.08);
   font-variant-numeric: tabular-nums;

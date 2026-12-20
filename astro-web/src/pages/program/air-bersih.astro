@@ -3,10 +3,30 @@
 export const prerender = false;
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getActivePageSections, getVerifiedDonationSum } from '../../lib/db';
 import { getBreadcrumbSchema, getFaqSchema } from '../../lib/seo-schema';
 import '../../styles/program/program-pages.css';
 
-const coverImage = '/assets/program/air-bersih/air-keran-jernih.jpg';
+const [airSections, airSummary] = await Promise.all([
+  getActivePageSections('air-bersih'),
+  getVerifiedDonationSum(['air-bersih']),
+]);
+const airMap = new Map(airSections.map((s) => [s.sectionKey, s.content as any]));
+const airHero = airMap.get('air_hero') || {};
+const airProgress = airMap.get('air_progress') || {};
+
+const targetAmount =
+  Number(airProgress.targetAmount) ||
+  Number(String(airProgress.targetLabel || '').replace(/[^\d]/g, '')) ||
+  60000000;
+const rawPercent = targetAmount > 0 ? (airSummary.totalNominal / targetAmount) * 100 : 0;
+const progressPercent = Math.min(100, Math.max(0, rawPercent));
+const collectedLabel = `Rp ${airSummary.totalNominal.toLocaleString('id-ID')}`;
+const targetLabel = airProgress.targetLabel || `Rp ${targetAmount.toLocaleString('id-ID')}`;
+const shortfallAmount = Math.max(0, targetAmount - airSummary.totalNominal);
+const shortfallLabel = `Rp ${shortfallAmount.toLocaleString('id-ID')}`;
+
+const coverImage = airHero.imageUrl || '/assets/program/air-bersih/air-keran-jernih.jpg';
 const galleryItems = [
   {
     image: '/assets/program/air-bersih/santri-wudhu.jpg',
@@ -121,6 +141,9 @@ const schemas = [
             <p>
               Dukungan Anda menjadi investasi kebaikan yang manfaatnya terus mengalir untuk kebutuhan ibadah, pendidikan, dan kehidupan sehari-hari para santri.
             </p>
+            <p>
+              Mari bersama wujudkan akses air bersih bagi kehidupan santri dan lingkungan pesantren. Salurkan sedekah terbaik Anda, jadikan setiap tetes air yang mengalir sebagai sumber kehidupan dan amal jariyah yang terus memberikan manfaat.
+            </p>
 
             <div class="prog-detail-arch-card">
               <img
@@ -190,23 +213,34 @@ const schemas = [
           <div class="prog-donate-card">
             <div class="prog-donate-head">
               <div class="prog-donate-percent-pill" style="font-size: 0.9rem; min-width: auto; padding: 14px 18px;">
-                Aktif
+                Air Bersih
               </div>
               <div class="prog-donate-collected">
-                <small>Status program</small>
-                <strong style="font-size: 1rem;">Program Berjalan</strong>
+                <small>Dana terhimpun</small>
+                <strong>{collectedLabel}</strong>
               </div>
             </div>
 
             <div class="prog-donate-body">
+              <div
+                class="prog-donate-bar"
+                role="progressbar"
+                aria-valuenow={Math.round(progressPercent)}
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-label="Progres pendanaan program air bersih"
+              >
+                <span class="prog-donate-bar-fill" style={`width: ${progressPercent}%;${progressPercent <= 0 ? ' min-width: 0;' : ''}`}></span>
+              </div>
+
               <div class="prog-donate-rows">
                 <div class="prog-donate-row">
-                  <span>Status</span>
-                  <strong>Terbuka untuk partisipasi</strong>
+                  <span>Donasi diperlukan</span>
+                  <strong>{targetLabel}</strong>
                 </div>
                 <div class="prog-donate-row">
-                  <span>Kanal penyaluran</span>
-                  <strong>Sedekah GVF</strong>
+                  <span>Kekurangan</span>
+                  <strong class="is-shortfall">- {shortfallLabel}</strong>
                 </div>
               </div>
 

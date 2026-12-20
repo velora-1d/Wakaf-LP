@@ -7,14 +7,30 @@ import { getActivePageSections, getVerifiedDonationSum } from '../../lib/db';
 import { getBreadcrumbSchema } from '../../lib/seo-schema';
 import '../../styles/program/program-pages.css';
 
-const [masjidSections, gotaSections, masjidSummary] = await Promise.all([
+const [masjidSections, gotaSections, airSections, masjidSummary, airSummary] = await Promise.all([
   getActivePageSections('pembangunan-masjid'),
   getActivePageSections('gota-ssm'),
+  getActivePageSections('air-bersih'),
   getVerifiedDonationSum(['pembangunan-masjid', 'infaq', 'wakaf']),
+  getVerifiedDonationSum(['air-bersih']),
 ]);
 
 const masjidMap = new Map(masjidSections.map((s) => [s.sectionKey, s.content as any]));
 const gotaMap = new Map(gotaSections.map((s) => [s.sectionKey, s.content as any]));
+const airMap = new Map(airSections.map((s) => [s.sectionKey, s.content as any]));
+const airProgress = airMap.get('air_progress') || {};
+const airTarget =
+  Number(airProgress.targetAmount) ||
+  Number(String(airProgress.targetLabel || '').replace(/[^\d]/g, '')) ||
+  60000000;
+const airRawPercent = airTarget > 0 ? (airSummary.totalNominal / airTarget) * 100 : 0;
+const airPercentLabel =
+  airRawPercent > 0 && airRawPercent < 1
+    ? airRawPercent.toFixed(2)
+    : Math.round(Math.min(100, airRawPercent)).toString();
+const airCollectedLabel = `Rp ${airSummary.totalNominal.toLocaleString('id-ID')}`;
+const airTargetLabel = airProgress.targetLabel || `Rp ${airTarget.toLocaleString('id-ID')}`;
+const airBarWidth = Math.max(0, Math.min(100, airRawPercent));
 
 const masjidProgress = masjidMap.get('masjid_progress') || {};
 const masjidTarget =
@@ -141,11 +157,11 @@ const programCards = [
     desc: 'Air bersih merupakan kebutuhan utama dalam kehidupan pesantren. Bersama wujudkan sumur bor dan menara air bagi santri dan seluruh lingkungan pesantren.',
     image: '/assets/program/air-bersih/ilustrasi-menara-air.jpg',
     alt: 'Sedekah Jariyah Air Bersih: Sumur Bor dan Menara Air Pesantren',
-    hasProgress: false,
-    collectedLabel: 'Program Berjalan',
-    percentLabel: '',
-    barWidth: 0,
-    targetLabel: 'Terbuka untuk partisipasi',
+    hasProgress: true,
+    collectedLabel: airCollectedLabel,
+    percentLabel: `${airPercentLabel}%`,
+    barWidth: airBarWidth,
+    targetLabel: airTargetLabel,
     statusNote: 'Program Aktif',
     primaryLabel: 'Dukung Program',
     primaryHref: '/kontribusi/checkout?program=sedekah&nominal=100000',
@@ -293,7 +309,7 @@ const pageSchema = getBreadcrumbSchema(
                       aria-valuemax="100"
                       aria-label={`Progres pendanaan ${item.title}`}
                     >
-                      <span class="prog-card-progress-fill" style={`width: ${item.barWidth}%;`}></span>
+                      <span class="prog-card-progress-fill" style={`width: ${item.barWidth}%;${item.barWidth <= 0 ? ' min-width: 0;' : ''}`}></span>
                     </div>
                     <div class="prog-card-metric-bottom">
                       <span class="prog-card-label">Target</span>
