@@ -25,7 +25,7 @@ const listrikProgress = listrikMap.get('listrik_progress') || {};
 const listrikTarget =
   Number(listrikProgress.targetAmount) ||
   Number(String(listrikProgress.targetLabel || '').replace(/[^\d]/g, '')) ||
-  83000000;
+  83020000;
 const listrikRawPercent = listrikTarget > 0 ? (listrikSummary.totalNominal / listrikTarget) * 100 : 0;
 const listrikPercentLabel =
   listrikRawPercent > 0 && listrikRawPercent < 1

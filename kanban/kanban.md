@@ -17,6 +17,7 @@
 - [ ] GVF-CO-06: Atribusi dan funnel iklan (M) (rencana: astro-web/tasks/plan.md)
 
 ## Done
+- [x] FIX-LISTRIK-TOTAL-83020000: Koreksi total listrik menjadi Rp83.020.000 pada rincian, FAQ, metadata, target daftar program dan CMS; build lulus.
 - [x] ADD-META-PIXEL-GVF-01: Pembuatan Meta Pixel baru GVF (gvf.permatacendekia.or.id) di Ad Account Skillage Ads (ID: 2038045477600529) dan integrasi tracking PageView, ViewContent, dan Contact WA di Astro Web (Terverifikasi Build, Build CF & Live HTML Rute Publik vs Admin)
 - [x] UPDATE-HOME-FINAL-CTA-COPY-01: Perbarui judul (1 baris di desktop), deskripsi, dan teks tombol FinalCtaSection pada halaman Beranda menjadi Mari Terhubung dengan Global Village Fund (Terverifikasi Build & Live HTTP 200)
 - [x] UPDATE-HOME-ABOUT-SPLIT-PRINSIP-01: Perbarui konten AboutSplitSection pada Beranda menjadi Prinsip Pengelolaan GVF (6 poin prinsip pengelolaan) pada komponen dan Neon DB (Terverifikasi DB, Build & Live HTTP 200)

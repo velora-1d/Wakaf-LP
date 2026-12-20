@@ -2,6 +2,11 @@
   "project": "Wakaf-LP",
   "tasks": [
     {
+      "id": "FIX-LISTRIK-TOTAL-83020000",
+      "name": "Koreksi total program listrik menjadi Rp83.020.000",
+      "status": "closed"
+    },
+    {
       "id": "HERO-UNIFY-OVERLAY-SLIDE3-01",
       "name": "Penyeragaman Scrim Gelap Netral Seluruh Slide Hero Beranda & Pembaruan Teks Slide 3 GOTA SSM",
       "status": "closed"
