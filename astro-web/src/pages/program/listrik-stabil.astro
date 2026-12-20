@@ -1,0 +1,477 @@
+---
+// src/pages/program/listrik-stabil.astro
+export const prerender = false;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getActivePageSections, getVerifiedDonationSum } from '../../lib/db';
+import { getBreadcrumbSchema, getFaqSchema } from '../../lib/seo-schema';
+import '../../styles/program/program-pages.css';
+
+const [listrikSections, listrikSummary] = await Promise.all([
+  getActivePageSections('listrik-stabil'),
+  getVerifiedDonationSum(['listrik-stabil']),
+]);
+const listrikMap = new Map(listrikSections.map((s) => [s.sectionKey, s.content as any]));
+const listrikHero = listrikMap.get('listrik_hero') || {};
+const listrikProgress = listrikMap.get('listrik_progress') || {};
+
+const targetAmount =
+  Number(listrikProgress.targetAmount) ||
+  Number(String(listrikProgress.targetLabel || '').replace(/[^\d]/g, '')) ||
+  83000000;
+const rawPercent = targetAmount > 0 ? (listrikSummary.totalNominal / targetAmount) * 100 : 0;
+const progressPercent = Math.min(100, Math.max(0, rawPercent));
+const collectedLabel = `Rp ${listrikSummary.totalNominal.toLocaleString('id-ID')}`;
+const targetLabel = listrikProgress.targetLabel || `Rp ${targetAmount.toLocaleString('id-ID')}`;
+const shortfallAmount = Math.max(0, targetAmount - listrikSummary.totalNominal);
+const shortfallLabel = `Rp ${shortfallAmount.toLocaleString('id-ID')}`;
+
+const coverImage = listrikHero.imageUrl || '/assets/program/listrik-stabil/tiang-listrik-trafo.webp';
+
+const fmtRp = (n: number) => `Rp ${n.toLocaleString('id-ID')}`;
+
+const faqs = [
+  {
+    question: 'Berapa total target dana program listrik stabil ini?',
+    answer: 'Target penghimpunan dana program adalah Rp 83.000.000 untuk mendukung rencana pengajuan tambah daya 33.000 VA serta penguatan infrastruktur kelistrikan pesantren.',
+  },
+  {
+    question: 'Untuk area mana saja penguatan kelistrikan ini digunakan?',
+    answer: 'Instalasi dan tambah daya 33.000 VA ini difokuskan untuk SMK Skill Village Islamic School, asrama santri, masjid, dan ruang belajar pesantren di Desa Sukasirna, Jonggol, Kab. Bogor.',
+  },
+  {
+    question: 'Apakah program ini sudah berjalan dan terbuka untuk partisipasi?',
+    answer: 'Ya, program sudah berjalan dan terbuka untuk partisipasi melalui kanal Infaq Global Village Fund. Perkembangan pelaksanaan akan diperbarui berkala.',
+  },
+];
+
+const siteUrl = (Astro.site ? Astro.site.toString() : 'https://globalvillagefund.org').replace(/\/$/, '');
+const schemas = [
+  getBreadcrumbSchema(
+    [
+      { name: 'Beranda', url: '/' },
+      { name: 'Program', url: '/program' },
+      { name: 'Satu Tiang, Seribu Cahaya', url: '/program/listrik-stabil' },
+    ],
+    siteUrl
+  ),
+  getFaqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title="Satu Tiang, Seribu Cahaya: Listrik Stabil untuk Asrama & Masjid Santri • Global Village Fund"
+  description="Program tambah daya 33.000 VA dan penguatan infrastruktur kelistrikan untuk asrama dan masjid santri dengan target Rp 83.000.000."
+  ogImage={coverImage}
+  schema={schemas}
+>
+  <section class="prog-detail-page">
+    <div class="prog-container">
+      <nav class="prog-detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="/program">Program</a>
+        <span aria-hidden="true">/</span>
+        <span>Satu Tiang, Seribu Cahaya</span>
+      </nav>
+
+      <div class="prog-detail-grid">
+        <!-- Left Column: Cover + Title + Interactive Tabs -->
+        <div class="prog-detail-main">
+          <div class="prog-detail-cover">
+            <img
+              src={coverImage}
+              alt="Satu Tiang, Seribu Cahaya: Listrik Stabil untuk Asrama dan Masjid Santri"
+              loading="eager"
+            />
+          </div>
+
+          <div class="prog-detail-meta-row">
+            <span class="prog-detail-tag">Energi &amp; Listrik</span>
+            <span>Program Berjalan</span>
+          </div>
+
+          <h1 class="prog-detail-title">
+            Satu Tiang, Seribu Cahaya: Wujudkan Listrik Stabil untuk Asrama dan Masjid Santri
+          </h1>
+
+          <p class="prog-detail-lead">
+            Bersama, hadirkan cahaya yang menerangi ruang belajar dan ibadah sekaligus menjadi amal kebaikan yang berkelanjutan.
+          </p>
+
+          <!-- Underline Tabs -->
+          <div class="prog-detail-tabs" role="tablist" aria-label="Detail program listrik stabil">
+            <button type="button" id="tab-l-proyek" class="prog-detail-tab is-active" role="tab" aria-selected="true" aria-controls="panel-l-proyek" data-tab="proyek">
+              Proyek
+            </button>
+            <button type="button" id="tab-l-rab" class="prog-detail-tab" role="tab" aria-selected="false" aria-controls="panel-l-rab" tabindex="-1" data-tab="rab">
+              Detail Pengajuan
+            </button>
+            <button type="button" id="tab-l-faq" class="prog-detail-tab" role="tab" aria-selected="false" aria-controls="panel-l-faq" tabindex="-1" data-tab="faq">
+              FAQ
+            </button>
+          </div>
+
+          <!-- Tab 1: Proyek -->
+          <div id="panel-l-proyek" class="prog-detail-panel is-active prog-detail-prose" role="tabpanel" aria-labelledby="tab-l-proyek" data-panel="proyek">
+            <h2>Kuatkan Infrastruktur Kelistrikan Pesantren</h2>
+            <p>
+              Penerangan dan ketersediaan listrik yang stabil menjadi bagian penting dalam mendukung aktivitas pesantren. Program ini mengajak masyarakat berkolaborasi dalam penyediaan dan penguatan infrastruktur kelistrikan untuk asrama dan masjid santri, sehingga kegiatan belajar, beribadah, dan aktivitas harian dapat berlangsung dengan lebih nyaman dan optimal.
+            </p>
+            <p>
+              Bersama, hadirkan cahaya yang menerangi ruang belajar dan ibadah sekaligus menjadi amal kebaikan yang berkelanjutan.
+            </p>
+
+            <div class="rab-summary-strip">
+              <div>
+                <span>Daya Pengajuan</span>
+                <strong>33.000 VA</strong>
+              </div>
+              <div class="is-grand">
+                <span>Target Donasi</span>
+                <strong>{fmtRp(83000000)}</strong>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px; padding: 20px; border-radius: 14px; background: #eef5f2; border: 1px solid #d2e0da;">
+              <h2 style="font-size: 1.08rem;">Rencana Tambah Daya 33.000 VA</h2>
+              <p style="font-size: 0.92rem; margin-bottom: 8px;">
+                Pengajuan tambah daya atas nama <strong>SMK Skill Village Islamic School</strong> (daya <strong>33.000 VA</strong>) berlokasi di Jl. Raya Jonggol-Dayeuh, Kp. Tegal Putat, RT.01/RW.06, Sukasirna, Kec. Jonggol, Kabupaten Bogor, Jawa Barat 16830.
+              </p>
+              <p style="font-size: 0.9rem; margin-bottom: 0; color: #334155;">
+                Total anggaran pengajuan tambah daya sebesar <strong>Rp 83.000.000</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tab 2: RAB -->
+          <div id="panel-l-rab" class="prog-detail-panel prog-detail-prose" role="tabpanel" aria-labelledby="tab-l-rab" data-panel="rab">
+            <h2>Rincian Pengajuan Tambah Daya</h2>
+            <p>Ringkasan rencana pengajuan tambah daya 33.000 VA untuk lingkungan pesantren.</p>
+
+            <div class="rab-table-wrap">
+              <table class="rab-table">
+                <tbody>
+                  <tr>
+                    <td>Atas Nama</td>
+                    <td><strong>SMK Skill Village Islamic School</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Lokasi</td>
+                    <td>Jl. Raya Jonggol-Dayeuh, Kp. Tegal Putat, RT.01/RW.06, Sukasirna, Kec. Jonggol, Kab. Bogor, Jawa Barat 16830</td>
+                  </tr>
+                  <tr>
+                    <td>Daya Pengajuan</td>
+                    <td class="is-nowrap"><strong>33.000 VA</strong></td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="is-grand-row">
+                    <td>Target Penghimpunan Donasi</td>
+                    <td class="is-num">Rp 83.000.000</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: FAQ -->
+          <div id="panel-l-faq" class="prog-detail-panel prog-detail-prose" role="tabpanel" aria-labelledby="tab-l-faq" data-panel="faq">
+            <h2>Pertanyaan Seputar Program Listrik Stabil</h2>
+            <div class="prog-faq-list">
+              {faqs.map((f, idx) => (
+                <details class="prog-faq-item" open={idx === 0}>
+                  <summary class="prog-faq-summary">
+                    <span>{f.question}</span>
+                    <svg class="prog-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                  </summary>
+                  <p class="prog-faq-answer">{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Donation Sidebar -->
+        <aside aria-label="Ringkasan donasi dan pilihan nominal">
+          <div class="prog-donate-card">
+            <div class="prog-donate-head">
+              <div class="prog-donate-percent-pill" style="font-size: 0.9rem; min-width: auto; padding: 14px 18px;">
+                Listrik Stabil
+              </div>
+              <div class="prog-donate-collected">
+                <small>Dana terhimpun</small>
+                <strong>{collectedLabel}</strong>
+              </div>
+            </div>
+
+            <div class="prog-donate-body">
+              <div
+                class="prog-donate-bar"
+                role="progressbar"
+                aria-valuenow={Math.round(progressPercent)}
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-label="Progres pendanaan program listrik stabil"
+              >
+                <span class="prog-donate-bar-fill" style={`width: ${progressPercent}%;${progressPercent <= 0 ? ' min-width: 0;' : ''}`}></span>
+              </div>
+
+              <div class="prog-donate-rows">
+                <div class="prog-donate-row">
+                  <span>Donasi diperlukan</span>
+                  <strong>{targetLabel}</strong>
+                </div>
+                <div class="prog-donate-row">
+                  <span>Kekurangan</span>
+                  <strong class="is-shortfall">- {shortfallLabel}</strong>
+                </div>
+              </div>
+
+              <span class="prog-donate-section-label">Mau Berkontribusi Berapa?</span>
+              <div class="prog-preset-grid">
+                <button type="button" class="prog-preset-btn" data-amount="50000">Rp 50.000</button>
+                <button type="button" class="prog-preset-btn is-active" data-amount="100000">Rp 100.000</button>
+                <button type="button" class="prog-preset-btn" data-amount="250000">Rp 250.000</button>
+                <button type="button" class="prog-preset-btn" data-amount="500000">Rp 500.000</button>
+              </div>
+
+              <label class="prog-donate-section-label" for="custom-nominal-listrik">
+                Atau Masukkan Nominal
+              </label>
+              <div class="prog-nominal-input-wrap">
+                <span class="prog-nominal-prefix">Rp</span>
+                <input
+                  id="custom-nominal-listrik"
+                  type="text"
+                  inputmode="numeric"
+                  class="prog-nominal-input"
+                  value="100.000"
+                  aria-label="Nominal kontribusi dalam Rupiah"
+                />
+              </div>
+            </div>
+
+            <div class="prog-donate-footer">
+              <div class="prog-donate-total">
+                <span>Saya Mau Berkontribusi</span>
+                <strong id="selected-nominal-listrik">Rp 100.000</strong>
+              </div>
+              <a href="/kontribusi/checkout?program=infaq&nominal=100000" class="prog-donate-cta" id="listrik-donate-cta">
+                Donasi Sekarang
+              </a>
+              <a href="/contact" style="display: block; text-align: center; margin-top: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.85); text-decoration: underline; text-underline-offset: 3px;">
+                Tanya info program ke layanan donatur
+              </a>
+            </div>
+          </div>
+
+          <div class="prog-donate-share">
+            <span id="copy-listrik-status" aria-live="polite">Bagikan Program Ini</span>
+            <div class="prog-share-actions">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent('Satu Tiang, Seribu Cahaya: Wujudkan Listrik Stabil untuk Asrama dan Masjid Santri - https://globalvillagefund.org/program/listrik-stabil')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="prog-share-btn"
+                aria-label="Bagikan ke WhatsApp"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="prog-share-btn"
+                id="copy-listrik-link"
+                aria-label="Salin tautan program"
+                title="Salin tautan"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .rab-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 20px 0 8px;
+    }
+    .rab-summary-strip > div {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f4f7f6;
+      border: 1px solid #d2e0da;
+    }
+    .rab-summary-strip > div.is-grand {
+      background: #003933;
+      border-color: #003933;
+      color: #ffffff;
+    }
+    .rab-summary-strip span {
+      display: block;
+      font-size: 0.78rem;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .rab-summary-strip > div.is-grand span {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .rab-summary-strip strong {
+      font-size: 1rem;
+      color: #0f563b;
+      white-space: nowrap;
+    }
+    .rab-summary-strip > div.is-grand strong {
+      color: #ffffff;
+    }
+    .prog-detail-prose h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #003933;
+      margin: 24px 0 10px;
+    }
+    .rab-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #d2e0da;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    .rab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 480px;
+    }
+    .rab-table th,
+    .rab-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e6efeb;
+      color: #1e293b;
+    }
+    .rab-table thead th {
+      background: #eef5f2;
+      color: #003933;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .rab-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .rab-table tfoot td {
+      background: #f4f7f6;
+      font-weight: 700;
+      color: #003933;
+      border-top: 1px solid #b8d8cb;
+      border-bottom: none;
+    }
+    .rab-table tfoot tr.is-grand-row td {
+      background: #0f563b;
+      color: #ffffff;
+      font-size: 0.94rem;
+    }
+    .rab-table .is-num {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .rab-table .is-nowrap {
+      white-space: nowrap;
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('.prog-detail-tab'));
+      const panels = Array.from(document.querySelectorAll('.prog-detail-panel'));
+      const activateTab = (tab, moveFocus = false) => {
+        const target = tab.getAttribute('data-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('is-active', p.getAttribute('data-panel') === target);
+        });
+        if (moveFocus) tab.focus();
+      };
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); activateTab(tabs[(idx + 1) % tabs.length], true); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        });
+      });
+
+      const presetBtns = document.querySelectorAll('.prog-preset-btn');
+      const input = document.getElementById('custom-nominal-listrik');
+      const totalLabel = document.getElementById('selected-nominal-listrik');
+      const ctaLink = document.getElementById('listrik-donate-cta');
+      const fmt = (n) => Number(n || 0).toLocaleString('id-ID');
+
+      const buildCheckoutUrl = (amount) => {
+        const params = new URLSearchParams(window.location.search);
+        const next = new URLSearchParams();
+        next.set('program', 'infaq');
+        if (amount >= 10000) next.set('nominal', String(amount));
+        for (const [k, v] of params.entries()) {
+          if (k.startsWith('utm_') || k === 'fbclid' || k === 'gclid') next.set(k, v);
+        }
+        return `/kontribusi/checkout?${next.toString()}`;
+      };
+
+      const setNominal = (amount) => {
+        const clean = Math.max(0, Number(String(amount).replace(/[^\d]/g, '')) || 0);
+        if (input) input.value = fmt(clean);
+        if (totalLabel) totalLabel.textContent = `Rp ${fmt(clean)}`;
+        if (ctaLink) ctaLink.setAttribute('href', buildCheckoutUrl(clean));
+        presetBtns.forEach((b) => {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-amount')) === clean);
+        });
+      };
+
+      setNominal(100000);
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setNominal(btn.getAttribute('data-amount')));
+      });
+
+      input?.addEventListener('input', (e) => {
+        const clean = Number(String(e.target.value).replace(/[^\d]/g, '')) || 0;
+        e.target.value = clean ? fmt(clean) : '';
+        if (totalLabel) totalLabel.textContent = `Rp ${fmt(clean)}`;
+        if (ctaLink) ctaLink.setAttribute('href', buildCheckoutUrl(clean));
+        presetBtns.forEach((b) => {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-amount')) === clean);
+        });
+      });
+
+      const copyBtn = document.getElementById('copy-listrik-link');
+      const copyStatus = document.getElementById('copy-listrik-status');
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          if (copyStatus) {
+            copyStatus.textContent = 'Tautan berhasil disalin';
+            setTimeout(() => { copyStatus.textContent = 'Bagikan Program Ini'; }, 2000);
+          }
+        } catch {}
+      });
+    })();
+  </script>
+</BaseLayout>
