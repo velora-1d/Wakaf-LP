@@ -22,7 +22,7 @@ const sections = await getAllPageSections(slug);
 
 function getPublicUrl(slugStr: string) {
   if (slugStr === 'home') return '/';
-  if (slugStr === 'pembangunan-masjid' || slugStr === 'gota-ssm') return `/program/${slugStr}`;
+  if (slugStr === 'pembangunan-masjid' || slugStr === 'gota-ssm' || slugStr === 'air-bersih' || slugStr === 'listrik-stabil') return `/program/${slugStr}`;
   if (['wakaf', 'infaq', 'sedekah', 'zakat'].includes(slugStr)) return `/kontribusi/${slugStr}`;
   return `/${slugStr}`;
 }

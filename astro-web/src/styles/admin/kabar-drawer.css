@@ -186,7 +186,7 @@
 .form-input:focus, .form-textarea:focus {
   background: #ffffff;
   border-color: #0f563b;
-  box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.15);
+  box-shadow: 0 0 0 3px rgba(15, 86, 59, 0.15);
 }
 
 /* MinIO Upload Dropzone */
@@ -409,7 +409,7 @@
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(9, 105, 218, 0.25);
+  box-shadow: 0 2px 8px rgba(15, 86, 59, 0.25);
   transition: all 150ms ease;
 }
 
