@@ -111,16 +111,17 @@ Berikut adalah komponen visual riil yang ada di website **ISAVO**:
 
 ## 2. Palet Token Desain Asli ISAVO & Adaptasi ke Wakaf-LP
 
-| Elemen | Kode Warna Asli ISAVO | Penerapan di Wakaf-LP (Sesuai Preferensi Biru User) |
+| Elemen | Kode Warna Asli ISAVO | Penerapan di Wakaf-LP (Palet Hijau Filantropi) |
 | :--- | :--- | :--- |
-| **Warna Aksen Utama** | `#ed3237` (Merah ISAVO) | `#0969da` / `#1e40af` (Biru Presisi Filantropi, user prefer biru bukan ungu) |
-| **Warna Aksen Hover** | `#c7282c` (Merah Gelap) | `#0752a8` / `#1e3a8a` (Biru Navy Dalam) |
+| **Warna Aksen Utama** | `#ed3237` (Merah ISAVO) | `#0f563b` (Hijau Emerald Filantropi) |
+| **Warna Aksen Hover** | `#c7282c` (Merah Gelap) | `#003933` (Hijau Forest Dalam) |
+| **Border / Aksen Kuat** | `#ed3237` | `#267959` (Hijau Border Kuat) |
 | **Kanvas Utama** | `#ffffff` (Putih Murni) | `#ffffff` (Putih Murni) |
-| **Kanvas Sekunder** | `#f7f7f8` (Abu-abu Arsitektural) | `#f7f7f8` (Abu-abu Arsitektural) |
-| **Kanvas Gelap** | `#111111` / `#191919` (Charcoal) | `#0f172a` / `#111827` (Deep Slate Charcoal) |
-| **Teks Heading** | `#191919` (Charcoal Pekat) | `#191919` (Charcoal Pekat) |
-| **Teks Body** | `#4d4d52` (Abu-abu Gelap) | `#4d4d52` (Abu-abu Gelap) |
-| **Border Halus** | `#f0f0f0` / `#e5e7eb` (1px halus) | `#e3e3e8` (1px halus di dalam kartu) |
+| **Kanvas Sekunder** | `#f7f7f8` (Abu-abu Arsitektural) | `#f4f7f6` (Abu-abu Kehijauan Lembut) |
+| **Kanvas Gelap** | `#111111` / `#191919` (Charcoal) | `#002622` / `#000000` (Deep Forest Base) |
+| **Teks Heading** | `#191919` (Charcoal Pekat) | `#212529` (Charcoal Pekat) |
+| **Teks Body** | `#4d4d52` (Abu-abu Gelap) | `#3d4449` (Abu-abu Gelap) |
+| **Border Halus** | `#f0f0f0` / `#e5e7eb` (1px halus) | `#d2e0da` (1px halus di dalam kartu) |
 | **Border Radius Kartu** | `20px` – `24px` (Membulat Mewah) | `20px` – `24px` (Membulat Mewah) |
 | **Border Radius Foto** | `16px` – `20px` | `16px` – `20px` |
 | **Border Radius Tombol** | `9999px` (Pill Kapsul Penuh) | `9999px` (Pill Kapsul Penuh) |
@@ -130,15 +131,15 @@ Berikut adalah komponen visual riil yang ada di website **ISAVO**:
 ## 3. Rumus Baku Komponen yang Harus Diterapkan di Wakaf-LP
 
 1. **Header Section**:
-   - Kolom Kiri: Badge kapsul kecil dengan dot biru: `• LAPORAN DOKUMENTASI` atau `• PROGRAM UTAMA`.
-   - Kolom Kanan: Judul besar dengan kata kunci berwarna biru aksen + paragraf pengantar abu-abu `#4d4d52`.
+   - Kolom Kiri: Badge kapsul kecil dengan dot hijau: `• LAPORAN DOKUMENTASI` atau `• PROGRAM UTAMA`.
+   - Kolom Kanan: Judul besar dengan kata kunci berwarna hijau aksen (`#0f563b` / `#267959`) + paragraf pengantar abu-abu `#3d4449`.
 2. **Kartu Program & Layanan**:
    - Background putih `#ffffff`, radius `24px`, padding lega (32px).
    - Ikon geometris elegan di kanan atas.
-   - Garis pemisah tipis `1px solid #f0f0f0`.
+   - Garis pemisah tipis `1px solid #d2e0da`.
 3. **Kartu Alur 4-Langkah (01 s/d 04)**:
    - Foto dokumentasi riil di bagian atas.
-   - Nomor langkah biru aksen `01.` + judul tebal.
+   - Nomor langkah hijau aksen `01.` + judul tebal.
    - Deskripsi ringkas.
    - Angka watermark raksasa transparan `01`, `02`, `03`, `04` di pojok kanan bawah kartu.
 4. **Tombol CTA ISAVO**:

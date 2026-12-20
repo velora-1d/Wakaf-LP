@@ -166,7 +166,7 @@ export function ElasticGallery({
                     borderRadius: '50%',
                     fontSize: '12px',
                     fontWeight: 800,
-                    backgroundColor: isActive ? '#0969da' : 'rgba(0, 0, 0, 0.5)',
+                    backgroundColor: isActive ? '#0f563b' : 'rgba(0, 0, 0, 0.5)',
                     color: '#ffffff',
                     border: '1px solid rgba(255, 255, 255, 0.25)',
                     boxShadow: '0 4px 10px rgba(0,0,0,0.3)',

@@ -19,23 +19,23 @@
 
 /* Brand color scales */
 :root {
-  /* Blue brand — utama GVF */
-  --blue-50:  hsl(214, 100%, 97%);
-  --blue-100: hsl(214, 94%, 92%);
-  --blue-200: hsl(214, 91%, 85%);
-  --blue-300: hsl(214, 84%, 74%);
-  --blue-400: hsl(214, 86%, 62%);
-  --blue-500: hsl(214, 89%, 52%);   /* primary */
-  --blue-600: hsl(214, 100%, 43%);  /* hover */
-  --blue-700: hsl(214, 100%, 35%);  /* active */
-  --blue-800: hsl(218, 66%, 22%);
-  --blue-900: hsl(222, 47%, 11%);
+  /* Green brand — utama GVF (WOI/BWA Design Tokens, WCAG 2.2 AA) */
+  --blue-50:  #eef5f2;
+  --blue-100: #dceae4;
+  --blue-200: #b8d8cb;
+  --blue-300: #7ee0b8;
+  --blue-400: #38a078;
+  --blue-500: #0f563b;   /* primary */
+  --blue-600: #003933;   /* hover */
+  --blue-700: #002622;   /* active */
+  --blue-800: #003933;
+  --blue-900: #002622;
 
-  /* Navy dark — background sections gelap */
-  --navy-950: hsl(216, 61%,  6%);
-  --navy-900: hsl(216, 56%,  9%);
-  --navy-800: hsl(216, 50%, 13%);
-  --navy-700: hsl(216, 44%, 19%);
+  /* Dark forest — background sections gelap */
+  --navy-950: #000000;
+  --navy-900: #002622;
+  --navy-800: #003933;
+  --navy-700: #0f563b;
 
   /* Emerald — success / nature accent */
   --emerald-500: hsl(160, 84%, 39%);
@@ -67,13 +67,13 @@
   --color-surface-300:     hsl(213, 27%, 84%);   /* #cbd5e1 */
 
   /* Dark surface */
-  --color-dark-bg:         hsl(216, 61%, 6%);    /* #061829 */
-  --color-dark-surface:    hsl(216, 50%, 13%);   /* #16171a-ish */
-  --color-dark-border:     rgba(255,255,255,0.1);
+  --color-dark-bg:         #002622;
+  --color-dark-surface:    #003933;
+  --color-dark-border:     rgba(255,255,255,0.12);
 
   /* Border */
-  --color-border:          hsl(214, 32%, 91%);
-  --color-border-focus:    hsl(214, 89%, 52%);
+  --color-border:          #d2e0da;
+  --color-border-focus:    #267959;
 
   /* Feedback */
   --color-success:         hsl(142, 71%, 45%);
@@ -153,9 +153,9 @@
   --shadow-2xl: 0 40px 70px -10px hsl(222 47% 11% / 0.20);
 
   /* Colored glow shadows */
-  --shadow-blue:    0 8px 24px -4px hsl(214 89% 52% / 0.30);
-  --shadow-blue-lg: 0 16px 40px -6px hsl(214 89% 52% / 0.40);
-  --shadow-dark:    0 25px 60px hsl(222 47% 11% / 0.50);
+  --shadow-blue:    0 8px 24px -4px rgba(15, 86, 59, 0.28);
+  --shadow-blue-lg: 0 16px 40px -6px rgba(15, 86, 59, 0.36);
+  --shadow-dark:    0 25px 60px rgba(0, 38, 34, 0.48);
 
   /* Motion and animation tokens */
   /* Duration */
@@ -184,7 +184,7 @@
   --gvf-navy-dark:       var(--navy-950);
   --gvf-navy-primary:    var(--navy-900);
   --gvf-navy-surface:    var(--navy-800);
-  --gvf-blue-royal:      hsl(214, 100%, 40%);
+  --gvf-blue-royal:      #0f563b;
   --gvf-blue-vibrant:    var(--blue-500);
   --gvf-blue-hover:      var(--blue-600);
   --gvf-blue-light:      var(--blue-100);
@@ -437,11 +437,11 @@ p {
 }
 
 /* ==========================================================================
-   Uiverse Ripple Expansion Button (Clean Architectural Royal Blue)
+   Uiverse Ripple Expansion Button (Clean Architectural Forest Green)
    Circle expands from bottom-right on hover. No purple.
    ========================================================================== */
 .uiverse-ripple-btn {
-  --btn-ripple-color: #0969da;
+  --btn-ripple-color: #0f563b;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -481,18 +481,18 @@ p {
 }
 
 .uiverse-ripple-btn:active::before {
-  background: #0752a8;
+  background: #003933;
   transition: background 0s;
 }
 
 .uiverse-ripple-btn-dark {
-  --btn-ripple-color: #0969da;
+  --btn-ripple-color: #0f563b;
   border-color: rgba(255, 255, 255, 0.35);
   color: #ffffff;
 }
 
 .uiverse-ripple-btn-dark:hover {
-  border-color: #0969da;
+  border-color: #267959;
 }
 
 .uiverse-ripple-btn > * {

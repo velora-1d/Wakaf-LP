@@ -66,7 +66,7 @@ Semua agent (Antigravity, Claude Code, Codex, OpenCode) wajib mengaktifkan dan m
 # PROJECT-SPECIFIC DESIGN RULES (WAKAF-LP / GVF)
 - **Desain Rujukan**: Standar estetika ISAVO (`isavo.co.id`) arsitektural elegan dan bernilai filantropi tinggi.
 - **Tipografi Resmi**: Wajib menggunakan font **Golos Text** sebagai display dan body utama.
-- **Warna Identitas**: Warna biru royal arsitektural (`#0969da` / `#0752a8`), kanvas sekunder `#f7f7f8`, kanvas gelap `#0f172a` / `#111827`. Dilarang keras menggunakan warna ungu.
+- **Warna Identitas**: Warna hijau zamrud/emerald arsitektural (`#0f563b` / `#003933`, border/aksen `#267959`), kanvas sekunder `#f4f7f6`, kanvas gelap `#002622` / `#000000`. Dilarang keras menggunakan warna ungu.
 - **Strictly No Emojis**: Dilarang keras menggunakan emoji di seluruh UI/UX, dokumentasi, dan pesan sistem. Wajib gunakan **Lucide SVG Icons**.
 - **Package Manager**: Wajib menggunakan `pnpm` untuk seluruh instalasi dan eksekusi script.
 - **Siklus Task**: Wajib tercatat dan berurutan melalui Kanban (`kanban/`) dan Beads (`.beads`).

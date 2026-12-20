@@ -138,7 +138,7 @@ const HeroSectionwithCards: React.FC = () => {
                   gap: "10px",
                   height: "50px",
                   padding: "0 28px",
-                  backgroundColor: "#0969da",
+                  backgroundColor: "#0f563b",
                   color: "#ffffff",
                   borderRadius: "9999px",
                   fontSize: "15px",
@@ -155,7 +155,7 @@ const HeroSectionwithCards: React.FC = () => {
                   e.currentTarget.style.transform = "translateY(-2px)";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = "#0969da";
+                  e.currentTarget.style.backgroundColor = "#0f563b";
                   e.currentTarget.style.transform = "translateY(0)";
                 }}
               >
@@ -214,7 +214,7 @@ const HeroSectionwithCards: React.FC = () => {
                   style={{
                     width: "38px",
                     height: "38px",
-                    backgroundColor: "#0969da",
+                    backgroundColor: "#0f563b",
                     borderRadius: "50%",
                     display: "flex",
                     alignItems: "center",

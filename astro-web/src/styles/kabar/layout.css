@@ -193,7 +193,7 @@
 }
 
 .cat-badge {
-  color: #0969da;
+  color: #0f563b;
   font-size: 13px;
   font-weight: 600;
 }
@@ -274,7 +274,7 @@
 
 .byline-role {
   font-size: 11.5px;
-  color: #0969da;
+  color: #0f563b;
   background: rgba(9, 105, 218, 0.08);
   padding: 2px 8px;
   border-radius: 6px;
@@ -322,11 +322,11 @@
 
 .share-pill-wa {
   background: rgba(9, 105, 218, 0.08);
-  color: #0969da;
+  color: #0f563b;
 }
 
 .share-pill-wa:hover {
-  background: #0969da;
+  background: #0f563b;
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -337,7 +337,7 @@
 }
 
 .share-pill-copy:hover {
-  background: #0969da;
+  background: #0f563b;
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -456,7 +456,7 @@
   margin: 0 0 6px 0;
   font-size: 16px;
   font-weight: 700;
-  color: #0752a8;
+  color: #003933;
 }
 
 .callout-desc {
@@ -502,7 +502,7 @@
 }
 
 .topic-tag-pill:hover {
-  background: #0969da;
+  background: #0f563b;
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -521,7 +521,7 @@
 .sig-badge {
   font-size: 10.5px;
   font-weight: 800;
-  color: #0969da;
+  color: #0f563b;
   letter-spacing: 0.8px;
 }
 
@@ -533,7 +533,7 @@
 }
 
 .sig-text a {
-  color: #0969da;
+  color: #0f563b;
   text-decoration: underline;
 }
 
@@ -567,7 +567,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #0969da;
+  background: #0f563b;
   color: #ffffff;
   font-size: 13px;
   font-weight: 700;
@@ -578,7 +578,7 @@
 }
 
 .btn-bottom-wa:hover {
-  background: #0752a8;
+  background: #003933;
   transform: translateY(-1px);
 }
 
@@ -598,6 +598,6 @@
 }
 
 .btn-bottom-archive:hover {
-  color: #0969da;
+  color: #0f563b;
   transform: translateY(-1px);
 }

@@ -345,7 +345,7 @@
   background-color: #f4f7fb;
   background-image:
     linear-gradient(180deg, #f4f7fb 0%, rgba(244, 247, 251, 0.12) 15%, rgba(244, 247, 251, 0.12) 85%, #f4f7fb 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='120' viewBox='0 0 96 120' fill='none'%3E%3Cpath d='M12 120V56C12 30 28 14 48 6C68 14 84 30 84 56V120' stroke='rgba(15,23,42,0.12)' stroke-width='1.25'/%3E%3Cpath d='M24 120V60C24 40 34 28 48 22C62 28 72 40 72 60V120' stroke='rgba(9,105,218,0.14)' stroke-width='1.15'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='120' viewBox='0 0 96 120' fill='none'%3E%3Cpath d='M12 120V56C12 30 28 14 48 6C68 14 84 30 84 56V120' stroke='rgba(15,23,42,0.12)' stroke-width='1.25'/%3E%3Cpath d='M24 120V60C24 40 34 28 48 22C62 28 72 40 72 60V120' stroke='rgba(15,86,59,0.14)' stroke-width='1.15'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 100% 100%, 96px 120px;
   padding: 80px 24px 110px;
@@ -441,7 +441,7 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: #0969da;
+  background: #0f563b;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -572,8 +572,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(9, 105, 218, 0.1);
-  color: #0969da;
+  background: rgba(15, 86, 59, 0.1);
+  color: #0f563b;
   font-weight: 700;
   font-size: 13px;
   flex-shrink: 0;
@@ -598,7 +598,7 @@
 
 .pen-sidebar-cta:hover {
   background: transparent;
-  border-color: #0969da;
+  border-color: #0f563b;
   color: #ffffff !important;
 }
 
@@ -610,8 +610,8 @@
   gap: 10px;
   padding: 14px 32px;
   background: transparent;
-  border: 1.5px solid #0969da;
-  color: #0969da !important;
+  border: 1.5px solid #0f563b;
+  color: #0f563b !important;
   border-radius: 9999px;
   text-decoration: none;
   font-family: 'Golos Text', system-ui, sans-serif;
@@ -627,7 +627,7 @@
   content: "";
   position: absolute;
   z-index: -1;
-  background: #0969da;
+  background: #0f563b;
   height: 220px;
   width: 260px;
   border-radius: 50%;
@@ -639,7 +639,7 @@
 
 .pen-btn-portfolio-more:hover {
   color: #ffffff !important;
-  border-color: #0969da;
+  border-color: #0f563b;
   transform: translateY(-2px);
 }
 
@@ -648,7 +648,7 @@
 }
 
 .pen-btn-portfolio-more:active::before {
-  background: #0752a8;
+  background: #003933;
 }
 
 .pen-btn-portfolio-more > span {

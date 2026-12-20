@@ -88,7 +88,7 @@ const pageSchema = getBreadcrumbSchema(
                 {(art.videoUrl || art.attachmentUrl) && (
                   <div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px;">
                     {art.videoUrl && (
-                      <span style="padding: 3px 8px; border-radius: 6px; background: #eff6ff; color: #0969da; font-size: 11px; font-weight: 700;">Video Kajian</span>
+                      <span style="padding: 3px 8px; border-radius: 6px; background: #eef5f2; color: #0f563b; font-size: 11px; font-weight: 700;">Video Kajian</span>
                     )}
                     {art.attachmentUrl && (
                       <span style="padding: 3px 8px; border-radius: 6px; background: #ecfdf5; color: #047857; font-size: 11px; font-weight: 700;">Materi PDF</span>
@@ -97,7 +97,7 @@ const pageSchema = getBreadcrumbSchema(
                 )}
                 <a
                   href={`/edukasi/${art.slug}`}
-                  style="display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; font-weight: 700; color: #0969da; text-decoration: none; min-height: 44px;"
+                  style="display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; font-weight: 700; color: #0f563b; text-decoration: none; min-height: 44px;"
                 >
                   <span>Pelajari Materi</span>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -128,12 +128,12 @@ const pageSchema = getBreadcrumbSchema(
     transition: all 0.2s ease;
   }
   .edu-filter-pill:hover {
-    border-color: #0969da;
-    color: #0969da;
+    border-color: #0f563b;
+    color: #0f563b;
   }
   .edu-filter-pill.is-active {
-    background: #0969da;
-    border-color: #0969da;
+    background: #0f563b;
+    border-color: #0f563b;
     color: #ffffff;
   }
 </style>

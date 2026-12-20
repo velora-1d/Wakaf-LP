@@ -107,7 +107,7 @@
 
 .tab-btn.active {
   background: #ffffff;
-  color: #0969da;
+  color: #0f563b;
   border: 1px solid #e2e8f0;
   box-shadow: none;
 }
@@ -418,7 +418,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #0969da;
+  background: #0f563b;
   color: #ffffff;
   padding: 16px 28px;
   border-radius: 9999px;

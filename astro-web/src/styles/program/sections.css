@@ -224,7 +224,7 @@
 
 .value-box-item:hover {
   transform: translateY(-3px);
-  border-color: #0969da;
+  border-color: #0f563b;
   box-shadow: none;
 }
 
@@ -297,7 +297,7 @@
 
 .gallery-card:hover {
   transform: translateY(-6px);
-  border-color: #0969da;
+  border-color: #0f563b;
   box-shadow: none;
 }
 
@@ -435,7 +435,7 @@
 
 .process-card:hover {
   transform: translateY(-3px);
-  border-color: #0969da;
+  border-color: #0f563b;
   box-shadow: none;
 }
 
@@ -515,7 +515,7 @@
 
 .leader-card:hover {
   transform: translateY(-6px);
-  border-color: #0969da;
+  border-color: #0f563b;
 }
 
 .leader-photo-wrap {
@@ -675,7 +675,7 @@
 }
 
 .bank-card:hover {
-  border-color: #0969da;
+  border-color: #0f563b;
   box-shadow: none;
 }
 

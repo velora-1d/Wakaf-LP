@@ -71,13 +71,13 @@ const objectsSubheading = content?.subheading || 'Setiap aset wakaf dikelola sec
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
             <div style="aspect-ratio: 16 / 10; background: #0f172a; overflow: hidden; position: relative;">
               <img src={obj.image} alt={obj.title} style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
-              <span style="position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 9999px; background: rgba(9, 105, 218, 0.92); color: #ffffff; font-size: 11px; font-weight: 700;">
+              <span style="position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 9999px; background: rgba(15, 86, 59, 0.92); color: #ffffff; font-size: 11px; font-weight: 700;">
                 {obj.status}
               </span>
             </div>
             <div style="padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
               <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #0f172a;">{obj.title}</h3>
-              <p style="margin: 0; font-size: 12px; font-weight: 600; color: #0969da;">{obj.location}</p>
+              <p style="margin: 0; font-size: 12px; font-weight: 600; color: #0f563b;">{obj.location}</p>
               <p style="margin: 4px 0 0 0; font-size: 14px; line-height: 1.55; color: #475569;">{obj.allocation}</p>
             </div>
           </div>
@@ -390,7 +390,7 @@ const objectsSubheading = content?.subheading || 'Setiap aset wakaf dikelola sec
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: #0969da;
+    background: #0f563b;
     border: 3px solid #ffffff;
     box-shadow: none;
     cursor: pointer;
@@ -571,7 +571,7 @@ const objectsSubheading = content?.subheading || 'Setiap aset wakaf dikelola sec
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #0969da;
+    background: #0f563b;
     color: #ffffff;
     padding: 16px 28px;
     border-radius: 9999px;
