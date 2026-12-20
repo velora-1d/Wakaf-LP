@@ -155,7 +155,8 @@ const programCards = [
     categoryLabel: 'Air Bersih',
     title: 'Sedekah Jariyah Air Bersih: Wujudkan Sumur Bor & Menara Air Pesantren',
     desc: 'Air bersih merupakan kebutuhan utama dalam kehidupan pesantren. Bersama wujudkan sumur bor dan menara air bagi santri dan seluruh lingkungan pesantren.',
-    image: '/assets/program/air-bersih/ilustrasi-menara-air.jpg',
+    image: '/assets/program/air-bersih/ilustrasi-menara-air.webp',
+    imagePosition: 'center 18%',
     alt: 'Sedekah Jariyah Air Bersih: Sumur Bor dan Menara Air Pesantren',
     hasProgress: true,
     collectedLabel: airCollectedLabel,
@@ -168,25 +169,26 @@ const programCards = [
     detailHref: '/program/air-bersih',
     detailLabel: 'Detail Program',
   },
-  {
-    id: 'listrik-stabil',
-    category: 'energi',
-    categoryLabel: 'Energi & Listrik',
-    title: 'Satu Tiang, Seribu Cahaya: Wujudkan Listrik Stabil untuk Asrama dan Masjid Santri',
-    desc: 'Penerangan dan listrik stabil mendukung aktivitas pesantren. Bersama kuatkan infrastruktur kelistrikan asrama dan masjid agar belajar serta ibadah berjalan optimal.',
-    image: '/assets/ekosistem/hunian.webp',
-    alt: 'Satu Tiang, Seribu Cahaya: Listrik Stabil untuk Asrama dan Masjid Santri',
-    hasProgress: false,
-    collectedLabel: 'Program Berjalan',
-    percentLabel: '',
-    barWidth: 0,
-    targetLabel: 'Terbuka untuk partisipasi',
-    statusNote: 'Program Aktif',
-    primaryLabel: 'Dukung Program',
-    primaryHref: '/kontribusi/checkout?program=infaq&nominal=100000',
-    detailHref: '/contact',
-    detailLabel: 'Tanya Detail',
-  },
+  // Sementara disembunyikan:
+  // {
+  //   id: 'listrik-stabil',
+  //   category: 'energi',
+  //   categoryLabel: 'Energi & Listrik',
+  //   title: 'Satu Tiang, Seribu Cahaya: Wujudkan Listrik Stabil untuk Asrama dan Masjid Santri',
+  //   desc: 'Penerangan dan listrik stabil mendukung aktivitas pesantren. Bersama kuatkan infrastruktur kelistrikan asrama dan masjid agar belajar serta ibadah berjalan optimal.',
+  //   image: '/assets/ekosistem/hunian.webp',
+  //   alt: 'Satu Tiang, Seribu Cahaya: Listrik Stabil untuk Asrama dan Masjid Santri',
+  //   hasProgress: false,
+  //   collectedLabel: 'Program Berjalan',
+  //   percentLabel: '',
+  //   barWidth: 0,
+  //   targetLabel: 'Terbuka untuk partisipasi',
+  //   statusNote: 'Program Aktif',
+  //   primaryLabel: 'Dukung Program',
+  //   primaryHref: '/kontribusi/checkout?program=infaq&nominal=100000',
+  //   detailHref: '/contact',
+  //   detailLabel: 'Tanya Detail',
+  // },
 ];
 
 const programFilters = [
@@ -194,7 +196,6 @@ const programFilters = [
   { key: 'masjid', label: 'Masjid & Ibadah' },
   { key: 'pendidikan', label: 'Pendidikan Santri' },
   { key: 'air-bersih', label: 'Air Bersih' },
-  { key: 'energi', label: 'Energi & Listrik' },
 ];
 
 const siteUrl = (Astro.site ? Astro.site.toString() : 'https://globalvillagefund.org').replace(/\/$/, '');
@@ -283,6 +284,7 @@ const pageSchema = getBreadcrumbSchema(
                 alt={item.alt}
                 loading="lazy"
                 class="prog-card-img"
+                style={item.imagePosition ? `object-position: ${item.imagePosition};` : undefined}
               />
               <span class="prog-card-badge">{item.categoryLabel}</span>
             </a>
