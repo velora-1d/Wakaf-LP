@@ -29,9 +29,13 @@ export function requireToken(value: unknown): string {
 export function isCheckoutProgram(value: unknown): value is CheckoutProgram {
   return PROGRAM_SLUGS.includes(value as CheckoutProgram);
 }
+function getEnv(key: string): string | undefined {
+  const metaEnv = typeof import.meta !== 'undefined' ? (import.meta as { env?: Record<string, string | undefined> }).env : undefined;
+  return process.env[key] || metaEnv?.[key];
+}
 export function checkoutEnabled(program: string): boolean {
-  const programs = (process.env.CHECKOUT_PROGRAMS || 'sedekah').split(',').map(s => s.trim());
-  return process.env.CHECKOUT_V2_ENABLED === 'true' && programs.includes(program);
+  const programs = (getEnv('CHECKOUT_PROGRAMS') || 'sedekah').split(',').map(s => s.trim());
+  return getEnv('CHECKOUT_V2_ENABLED') === 'true' && programs.includes(program);
 }
 export function packagePrice(pkg: PricingPackage): number {
   const raw = String(pkg.priceAmount || '').trim();

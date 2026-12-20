@@ -51,11 +51,24 @@ export async function getPageBySlug(slug: string) {
 }
 
 /**
+ * Normalize section JSON content for drivers (e.g. MariaDB longtext) that return JSON as a string
+ */
+function normalizeSection<T extends { content: unknown }>(section: T): T {
+  if (typeof section.content !== 'string') return section;
+  try {
+    return { ...section, content: JSON.parse(section.content) };
+  } catch {
+    return section;
+  }
+}
+
+/**
  * Get all sections across all pages safely
  */
 export async function getAllSections() {
   try {
-    return await db.select().from(schema.pageSections).orderBy(schema.pageSections.sortOrder);
+    const sections = await db.select().from(schema.pageSections).orderBy(schema.pageSections.sortOrder);
+    return sections.map(normalizeSection);
   } catch (error) {
     console.error('[DB-SAFE-FALLBACK] Error fetching all sections:', error);
     return [];
@@ -77,7 +90,7 @@ export async function getActivePageSections(pageSlug: string): Promise<schema.Pa
         )
       )
       .orderBy(asc(schema.pageSections.sortOrder));
-    return sections;
+    return sections.map(normalizeSection);
   } catch (error) {
     console.error(`[DB-SAFE-FALLBACK] Error fetching active sections for ${pageSlug}:`, error);
     return [];
@@ -94,7 +107,7 @@ export async function getAllPageSections(pageSlug: string): Promise<schema.PageS
       .from(schema.pageSections)
       .where(eq(schema.pageSections.pageSlug, pageSlug))
       .orderBy(asc(schema.pageSections.sortOrder));
-    return sections;
+    return sections.map(normalizeSection);
   } catch (error) {
     console.error(`[DB] Error fetching all sections for ${pageSlug}:`, error);
     return [];
