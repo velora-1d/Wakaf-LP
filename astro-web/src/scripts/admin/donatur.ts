@@ -211,7 +211,7 @@ function renderDonationsPagination() {
     if (totalPages <= 1) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'h-8 w-8 rounded-md text-xs font-semibold bg-[#0969da] text-white flex items-center justify-center cursor-default';
+      btn.className = 'h-8 w-8 rounded-md text-xs font-semibold bg-[#0f563b] text-white flex items-center justify-center cursor-default';
       btn.textContent = '1';
       donationsPageNumbers.appendChild(btn);
     } else {
@@ -227,7 +227,7 @@ function renderDonationsPagination() {
           btn.type = 'button';
           btn.className = `h-8 w-8 rounded-md text-xs font-semibold transition-colors shadow-2xs flex items-center justify-center cursor-pointer ${
             Number(p) === donationsCurrentPage
-              ? 'bg-[#0969da] text-white font-bold'
+              ? 'bg-[#0f563b] text-white font-bold'
               : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900'
           }`;
           btn.textContent = String(p);
@@ -285,7 +285,7 @@ function getPresetDateRange(period: string): { start: string; end: string } {
 function setActivePeriodPill(pills: NodeListOf<HTMLButtonElement>, activePeriod: string) {
   pills.forEach((btn) => {
     const isActive = btn.dataset.period === activePeriod;
-    btn.classList.toggle('bg-[#0969da]', isActive);
+    btn.classList.toggle('bg-[#0f563b]', isActive);
     btn.classList.toggle('text-white', isActive);
     btn.classList.toggle('text-slate-600', !isActive);
     btn.classList.toggle('hover:bg-white', !isActive);
@@ -465,14 +465,14 @@ dropzoneContainer?.addEventListener('click', (e) => {
 
 dropzoneContainer?.addEventListener('dragover', (e) => {
   e.preventDefault();
-  dropzoneContainer.classList.add('border-[#0969da]', 'bg-blue-50/30');
+  dropzoneContainer.classList.add('border-[#0f563b]', 'bg-blue-50/30');
 });
 dropzoneContainer?.addEventListener('dragleave', () => {
-  dropzoneContainer.classList.remove('border-[#0969da]', 'bg-blue-50/30');
+  dropzoneContainer.classList.remove('border-[#0f563b]', 'bg-blue-50/30');
 });
 dropzoneContainer?.addEventListener('drop', (e) => {
   e.preventDefault();
-  dropzoneContainer.classList.remove('border-[#0969da]', 'bg-blue-50/30');
+  dropzoneContainer.classList.remove('border-[#0f563b]', 'bg-blue-50/30');
   if (e.dataTransfer?.files && e.dataTransfer.files[0]) {
     handleProofUpload(e.dataTransfer.files[0]);
   }
@@ -958,10 +958,10 @@ function switchTab(activeTab: 'donatur' | 'transaksi' | 'alokasi', updateUrl = t
     const isActive = key === activeTab;
     content?.classList.toggle('hidden', !isActive);
     if (isActive) {
-      btn?.classList.add('border-[#0969da]', 'text-[#0969da]', 'bg-blue-50/50');
+      btn?.classList.add('border-[#0f563b]', 'text-[#0f563b]', 'bg-blue-50/50');
       btn?.classList.remove('border-transparent', 'text-slate-500');
     } else {
-      btn?.classList.remove('border-[#0969da]', 'text-[#0969da]', 'bg-blue-50/50');
+      btn?.classList.remove('border-[#0f563b]', 'text-[#0f563b]', 'bg-blue-50/50');
       btn?.classList.add('border-transparent', 'text-slate-500');
     }
   });
@@ -1488,7 +1488,7 @@ function renderAlokasiPagination() {
     if (totalPages <= 1) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'h-8 w-8 rounded-md text-xs font-semibold bg-[#0969da] text-white flex items-center justify-center cursor-default';
+      btn.className = 'h-8 w-8 rounded-md text-xs font-semibold bg-[#0f563b] text-white flex items-center justify-center cursor-default';
       btn.textContent = '1';
       alokasiPageNumbers.appendChild(btn);
     } else {
@@ -1504,7 +1504,7 @@ function renderAlokasiPagination() {
           btn.type = 'button';
           btn.className = `h-8 w-8 rounded-md text-xs font-semibold transition-colors shadow-2xs flex items-center justify-center cursor-pointer ${
             Number(p) === alokasiCurrentPage
-              ? 'bg-[#0969da] text-white font-bold'
+              ? 'bg-[#0f563b] text-white font-bold'
               : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900'
           }`;
           btn.textContent = String(p);
@@ -1765,7 +1765,7 @@ function renderLabelsTable() {
       <td class="px-3 py-2.5 text-right whitespace-nowrap space-x-1">
         <button
           type="button"
-          class="btn-edit-lbl h-7 w-7 rounded border border-slate-200 text-slate-600 hover:text-[#0969da] hover:border-blue-200 hover:bg-blue-50 transition-colors inline-flex items-center justify-center cursor-pointer shadow-2xs"
+          class="btn-edit-lbl h-7 w-7 rounded border border-slate-200 text-slate-600 hover:text-[#0f563b] hover:border-blue-200 hover:bg-blue-50 transition-colors inline-flex items-center justify-center cursor-pointer shadow-2xs"
           title="Edit Label"
           data-id="${lbl.id}"
         >
@@ -1871,11 +1871,11 @@ function syncLabelsToFilterAndDrawer() {
       activeLabelsList.forEach((lbl) => {
         const col = labelBadgeColorMap[lbl.warna] || labelBadgeColorMap.blue;
         const labelEl = document.createElement('label');
-        labelEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:border-[#0969da] cursor-pointer transition-colors shadow-2xs';
+        labelEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:border-[#0f563b] cursor-pointer transition-colors shadow-2xs';
         labelEl.innerHTML = `
           <input
             type="checkbox"
-            class="drawer-label-cb rounded border-slate-300 text-[#0969da] focus:ring-1 focus:ring-[#0969da] cursor-pointer"
+            class="drawer-label-cb rounded border-slate-300 text-[#0f563b] focus:ring-1 focus:ring-[#0f563b] cursor-pointer"
             value="${lbl.id}"
             ${checkedIds.includes(String(lbl.id)) ? 'checked' : ''}
           />

@@ -156,14 +156,14 @@ const hasPermissionForCurrentPage =
         <!-- Sidebar Header (Beku di atas sidebar) -->
         <div class="h-14 flex items-center justify-between px-3 border-b border-slate-200 shrink-0 bg-white overflow-hidden">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-8 h-8 rounded-lg bg-[#0969da] flex items-center justify-center text-white font-bold text-sm shadow-xs shrink-0" title="Global Village Fund">
+            <div class="w-8 h-8 rounded-lg bg-[#0f563b] flex items-center justify-center text-white font-bold text-sm shadow-xs shrink-0" title="Global Village Fund">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
               </svg>
             </div>
             <div class="sidebar-text min-w-0">
               <span class="font-bold text-slate-900 tracking-tight text-xs block leading-tight truncate">Global Village Fund</span>
-              <span class="text-[10px] text-[#0969da] block font-semibold leading-tight">Panel Kelola Konten</span>
+              <span class="text-[10px] text-[#0f563b] block font-semibold leading-tight">Panel Kelola Konten</span>
             </div>
           </div>
           <!-- Desktop Collapse Button -->
@@ -202,7 +202,7 @@ const hasPermissionForCurrentPage =
               href="/admin"
               class={`sidebar-nav-item flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-xs font-semibold transition-all ${
                 !activeSlug || activeSlug === 'overview'
-                  ? 'bg-[#0969da] text-white shadow-xs'
+                  ? 'bg-[#0f563b] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
               title="Ringkasan Dasbor"
@@ -237,7 +237,7 @@ const hasPermissionForCurrentPage =
               href="/admin/donatur"
               class={`sidebar-nav-item flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-xs font-semibold transition-all ${
                 activeSlug === 'donatur'
-                  ? 'bg-[#0969da] text-white shadow-xs'
+                  ? 'bg-[#0f563b] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
               title="Donatur & Leads"
@@ -280,7 +280,7 @@ const hasPermissionForCurrentPage =
               href="/admin/edukasi"
               class={`sidebar-nav-item flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-xs font-semibold transition-all ${
                 activeSlug === 'edukasi'
-                  ? 'bg-[#0969da] text-white shadow-xs'
+                  ? 'bg-[#0f563b] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
               title="Edukasi & Kajian"
@@ -313,7 +313,7 @@ const hasPermissionForCurrentPage =
               href="/admin/kabar"
               class={`sidebar-nav-item flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-xs font-semibold transition-all ${
                 activeSlug === 'kabar'
-                  ? 'bg-[#0969da] text-white shadow-xs'
+                  ? 'bg-[#0f563b] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
               title="Kabar & Laporan"
@@ -348,7 +348,7 @@ const hasPermissionForCurrentPage =
               href="/admin/roles"
               class={`sidebar-nav-item flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-xs font-semibold transition-all ${
                 activeSlug === 'roles'
-                  ? 'bg-[#0969da] text-white shadow-xs'
+                  ? 'bg-[#0f563b] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
               title="Hak Akses & Roles"
@@ -392,7 +392,7 @@ const hasPermissionForCurrentPage =
                   href={`/admin/pages/${page.slug}`}
                   class={`sidebar-nav-item flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-xs transition-all ${
                     isActive
-                      ? 'bg-[#0969da] text-white font-bold shadow-xs'
+                      ? 'bg-[#0f563b] text-white font-bold shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'
                   }`}
                   title={page.name}
@@ -449,7 +449,7 @@ const hasPermissionForCurrentPage =
                   href={`/admin/pages/${page.slug}`}
                   class={`sidebar-nav-item flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-xs transition-all ${
                     isActive
-                      ? 'bg-[#0969da] text-white font-bold shadow-xs'
+                      ? 'bg-[#0f563b] text-white font-bold shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'
                   }`}
                   title={page.name}
@@ -491,7 +491,7 @@ const hasPermissionForCurrentPage =
                   href={`/admin/pages/${page.slug}`}
                   class={`sidebar-nav-item flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-xs transition-all ${
                     isActive
-                      ? 'bg-[#0969da] text-white font-bold shadow-xs'
+                      ? 'bg-[#0f563b] text-white font-bold shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'
                   }`}
                   title={page.name}
@@ -541,7 +541,7 @@ const hasPermissionForCurrentPage =
         <div class="p-2.5 border-t border-slate-200 mt-auto shrink-0 bg-white">
           <div class="sidebar-user-box flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
             <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-7 h-7 rounded-md bg-blue-100 text-[#0969da] font-bold text-xs flex items-center justify-center shrink-0" title={adminUser.name}>
+              <div class="w-7 h-7 rounded-md bg-blue-100 text-[#0f563b] font-bold text-xs flex items-center justify-center shrink-0" title={adminUser.name}>
                 {(adminUser?.username || 'admin').substring(0, 2).toUpperCase()}
               </div>
               <div class="sidebar-user-info min-w-0">
@@ -585,7 +585,7 @@ const hasPermissionForCurrentPage =
             </button>
             <div class="min-w-0">
               <span class="text-xs font-bold text-slate-900 block truncate">{title}</span>
-              <span class="text-[10px] text-[#0969da] block font-semibold leading-tight">Panel Admin Konten</span>
+              <span class="text-[10px] text-[#0f563b] block font-semibold leading-tight">Panel Admin Konten</span>
             </div>
           </div>
 
@@ -664,7 +664,7 @@ const hasPermissionForCurrentPage =
               <div class="pt-2">
                 <a
                   href="/admin"
-                  class="inline-flex items-center justify-center h-8 px-4 rounded-md text-xs font-semibold bg-[#0969da] text-white hover:bg-[#0752a8] transition-colors shadow-2xs"
+                  class="inline-flex items-center justify-center h-8 px-4 rounded-md text-xs font-semibold bg-[#0f563b] text-white hover:bg-[#003933] transition-colors shadow-2xs"
                 >
                   Kembali ke Dasbor Utama
                 </a>

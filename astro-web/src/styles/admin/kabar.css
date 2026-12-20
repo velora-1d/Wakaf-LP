@@ -28,9 +28,9 @@
 }
 
 .badge-blue-pill {
-  background: #eff6ff;
-  color: #0969da;
-  border: 1px solid #bfdbfe;
+  background: #eef5f2;
+  color: #0f563b;
+  border: 1px solid #b8d8cb;
   padding: 3px 10px;
   border-radius: 9999px;
   text-transform: uppercase;
@@ -72,7 +72,7 @@
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  background: #0969da;
+  background: #0f563b;
   color: #ffffff;
   border: none;
   border-radius: 12px;
@@ -85,7 +85,7 @@
 }
 
 .btn-create-article:hover {
-  background: #0752a8;
+  background: #003933;
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(9, 105, 218, 0.35);
 }
@@ -130,8 +130,8 @@
 }
 
 .metric-icon-wrap.text-blue {
-  background: #eff6ff;
-  color: #0969da;
+  background: #eef5f2;
+  color: #0f563b;
 }
 
 .metric-icon-wrap.text-emerald {
@@ -200,16 +200,16 @@
   gap: 6px;
   font-size: 12px;
   font-weight: 600;
-  color: #0969da;
+  color: #0f563b;
   text-decoration: none;
   padding: 6px 12px;
-  background: #eff6ff;
+  background: #eef5f2;
   border-radius: 8px;
   transition: all 150ms ease;
 }
 
 .link-preview-public:hover {
-  background: #dbeafe;
+  background: #dceae4;
 }
 
 /* Grid Kartu Artikel (2 Kolom Kokoh) */
@@ -254,9 +254,9 @@
 }
 
 .cat-pill {
-  background: #eff6ff;
-  color: #0969da;
-  border: 1px solid #bfdbfe;
+  background: #eef5f2;
+  color: #0f563b;
+  border: 1px solid #b8d8cb;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -360,7 +360,7 @@
 }
 
 .btn-quick-change-img:hover {
-  background: #0969da;
+  background: #0f563b;
 }
 
 .card-text-col {
@@ -410,7 +410,7 @@
 }
 
 .meta-slug-link {
-  color: #0969da;
+  color: #0f563b;
   text-decoration: none;
   font-family: monospace;
   font-weight: 600;
@@ -492,7 +492,7 @@
 }
 
 input:checked + .switch-slider {
-  background-color: #0969da;
+  background-color: #0f563b;
 }
 
 input:checked + .switch-slider:before {
@@ -527,9 +527,9 @@ input:checked + .switch-slider:before {
 }
 
 .btn-edit:hover {
-  background: #eff6ff;
-  border-color: #0969da;
-  color: #0969da;
+  background: #eef5f2;
+  border-color: #0f563b;
+  color: #0f563b;
 }
 
 .btn-delete {

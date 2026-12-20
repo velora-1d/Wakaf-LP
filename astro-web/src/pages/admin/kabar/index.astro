@@ -148,7 +148,7 @@ const scopeLabels: Record<string, string> = {
         id="tabBtnKabar"
         class={`px-4 py-2.5 text-xs font-semibold rounded-t-lg border-b-2 transition-colors cursor-pointer ${
           !isLaporanTab
-            ? 'border-[#0969da] text-[#0969da] bg-blue-50/50'
+            ? 'border-[#0f563b] text-[#0f563b] bg-blue-50/50'
             : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
         }`}
       >
@@ -160,7 +160,7 @@ const scopeLabels: Record<string, string> = {
         id="tabBtnLaporan"
         class={`px-4 py-2.5 text-xs font-semibold rounded-t-lg border-b-2 transition-colors cursor-pointer ${
           isLaporanTab
-            ? 'border-[#0969da] text-[#0969da] bg-blue-50/50'
+            ? 'border-[#0f563b] text-[#0f563b] bg-blue-50/50'
             : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
         }`}
       >
@@ -319,7 +319,7 @@ const scopeLabels: Record<string, string> = {
                   <div class="space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                       <div class="flex items-center gap-2 flex-wrap">
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-[#0969da] border border-blue-200">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-[#0f563b] border border-blue-200">
                           {rep.periodLabel}
                         </span>
                         <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
@@ -336,7 +336,7 @@ const scopeLabels: Record<string, string> = {
                     <p class="text-xs text-slate-600 leading-relaxed m-0">{rep.summary}</p>
                     <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
                       <span>Terbit: <strong>{rep.publishedAt}</strong> &bull; {sizeKb}</span>
-                      <a href={rep.fileUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0969da] hover:underline">
+                      <a href={rep.fileUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0f563b] hover:underline">
                         Buka Dokumen &rarr;
                       </a>
                     </div>

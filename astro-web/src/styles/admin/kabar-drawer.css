@@ -95,8 +95,8 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  background: #eef5f2;
+  border: 1px solid #b8d8cb;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -185,7 +185,7 @@
 
 .form-input:focus, .form-textarea:focus {
   background: #ffffff;
-  border-color: #0969da;
+  border-color: #0f563b;
   box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.15);
 }
 
@@ -239,7 +239,7 @@
 }
 
 .btn-change-image-preview {
-  background: #0969da;
+  background: #0f563b;
   color: #ffffff;
   border: none;
   padding: 8px 14px;
@@ -284,19 +284,19 @@
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  background: #eef5f2;
+  border: 1px solid #b8d8cb;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #0969da;
+  color: #0f563b;
 }
 
 .spinner-icon {
   width: 16px;
   height: 16px;
-  border: 2px solid #93c5fd;
-  border-top-color: #0969da;
+  border: 2px solid #7ee0b8;
+  border-top-color: #0f563b;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -353,8 +353,8 @@
 }
 
 .checkbox-container input:checked + .checkbox-custom {
-  background: #0969da;
-  border-color: #0969da;
+  background: #0f563b;
+  border-color: #0f563b;
 }
 
 .checkbox-container input:checked + .checkbox-custom:after {
@@ -401,7 +401,7 @@
 }
 
 .btn-save-primary {
-  background: #0969da;
+  background: #0f563b;
   border: none;
   color: #ffffff;
   padding: 8px 22px;
@@ -414,7 +414,7 @@
 }
 
 .btn-save-primary:hover {
-  background: #0752a8;
+  background: #003933;
 }
 
 /* Delete Confirmation Modal */

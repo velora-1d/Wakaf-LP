@@ -14,7 +14,7 @@ const { roles, menus } = Astro.props;
     <!-- Drawer Header -->
     <div class="h-16 px-6 border-b border-slate-200 flex items-center justify-between bg-white shrink-0">
       <div>
-        <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-[#0969da] border border-blue-200 uppercase mb-0.5">
+        <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-[#0f563b] border border-blue-200 uppercase mb-0.5">
           Hak Akses Akun Pengguna
         </span>
         <h2 id="userDrawerTitle" class="text-base font-bold text-slate-900 m-0">Atur Menu Pengguna</h2>
@@ -49,7 +49,7 @@ const { roles, menus } = Astro.props;
         <div class="flex items-center justify-between">
           <label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Menu yang Diizinkan:</label>
           <div class="flex gap-2">
-            <button type="button" id="btnUserSelectAll" class="text-[11px] font-semibold text-[#0969da] hover:underline cursor-pointer">Centang Semua</button>
+            <button type="button" id="btnUserSelectAll" class="text-[11px] font-semibold text-[#0f563b] hover:underline cursor-pointer">Centang Semua</button>
             <span class="text-slate-300">&bull;</span>
             <button type="button" id="btnUserDeselectAll" class="text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer">Hapus Centang</button>
           </div>
@@ -60,7 +60,7 @@ const { roles, menus } = Astro.props;
             <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-blue-50/30 transition-colors cursor-pointer select-none">
               <input
                 type="checkbox"
-                class="user-menu-checkbox h-4 w-4 mt-0.5 rounded border-slate-300 text-[#0969da] focus:ring-1 focus:ring-[#0969da] cursor-pointer shrink-0"
+                class="user-menu-checkbox h-4 w-4 mt-0.5 rounded border-slate-300 text-[#0f563b] focus:ring-1 focus:ring-[#0f563b] cursor-pointer shrink-0"
                 value={menu.key}
               />
               <div class="min-w-0">
@@ -85,7 +85,7 @@ const { roles, menus } = Astro.props;
       <button
         type="button"
         id="btnSaveUserPermissions"
-        class="h-9 px-5 rounded-md bg-[#0969da] hover:bg-[#0752a8] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+        class="h-9 px-5 rounded-md bg-[#0f563b] hover:bg-[#003933] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"></polyline>

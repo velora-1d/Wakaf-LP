@@ -9,9 +9,9 @@ const tabContentUsers = document.getElementById('tabContentUsers');
 
 export function switchRolesTab(activeTab: 'roles' | 'users', updateUrl = true) {
   if (activeTab === 'roles') {
-    tabBtnRoles?.classList.add('border-[#0969da]', 'text-[#0969da]', 'bg-blue-50/50');
+    tabBtnRoles?.classList.add('border-[#0f563b]', 'text-[#0f563b]', 'bg-blue-50/50');
     tabBtnRoles?.classList.remove('border-transparent', 'text-slate-500');
-    tabBtnUsers?.classList.remove('border-[#0969da]', 'text-[#0969da]', 'bg-blue-50/50');
+    tabBtnUsers?.classList.remove('border-[#0f563b]', 'text-[#0f563b]', 'bg-blue-50/50');
     tabBtnUsers?.classList.add('border-transparent', 'text-slate-500');
     tabContentRoles?.classList.remove('hidden');
     tabContentUsers?.classList.add('hidden');
@@ -26,9 +26,9 @@ export function switchRolesTab(activeTab: 'roles' | 'users', updateUrl = true) {
     }
     try { localStorage.setItem('gvf_admin_roles_active_tab', 'roles'); } catch (e) {}
   } else {
-    tabBtnUsers?.classList.add('border-[#0969da]', 'text-[#0969da]', 'bg-blue-50/50');
+    tabBtnUsers?.classList.add('border-[#0f563b]', 'text-[#0f563b]', 'bg-blue-50/50');
     tabBtnUsers?.classList.remove('border-transparent', 'text-slate-500');
-    tabBtnRoles?.classList.remove('border-[#0969da]', 'text-[#0969da]', 'bg-blue-50/50');
+    tabBtnRoles?.classList.remove('border-[#0f563b]', 'text-[#0f563b]', 'bg-blue-50/50');
     tabBtnRoles?.classList.add('border-transparent', 'text-slate-500');
     tabContentUsers?.classList.remove('hidden');
     tabContentRoles?.classList.add('hidden');

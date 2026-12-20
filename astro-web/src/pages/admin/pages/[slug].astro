@@ -38,7 +38,7 @@ const publicPageUrl = getPublicUrl(slug);
         <div class="flex items-center gap-2 mb-1">
           <a
             href="/admin"
-            class="text-xs font-semibold text-slate-500 hover:text-[#0969da] flex items-center gap-1 transition-colors"
+            class="text-xs font-semibold text-slate-500 hover:text-[#0f563b] flex items-center gap-1 transition-colors"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m15 18-6-6 6-6"/>
@@ -46,7 +46,7 @@ const publicPageUrl = getPublicUrl(slug);
             <span>Semua Halaman</span>
           </a>
           <span class="text-slate-300">/</span>
-          <span class="text-xs font-medium text-[#0969da]">{currentPage.title}</span>
+          <span class="text-xs font-medium text-[#0f563b]">{currentPage.title}</span>
         </div>
         <h2 class="text-xl font-bold text-slate-900 tracking-tight">{currentPage.title}</h2>
         <p class="text-xs text-slate-500 mt-0.5">
@@ -59,7 +59,7 @@ const publicPageUrl = getPublicUrl(slug);
           href={publicPageUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-[#0969da] hover:bg-[#0752a8] rounded-xl transition-all shadow-xs"
+          class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-[#0f563b] hover:bg-[#003933] rounded-xl transition-all shadow-xs"
         >
           <span>Lihat Halaman Langsung</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -132,14 +132,14 @@ const publicPageUrl = getPublicUrl(slug);
                 {section.sectionKey === 'hero' && Array.isArray((section.content as any)?.slides) ? (
                   <div class="mt-2.5 space-y-2 bg-blue-50/50 border border-blue-200/60 rounded-xl p-3">
                     <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-bold text-[#0969da] uppercase tracking-wider font-mono">
+                      <span class="text-[11px] font-bold text-[#0f563b] uppercase tracking-wider font-mono">
                         Carousel: {((section.content as any).slides as any[]).length} Slide Aktif
                       </span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {((section.content as any).slides as any[]).map((slide: any, sIdx: number) => (
                         <div class="flex items-center gap-2 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 shadow-2xs">
-                          <span class="w-5 h-5 rounded-md bg-blue-50 text-[#0969da] font-mono font-bold text-[11px] flex items-center justify-center shrink-0 border border-blue-200">
+                          <span class="w-5 h-5 rounded-md bg-blue-50 text-[#0f563b] font-mono font-bold text-[11px] flex items-center justify-center shrink-0 border border-blue-200">
                             {sIdx + 1}
                           </span>
                           <span class="font-semibold text-slate-800 truncate" title={slide.label || slide.badge}>
@@ -152,14 +152,14 @@ const publicPageUrl = getPublicUrl(slug);
                 ) : section.sectionKey === 'prog_pricing' && Array.isArray((section.content as any)?.packages) ? (
                   <div class="mt-2.5 space-y-2 bg-blue-50/50 border border-blue-200/60 rounded-xl p-3">
                     <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-bold text-[#0969da] uppercase tracking-wider font-mono">
+                      <span class="text-[11px] font-bold text-[#0f563b] uppercase tracking-wider font-mono">
                         Pilihan Paket: {((section.content as any).packages as any[]).length} Paket Terdaftar
                       </span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {((section.content as any).packages as any[]).map((pkg: any, pIdx: number) => (
                         <div class="flex items-center gap-2 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 shadow-2xs">
-                          <span class="w-5 h-5 rounded-md bg-blue-50 text-[#0969da] font-mono font-bold text-[11px] flex items-center justify-center shrink-0 border border-blue-200">
+                          <span class="w-5 h-5 rounded-md bg-blue-50 text-[#0f563b] font-mono font-bold text-[11px] flex items-center justify-center shrink-0 border border-blue-200">
                             {pIdx + 1}
                           </span>
                           <div class="min-w-0 flex-1 truncate">
@@ -188,7 +188,7 @@ const publicPageUrl = getPublicUrl(slug);
                           <img src={(section.content as any).imageUrl} alt="Banner" class="w-full h-full object-contain" loading="lazy" />
                         </div>
                         <div class="min-w-0 flex-1">
-                          <span class="text-[11px] font-semibold text-[#0969da] block">Foto Banner Utama</span>
+                          <span class="text-[11px] font-semibold text-[#0f563b] block">Foto Banner Utama</span>
                           <p class="text-[11px] text-slate-500 mt-0.5 mb-0">Tersimpan dan siap ditampilkan</p>
                         </div>
                       </div>
@@ -197,7 +197,7 @@ const publicPageUrl = getPublicUrl(slug);
                 ) : section.sectionKey === 'prog_faq' && Array.isArray((section.content as any)?.faqs) ? (
                   <div class="mt-2.5 space-y-2 bg-slate-50 border border-slate-200/80 rounded-xl p-3">
                     <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-bold text-[#0969da] uppercase tracking-wider font-mono">
+                      <span class="text-[11px] font-bold text-[#0f563b] uppercase tracking-wider font-mono">
                         Tanya Jawab: {((section.content as any).faqs as any[]).length} Butir Pertanyaan
                       </span>
                     </div>
@@ -216,7 +216,7 @@ const publicPageUrl = getPublicUrl(slug);
                 ) : section.sectionKey === 'news_section' ? (
                   <div class="mt-2.5 space-y-2.5 bg-blue-50/40 border border-blue-200/70 rounded-xl p-3.5">
                     <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-bold text-[#0969da] uppercase tracking-wider font-mono flex items-center gap-1.5">
+                      <span class="text-[11px] font-bold text-[#0f563b] uppercase tracking-wider font-mono flex items-center gap-1.5">
                         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
                           <path d="M18 14h-8"/>
@@ -227,7 +227,7 @@ const publicPageUrl = getPublicUrl(slug);
                       </span>
                       <a
                         href="/admin/kabar"
-                        class="inline-flex items-center gap-1 text-[11px] font-bold text-[#0969da] hover:text-[#0752a8] bg-white px-2.5 py-1 rounded-lg border border-blue-200 shadow-2xs hover:bg-blue-50 transition-colors"
+                        class="inline-flex items-center gap-1 text-[11px] font-bold text-[#0f563b] hover:text-[#003933] bg-white px-2.5 py-1 rounded-lg border border-blue-200 shadow-2xs hover:bg-blue-50 transition-colors"
                       >
                         <span>Kelola Artikel &amp; Foto Warta</span>
                         <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -263,7 +263,7 @@ const publicPageUrl = getPublicUrl(slug);
                 ) : section.sectionKey === 'masjid_progress' ? (
                   <div class="mt-2.5 space-y-2 bg-blue-50/50 border border-blue-200/60 rounded-xl p-3">
                     <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-bold text-[#0969da] uppercase tracking-wider font-mono">
+                      <span class="text-[11px] font-bold text-[#0f563b] uppercase tracking-wider font-mono">
                         Target: {(section.content as any)?.targetLabel || 'Rp 1.310.753.350'}
                       </span>
                       <span class="text-[11px] font-mono text-slate-600">
@@ -277,14 +277,14 @@ const publicPageUrl = getPublicUrl(slug);
                 ) : section.sectionKey === 'gota_schemes' && Array.isArray((section.content as any)?.schemes) ? (
                   <div class="mt-2.5 space-y-2 bg-blue-50/50 border border-blue-200/60 rounded-xl p-3">
                     <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-bold text-[#0969da] uppercase tracking-wider font-mono">
+                      <span class="text-[11px] font-bold text-[#0f563b] uppercase tracking-wider font-mono">
                         Skema Orang Tua Asuh: {((section.content as any).schemes as any[]).length} Skema
                       </span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {((section.content as any).schemes as any[]).map((sch: any, sIdx: number) => (
                         <div class="flex items-center gap-2 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 shadow-2xs">
-                          <span class="w-5 h-5 rounded-md bg-blue-50 text-[#0969da] font-mono font-bold text-[11px] flex items-center justify-center shrink-0 border border-blue-200">
+                          <span class="w-5 h-5 rounded-md bg-blue-50 text-[#0f563b] font-mono font-bold text-[11px] flex items-center justify-center shrink-0 border border-blue-200">
                             {sIdx + 1}
                           </span>
                           <div class="min-w-0 flex-1 truncate">
@@ -323,7 +323,7 @@ const publicPageUrl = getPublicUrl(slug);
                           />
                         </div>
                         <div class="min-w-0 flex-1">
-                          <span class="text-[11px] font-bold text-[#0969da] block">Foto Terpasang</span>
+                          <span class="text-[11px] font-bold text-[#0f563b] block">Foto Terpasang</span>
                           <p class="text-[11px] text-slate-500 mt-0.5 mb-0">
                             Klik Ubah Teks &amp; Konten untuk mengganti foto ini
                           </p>
@@ -350,14 +350,14 @@ const publicPageUrl = getPublicUrl(slug);
                     data-section-id={section.id}
                     checked={section.isEnabled}
                   />
-                  <div class="w-10 h-5.5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-[#0969da]"></div>
+                  <div class="w-10 h-5.5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-[#0f563b]"></div>
                 </label>
               </div>
 
               <!-- Edit Button -->
               <button
                 type="button"
-                class="edit-section-btn inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 hover:text-[#0969da] border border-slate-300 hover:border-[#0969da]/60 rounded-xl text-xs font-semibold transition-all shadow-2xs cursor-pointer"
+                class="edit-section-btn inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 hover:text-[#0f563b] border border-slate-300 hover:border-[#0f563b]/60 rounded-xl text-xs font-semibold transition-all shadow-2xs cursor-pointer"
                 data-section-id={section.id}
                 data-section-title={section.title}
                 data-section-key={section.sectionKey}

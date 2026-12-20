@@ -71,7 +71,7 @@ const leadsMap: Record<string, { label: string; bg: string; text: string; border
   brosur_event: { label: 'Brosur & Event', bg: 'bg-cyan-50', text: 'text-cyan-700', border: 'border-cyan-200' },
   relasi_langsung: { label: 'Relasi Langsung', bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
   walk_in: { label: 'Walk-in', bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200' },
-  website_checkout: { label: 'Checkout Website', bg: 'bg-blue-50', text: 'text-[#0969da]', border: 'border-blue-200' },
+  website_checkout: { label: 'Checkout Website', bg: 'bg-blue-50', text: 'text-[#0f563b]', border: 'border-blue-200' },
 };
 
 const programMap: Record<string, string> = {
@@ -99,7 +99,7 @@ const programBadgeMap: Record<string, { bg: string; text: string; border: string
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-200">
       <div>
         <div class="flex items-center gap-2 mb-1">
-          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-[#0969da] border border-blue-200">
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-[#0f563b] border border-blue-200">
             Pusat Pengelolaan Dana GVF
           </span>
           <span class="text-slate-300 text-xs">&bull;</span>
@@ -119,7 +119,7 @@ const programBadgeMap: Record<string, { bg: string; text: string; border: string
           href="/donatur"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-2 h-9 px-3 rounded-md text-xs font-semibold bg-white border border-blue-200 text-[#0969da] hover:bg-blue-50 shadow-2xs transition-colors"
+          class="inline-flex items-center justify-center gap-2 h-9 px-3 rounded-md text-xs font-semibold bg-white border border-blue-200 text-[#0f563b] hover:bg-blue-50 shadow-2xs transition-colors"
           title="Buka Halaman Publik Donatur di Tab Baru"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -143,7 +143,7 @@ const programBadgeMap: Record<string, { bg: string; text: string; border: string
         <button
           type="button"
           id="btnOpenCreateDonation"
-          class="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-md text-xs font-semibold bg-[#0969da] text-white hover:bg-[#0752a8] shadow-xs transition-colors cursor-pointer"
+          class="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-md text-xs font-semibold bg-[#0f563b] text-white hover:bg-[#003933] shadow-xs transition-colors cursor-pointer"
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -172,7 +172,7 @@ const programBadgeMap: Record<string, { bg: string; text: string; border: string
         id="tabBtnDonatur"
         class={`tab-btn inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-lg transition-all cursor-pointer whitespace-nowrap ${
           !isAlokasiTab && !isTransaksiTab
-            ? 'border-b-2 border-[#0969da] text-[#0969da] bg-blue-50/50'
+            ? 'border-b-2 border-[#0f563b] text-[#0f563b] bg-blue-50/50'
             : 'border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
         }`}
       >
@@ -183,7 +183,7 @@ const programBadgeMap: Record<string, { bg: string; text: string; border: string
           <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
         </svg>
         <span>Data Donatur &amp; Penerimaan</span>
-        <span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-bold bg-blue-100 text-[#0969da]">
+        <span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-bold bg-blue-100 text-[#0f563b]">
           {verifiedDonations.length}
         </span>
       </button>
@@ -193,7 +193,7 @@ const programBadgeMap: Record<string, { bg: string; text: string; border: string
         id="tabBtnTransaksi"
         class={`tab-btn inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-lg transition-all cursor-pointer whitespace-nowrap ${
           isTransaksiTab
-            ? 'border-b-2 border-[#0969da] text-[#0969da] bg-blue-50/50'
+            ? 'border-b-2 border-[#0f563b] text-[#0f563b] bg-blue-50/50'
             : 'border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
         }`}
       >
@@ -214,7 +214,7 @@ const programBadgeMap: Record<string, { bg: string; text: string; border: string
         id="tabBtnAlokasi"
         class={`tab-btn inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-lg transition-all cursor-pointer whitespace-nowrap ${
           isAlokasiTab
-            ? 'border-b-2 border-[#0969da] text-[#0969da] bg-blue-50/50'
+            ? 'border-b-2 border-[#0f563b] text-[#0f563b] bg-blue-50/50'
             : 'border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
         }`}
       >

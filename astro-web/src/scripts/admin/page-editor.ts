@@ -530,7 +530,7 @@ export function initSectionEditor() {
         <div class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden" data-pkg-idx="${pIdx}">
           <div class="accordion-toggle-btn flex items-center justify-between px-4 py-3 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer select-none transition-colors" data-acc-group="pkg" data-acc-idx="${pIdx}">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-6 h-6 rounded-full bg-blue-50 text-[#0969da] font-bold text-xs flex items-center justify-center border border-blue-200 shrink-0">${pIdx + 1}</span>
+              <span class="w-6 h-6 rounded-full bg-blue-50 text-[#0f563b] font-bold text-xs flex items-center justify-center border border-blue-200 shrink-0">${pIdx + 1}</span>
               <span class="text-xs font-bold text-slate-900 truncate">${escapeAttr(pkg.title || 'Paket ' + (pIdx + 1))}</span>
               ${pkg.priceAmount ? `<span class="text-[11px] text-slate-500 shrink-0">(${escapeAttr(pkg.pricePrefix || '')}${escapeAttr(pkg.priceAmount)})</span>` : ''}
             </div>
@@ -546,30 +546,30 @@ export function initSectionEditor() {
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
               <div class="sm:col-span-2">
                 <label class="block text-[11px] font-medium text-slate-600 mb-1">Nama Paket</label>
-                <input type="text" class="pkg-field-title w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-[#0969da] outline-none" value="${escapeAttr(pkg.title)}" data-pkg-idx="${pIdx}" />
+                <input type="text" class="pkg-field-title w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-[#0f563b] outline-none" value="${escapeAttr(pkg.title)}" data-pkg-idx="${pIdx}" />
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 mb-1">Keterangan Singkat</label>
-                <input type="text" class="pkg-field-subtitle w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-[#0969da] outline-none" value="${escapeAttr(pkg.subtitle)}" data-pkg-idx="${pIdx}" />
+                <input type="text" class="pkg-field-subtitle w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-[#0f563b] outline-none" value="${escapeAttr(pkg.subtitle)}" data-pkg-idx="${pIdx}" />
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 mb-1">Nominal / Harga</label>
-                <input type="text" class="pkg-field-price w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-[#0969da] outline-none" value="${escapeAttr(pkg.priceAmount)}" data-pkg-idx="${pIdx}" placeholder="Contoh: 150.000" />
+                <input type="text" class="pkg-field-price w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-[#0f563b] outline-none" value="${escapeAttr(pkg.priceAmount)}" data-pkg-idx="${pIdx}" placeholder="Contoh: 150.000" />
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 mb-1">Satuan</label>
-                <input type="text" class="pkg-field-unit w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-[#0969da] outline-none" value="${escapeAttr(pkg.priceUnit)}" data-pkg-idx="${pIdx}" placeholder="Contoh: /paket atau /m²" />
+                <input type="text" class="pkg-field-unit w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-[#0f563b] outline-none" value="${escapeAttr(pkg.priceUnit)}" data-pkg-idx="${pIdx}" placeholder="Contoh: /paket atau /m²" />
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 mb-1">Estimasi Waktu</label>
-                <input type="text" class="pkg-field-est w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-[#0969da] outline-none" value="${escapeAttr(pkg.estimation)}" data-pkg-idx="${pIdx}" placeholder="Contoh: Estimasi: 30 Hari" />
+                <input type="text" class="pkg-field-est w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-[#0f563b] outline-none" value="${escapeAttr(pkg.estimation)}" data-pkg-idx="${pIdx}" placeholder="Contoh: Estimasi: 30 Hari" />
               </div>
             </div>
 
             <div class="pt-2 border-t border-slate-100">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-[11px] font-bold text-slate-700">Rincian Alokasi &amp; Manfaat Donasi:</span>
-                <button type="button" class="btn-add-deliv text-[11px] font-semibold text-[#0969da] hover:underline cursor-pointer flex items-center gap-1" data-pkg-idx="${pIdx}">
+                <button type="button" class="btn-add-deliv text-[11px] font-semibold text-[#0f563b] hover:underline cursor-pointer flex items-center gap-1" data-pkg-idx="${pIdx}">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                   <span>Tambah Poin</span>
                 </button>
@@ -582,10 +582,10 @@ export function initSectionEditor() {
                   <div class="flex items-start gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200/80">
                     <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <div>
-                        <input type="text" class="deliv-field-bold w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-900 font-semibold focus:border-[#0969da] outline-none" value="${escapeAttr(item.bold)}" data-pkg-idx="${pIdx}" data-deliv-idx="${dIdx}" placeholder="Judul poin" />
+                        <input type="text" class="deliv-field-bold w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-900 font-semibold focus:border-[#0f563b] outline-none" value="${escapeAttr(item.bold)}" data-pkg-idx="${pIdx}" data-deliv-idx="${dIdx}" placeholder="Judul poin" />
                       </div>
                       <div class="sm:col-span-2">
-                        <input type="text" class="deliv-field-text w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-700 focus:border-[#0969da] outline-none" value="${escapeAttr(item.text)}" data-pkg-idx="${pIdx}" data-deliv-idx="${dIdx}" placeholder="Penjelasan manfaat..." />
+                        <input type="text" class="deliv-field-text w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-700 focus:border-[#0f563b] outline-none" value="${escapeAttr(item.text)}" data-pkg-idx="${pIdx}" data-deliv-idx="${dIdx}" placeholder="Penjelasan manfaat..." />
                       </div>
                     </div>
                     <button type="button" class="btn-delete-deliv text-slate-400 hover:text-rose-600 p-1 rounded transition-colors shrink-0 cursor-pointer" data-pkg-idx="${pIdx}" data-deliv-idx="${dIdx}" title="Hapus Poin">
@@ -782,7 +782,7 @@ export function initSectionEditor() {
         <div class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden" data-slide-idx="${sIdx}">
           <div class="accordion-toggle-btn flex items-center justify-between px-4 py-3 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer select-none transition-colors" data-acc-group="slide" data-acc-idx="${sIdx}">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-6 h-6 rounded-full bg-blue-50 text-[#0969da] font-bold text-xs flex items-center justify-center border border-blue-200 shrink-0">${sIdx + 1}</span>
+              <span class="w-6 h-6 rounded-full bg-blue-50 text-[#0f563b] font-bold text-xs flex items-center justify-center border border-blue-200 shrink-0">${sIdx + 1}</span>
               <div class="min-w-0">
                 <span class="text-xs font-bold text-slate-900 block truncate">${escapeAttr(slide.label || 'Slide ' + (sIdx + 1))}</span>
                 ${plainTitle ? `<span class="text-[11px] text-slate-500 block truncate">${escapeAttr(plainTitle)}</span>` : ''}
@@ -806,12 +806,12 @@ export function initSectionEditor() {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nama Slide (Penanda Urutan)</label>
-                <input type="text" class="input-slide-label w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0969da] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none" value="${escapeAttr(slide.label)}" placeholder="Contoh: Global Village Fund" data-slide-idx="${sIdx}" />
+                <input type="text" class="input-slide-label w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0f563b] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none" value="${escapeAttr(slide.label)}" placeholder="Contoh: Global Village Fund" data-slide-idx="${sIdx}" />
               </div>
 
               <div>
                 <label class="block text-[11px] font-semibold text-slate-700 mb-1">Label Kecil di Atas Judul</label>
-                <input type="text" class="input-slide-badge w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0969da] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none" value="${escapeAttr(labelTop)}" placeholder="Contoh: GLOBAL VILLAGE FUND" data-slide-idx="${sIdx}" />
+                <input type="text" class="input-slide-badge w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0f563b] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none" value="${escapeAttr(labelTop)}" placeholder="Contoh: GLOBAL VILLAGE FUND" data-slide-idx="${sIdx}" />
               </div>
 
               <div class="sm:col-span-2">
@@ -819,7 +819,7 @@ export function initSectionEditor() {
                   <label class="block text-[11px] font-semibold text-slate-700">Judul Utama Slide</label>
                   <span class="text-[10px] text-slate-400">Tekan Enter jika ingin pindah baris</span>
                 </div>
-                <textarea rows="2" class="input-slide-title w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0969da] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none" placeholder="Tuliskan judul besar slide..." data-slide-idx="${sIdx}">${escapeAttr(htmlToLineBreaks(slide.title || ''))}</textarea>
+                <textarea rows="2" class="input-slide-title w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0f563b] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none" placeholder="Tuliskan judul besar slide..." data-slide-idx="${sIdx}">${escapeAttr(htmlToLineBreaks(slide.title || ''))}</textarea>
               </div>
 
               <div class="sm:col-span-2">
@@ -827,14 +827,14 @@ export function initSectionEditor() {
                   <label class="block text-[11px] font-semibold text-slate-700">Isi Teks / Penjelasan Slide</label>
                   <span class="text-[10px] text-slate-400">Tekan Enter 2 kali untuk membuat paragraf baru</span>
                 </div>
-                <textarea rows="5" class="input-slide-lead w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0969da] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none leading-relaxed" placeholder="Tuliskan penjelasan lengkap slide..." data-slide-idx="${sIdx}">${escapeAttr(slide.lead)}</textarea>
+                <textarea rows="5" class="input-slide-lead w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0f563b] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none leading-relaxed" placeholder="Tuliskan penjelasan lengkap slide..." data-slide-idx="${sIdx}">${escapeAttr(slide.lead)}</textarea>
               </div>
 
               <div class="sm:col-span-2 space-y-2 pt-1">
                 <div class="flex items-center justify-between">
                   <label class="block text-[11px] font-semibold text-slate-700">Foto Latar Belakang Slide</label>
                   <div class="flex items-center gap-1.5">
-                    <button type="button" class="btn-upload-slide-img inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#0969da] bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors cursor-pointer" data-slide-idx="${sIdx}">
+                    <button type="button" class="btn-upload-slide-img inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#0f563b] bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors cursor-pointer" data-slide-idx="${sIdx}">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
                       <span>${slide.image ? 'Ganti Foto' : 'Pilih Foto'}</span>
                     </button>
@@ -861,30 +861,30 @@ export function initSectionEditor() {
               <!-- Tombol 1 -->
               <div>
                 <label class="block text-[11px] font-semibold text-slate-700 mb-1">Teks Tombol Utama</label>
-                <input type="text" class="input-slide-btn1-text w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0969da] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none" value="${escapeAttr(btn1Text)}" placeholder="Contoh: Kenali GVF" data-slide-idx="${sIdx}" />
+                <input type="text" class="input-slide-btn1-text w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0f563b] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none" value="${escapeAttr(btn1Text)}" placeholder="Contoh: Kenali GVF" data-slide-idx="${sIdx}" />
               </div>
               <div>
                 <label class="block text-[11px] font-semibold text-slate-700 mb-1">Tujuan Tombol Utama</label>
-                <select class="select-slide-btn1-href w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0969da] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none cursor-pointer" data-slide-idx="${sIdx}">
+                <select class="select-slide-btn1-href w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0f563b] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none cursor-pointer" data-slide-idx="${sIdx}">
                   ${buildLinkSelectOptionsHtml(btn1Href, false)}
                 </select>
                 <div class="slide-btn1-custom-wrap mt-1.5 ${btn1Custom ? '' : 'hidden'}" data-slide-idx="${sIdx}">
-                  <input type="text" class="input-slide-btn1-href w-full bg-white border border-slate-300 focus:border-[#0969da] rounded-lg px-2.5 py-1.5 text-xs text-slate-900 outline-none" value="${escapeAttr(btn1Href)}" placeholder="Contoh: https://wa.me/6281226832326" data-slide-idx="${sIdx}" />
+                  <input type="text" class="input-slide-btn1-href w-full bg-white border border-slate-300 focus:border-[#0f563b] rounded-lg px-2.5 py-1.5 text-xs text-slate-900 outline-none" value="${escapeAttr(btn1Href)}" placeholder="Contoh: https://wa.me/6281226832326" data-slide-idx="${sIdx}" />
                 </div>
               </div>
 
               <!-- Tombol 2 -->
               <div>
                 <label class="block text-[11px] font-semibold text-slate-700 mb-1">Teks Tombol Kedua <span class="text-slate-400 font-normal">(Opsional)</span></label>
-                <input type="text" class="input-slide-btn2-text w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0969da] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none" value="${escapeAttr(btn2Text)}" placeholder="Contoh: Ambil Bagian" data-slide-idx="${sIdx}" />
+                <input type="text" class="input-slide-btn2-text w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0f563b] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none" value="${escapeAttr(btn2Text)}" placeholder="Contoh: Ambil Bagian" data-slide-idx="${sIdx}" />
               </div>
               <div>
                 <label class="block text-[11px] font-semibold text-slate-700 mb-1">Tujuan Tombol Kedua</label>
-                <select class="select-slide-btn2-href w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0969da] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none cursor-pointer" data-slide-idx="${sIdx}">
+                <select class="select-slide-btn2-href w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0f563b] rounded-lg px-2.5 py-2 text-xs text-slate-900 outline-none cursor-pointer" data-slide-idx="${sIdx}">
                   ${buildLinkSelectOptionsHtml(btn2Href, true)}
                 </select>
                 <div class="slide-btn2-custom-wrap mt-1.5 ${btn2Custom ? '' : 'hidden'}" data-slide-idx="${sIdx}">
-                  <input type="text" class="input-slide-btn2-href w-full bg-white border border-slate-300 focus:border-[#0969da] rounded-lg px-2.5 py-1.5 text-xs text-slate-900 outline-none" value="${escapeAttr(btn2Href)}" placeholder="Contoh: https://wa.me/6281226832326" data-slide-idx="${sIdx}" />
+                  <input type="text" class="input-slide-btn2-href w-full bg-white border border-slate-300 focus:border-[#0f563b] rounded-lg px-2.5 py-1.5 text-xs text-slate-900 outline-none" value="${escapeAttr(btn2Href)}" placeholder="Contoh: https://wa.me/6281226832326" data-slide-idx="${sIdx}" />
                 </div>
               </div>
             </div>
@@ -1201,9 +1201,9 @@ export function initSectionEditor() {
           (item: any, idx: number) => `
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5 relative" data-showcase-idx="${idx}">
           <div class="flex items-center justify-between pb-1.5 border-b border-slate-200">
-            <span class="text-[11px] font-bold text-[#0969da]">Kartu ${idx + 1}</span>
+            <span class="text-[11px] font-bold text-[#0f563b]">Kartu ${idx + 1}</span>
             <div class="flex items-center gap-1.5">
-              <button type="button" class="btn-upload-showcase text-[11px] px-2 py-0.5 bg-white border border-slate-200 hover:border-[#0969da] text-[#0969da] rounded font-medium cursor-pointer" data-showcase-idx="${idx}">
+              <button type="button" class="btn-upload-showcase text-[11px] px-2 py-0.5 bg-white border border-slate-200 hover:border-[#0f563b] text-[#0f563b] rounded font-medium cursor-pointer" data-showcase-idx="${idx}">
                 Ganti Foto
               </button>
               <button type="button" class="btn-delete-showcase-img text-[11px] px-2 py-0.5 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-600 rounded font-medium cursor-pointer ${item.image ? '' : 'hidden'}" data-showcase-idx="${idx}">
@@ -1217,9 +1217,9 @@ export function initSectionEditor() {
               <div class="text-[10px] text-slate-400 text-center p-1 leading-tight ${item.image ? 'hidden' : ''}">Belum ada foto</div>
             </div>
             <div class="min-w-0 flex-1 space-y-1.5">
-              <input type="text" class="showcase-field-tag w-full bg-white border border-slate-200 rounded px-2 py-1 text-[11px] font-semibold text-blue-700 uppercase focus:border-[#0969da] outline-none" value="${escapeAttr(item.tag)}" placeholder="Label singkat" data-showcase-idx="${idx}" />
-              <input type="text" class="showcase-field-name w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs font-bold text-slate-800 focus:border-[#0969da] outline-none" value="${escapeAttr(item.name)}" placeholder="Judul Foto" data-showcase-idx="${idx}" />
-              <input type="text" class="showcase-field-cat w-full bg-white border border-slate-200 rounded px-2 py-1 text-[11px] text-slate-600 focus:border-[#0969da] outline-none" value="${escapeAttr(item.category)}" placeholder="Kategori" data-showcase-idx="${idx}" />
+              <input type="text" class="showcase-field-tag w-full bg-white border border-slate-200 rounded px-2 py-1 text-[11px] font-semibold text-blue-700 uppercase focus:border-[#0f563b] outline-none" value="${escapeAttr(item.tag)}" placeholder="Label singkat" data-showcase-idx="${idx}" />
+              <input type="text" class="showcase-field-name w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs font-bold text-slate-800 focus:border-[#0f563b] outline-none" value="${escapeAttr(item.name)}" placeholder="Judul Foto" data-showcase-idx="${idx}" />
+              <input type="text" class="showcase-field-cat w-full bg-white border border-slate-200 rounded px-2 py-1 text-[11px] text-slate-600 focus:border-[#0f563b] outline-none" value="${escapeAttr(item.category)}" placeholder="Kategori" data-showcase-idx="${idx}" />
             </div>
           </div>
         </div>
@@ -1234,8 +1234,8 @@ export function initSectionEditor() {
           (vb: any, idx: number) => `
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5" data-vb-idx="${idx}">
           <span class="text-[10px] font-bold text-slate-500">Keunggulan #${idx + 1}</span>
-          <input type="text" class="vb-field-title w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs font-semibold text-slate-900 focus:border-[#0969da] outline-none" value="${escapeAttr(vb.title)}" placeholder="Judul Keunggulan" data-vb-idx="${idx}" />
-          <textarea rows="2" class="vb-field-desc w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-600 focus:border-[#0969da] outline-none leading-relaxed" placeholder="Penjelasan singkat" data-vb-idx="${idx}">${escapeAttr(vb.description)}</textarea>
+          <input type="text" class="vb-field-title w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs font-semibold text-slate-900 focus:border-[#0f563b] outline-none" value="${escapeAttr(vb.title)}" placeholder="Judul Keunggulan" data-vb-idx="${idx}" />
+          <textarea rows="2" class="vb-field-desc w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-600 focus:border-[#0f563b] outline-none leading-relaxed" placeholder="Penjelasan singkat" data-vb-idx="${idx}">${escapeAttr(vb.description)}</textarea>
         </div>
       `
         )
@@ -1247,10 +1247,10 @@ export function initSectionEditor() {
         .map(
           (g: string, idx: number) => `
         <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg p-2" data-g-idx="${idx}">
-          <span class="w-5 h-5 rounded-full bg-blue-50 text-[#0969da] flex items-center justify-center shrink-0">
+          <span class="w-5 h-5 rounded-full bg-blue-50 text-[#0f563b] flex items-center justify-center shrink-0">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
           </span>
-          <input type="text" class="g-field-text flex-1 bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-800 focus:border-[#0969da] outline-none" value="${escapeAttr(g)}" data-g-idx="${idx}" />
+          <input type="text" class="g-field-text flex-1 bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-800 focus:border-[#0f563b] outline-none" value="${escapeAttr(g)}" data-g-idx="${idx}" />
           <button type="button" class="btn-delete-g text-slate-400 hover:text-rose-600 p-1 cursor-pointer" data-g-idx="${idx}">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
@@ -1274,9 +1274,9 @@ export function initSectionEditor() {
       <div class="bg-white rounded-xl border border-slate-200 overflow-hidden" data-ms-idx="${idx}">
         <div class="accordion-toggle-btn flex items-center justify-between px-3.5 py-2.5 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer select-none" data-acc-group="ms" data-acc-idx="${idx}">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="w-5 h-5 rounded-md bg-blue-50 text-[#0969da] font-bold text-xs flex items-center justify-center border border-blue-200 shrink-0">${idx + 1}</span>
+            <span class="w-5 h-5 rounded-md bg-blue-50 text-[#0f563b] font-bold text-xs flex items-center justify-center border border-blue-200 shrink-0">${idx + 1}</span>
             <span class="text-xs font-bold text-slate-800 truncate">${escapeAttr(ms.title || 'Tahapan #' + (idx + 1))}</span>
-            ${ms.status ? `<span class="text-[11px] text-[#0969da] font-semibold shrink-0">${escapeAttr(ms.status)}</span>` : ''}
+            ${ms.status ? `<span class="text-[11px] text-[#0f563b] font-semibold shrink-0">${escapeAttr(ms.status)}</span>` : ''}
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" class="btn-delete-masjid-ms accordion-no-toggle text-slate-400 hover:text-rose-600 p-1 cursor-pointer" data-ms-idx="${idx}">
@@ -1286,9 +1286,9 @@ export function initSectionEditor() {
           </div>
         </div>
         <div class="accordion-body p-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2 ${isOpen ? '' : 'hidden'}">
-          <input type="text" class="ms-field-title bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 outline-none focus:border-[#0969da]" value="${escapeAttr(ms.title)}" placeholder="Nama Tahapan" data-ms-idx="${idx}" />
-          <input type="text" class="ms-field-status bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-[#0969da]" value="${escapeAttr(ms.status)}" placeholder="Status (Contoh: Selesai 100%)" data-ms-idx="${idx}" />
-          <input type="text" class="ms-field-detail sm:col-span-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-[#0969da]" value="${escapeAttr(ms.detail)}" placeholder="Keterangan pekerjaan..." data-ms-idx="${idx}" />
+          <input type="text" class="ms-field-title bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 outline-none focus:border-[#0f563b]" value="${escapeAttr(ms.title)}" placeholder="Nama Tahapan" data-ms-idx="${idx}" />
+          <input type="text" class="ms-field-status bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-[#0f563b]" value="${escapeAttr(ms.status)}" placeholder="Status (Contoh: Selesai 100%)" data-ms-idx="${idx}" />
+          <input type="text" class="ms-field-detail sm:col-span-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-[#0f563b]" value="${escapeAttr(ms.detail)}" placeholder="Keterangan pekerjaan..." data-ms-idx="${idx}" />
         </div>
       </div>
     `;
@@ -1306,7 +1306,7 @@ export function initSectionEditor() {
       <div class="bg-white rounded-xl border border-slate-200 overflow-hidden" data-gs-idx="${idx}">
         <div class="accordion-toggle-btn flex items-center justify-between px-3.5 py-2.5 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer select-none" data-acc-group="gs" data-acc-idx="${idx}">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="w-5 h-5 rounded-md bg-blue-50 text-[#0969da] font-bold text-xs flex items-center justify-center border border-blue-200 shrink-0">${idx + 1}</span>
+            <span class="w-5 h-5 rounded-md bg-blue-50 text-[#0f563b] font-bold text-xs flex items-center justify-center border border-blue-200 shrink-0">${idx + 1}</span>
             <span class="text-xs font-bold text-slate-800 truncate">${escapeAttr(sch.title || 'Skema #' + (idx + 1))}</span>
             ${sch.amount ? `<span class="text-[11px] text-slate-500 shrink-0">(${escapeAttr(sch.amount)})</span>` : ''}
           </div>
@@ -1318,10 +1318,10 @@ export function initSectionEditor() {
           </div>
         </div>
         <div class="accordion-body p-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2 ${isOpen ? '' : 'hidden'}">
-          <input type="text" class="gs-field-title bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 outline-none focus:border-[#0969da]" value="${escapeAttr(sch.title)}" placeholder="Nama Skema" data-gs-idx="${idx}" />
-          <input type="text" class="gs-field-amount bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-[#0969da]" value="${escapeAttr(sch.amount)}" placeholder="Rp 300.000" data-gs-idx="${idx}" />
-          <input type="text" class="gs-field-period bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-[#0969da]" value="${escapeAttr(sch.period)}" placeholder="per bulan" data-gs-idx="${idx}" />
-          <textarea rows="2" class="gs-field-desc sm:col-span-3 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-[#0969da]" placeholder="Manfaat dukungan untuk santri..." data-gs-idx="${idx}">${escapeAttr(sch.desc)}</textarea>
+          <input type="text" class="gs-field-title bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 outline-none focus:border-[#0f563b]" value="${escapeAttr(sch.title)}" placeholder="Nama Skema" data-gs-idx="${idx}" />
+          <input type="text" class="gs-field-amount bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-[#0f563b]" value="${escapeAttr(sch.amount)}" placeholder="Rp 300.000" data-gs-idx="${idx}" />
+          <input type="text" class="gs-field-period bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-[#0f563b]" value="${escapeAttr(sch.period)}" placeholder="per bulan" data-gs-idx="${idx}" />
+          <textarea rows="2" class="gs-field-desc sm:col-span-3 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-[#0f563b]" placeholder="Manfaat dukungan untuk santri..." data-gs-idx="${idx}">${escapeAttr(sch.desc)}</textarea>
         </div>
       </div>
     `;
@@ -1349,7 +1349,7 @@ export function initSectionEditor() {
       <div class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden" data-faq-idx="${idx}">
         <div class="accordion-toggle-btn flex items-center justify-between px-3.5 py-2.5 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer select-none" data-acc-group="faq" data-acc-idx="${idx}">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="w-5 h-5 rounded-md bg-blue-50 text-[#0969da] font-bold text-xs flex items-center justify-center border border-blue-200 shrink-0">${idx + 1}</span>
+            <span class="w-5 h-5 rounded-md bg-blue-50 text-[#0f563b] font-bold text-xs flex items-center justify-center border border-blue-200 shrink-0">${idx + 1}</span>
             <span class="text-xs font-bold text-slate-800 truncate">${escapeAttr(faq.question || 'Pertanyaan #' + (idx + 1))}</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -1362,11 +1362,11 @@ export function initSectionEditor() {
         <div class="accordion-body p-3.5 space-y-2 border-t border-slate-100 ${isOpen ? '' : 'hidden'}">
           <div>
             <label class="block text-[11px] font-semibold text-slate-700 mb-1">Pertanyaan</label>
-            <input type="text" class="faq-field-q w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-semibold focus:bg-white focus:border-[#0969da] outline-none" value="${escapeAttr(faq.question)}" data-faq-idx="${idx}" placeholder="Tuliskan pertanyaan..." />
+            <input type="text" class="faq-field-q w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-semibold focus:bg-white focus:border-[#0f563b] outline-none" value="${escapeAttr(faq.question)}" data-faq-idx="${idx}" placeholder="Tuliskan pertanyaan..." />
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-700 mb-1">Jawaban</label>
-            <textarea rows="3" class="faq-field-a w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 leading-relaxed focus:bg-white focus:border-[#0969da] outline-none" data-faq-idx="${idx}" placeholder="Tuliskan jawaban...">${escapeAttr(faq.answer)}</textarea>
+            <textarea rows="3" class="faq-field-a w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 leading-relaxed focus:bg-white focus:border-[#0f563b] outline-none" data-faq-idx="${idx}" placeholder="Tuliskan jawaban...">${escapeAttr(faq.answer)}</textarea>
           </div>
         </div>
       </div>

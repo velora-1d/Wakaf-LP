@@ -45,7 +45,7 @@ const ALL_MENUS = [
 ];
 
 const roleBadges: Record<string, { bg: string; text: string; border: string }> = {
-  superadmin: { bg: 'bg-blue-50', text: 'text-[#0969da]', border: 'border-blue-200' },
+  superadmin: { bg: 'bg-blue-50', text: 'text-[#0f563b]', border: 'border-blue-200' },
   bendahara: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
   editor_konten: { bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200' },
   staf_lapangan: { bg: 'bg-amber-50', text: 'text-amber-800', border: 'border-amber-200' },
@@ -58,7 +58,7 @@ const roleBadges: Record<string, { bg: string; text: string; border: string }> =
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-200">
       <div>
         <div class="flex items-center gap-2 mb-1">
-          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-[#0969da] border border-blue-200">
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-[#0f563b] border border-blue-200">
             Sistem Keamanan &amp; Wewenang (RBAC)
           </span>
           <span class="text-slate-300 text-xs">&bull;</span>
@@ -81,7 +81,7 @@ const roleBadges: Record<string, { bg: string; text: string; border: string }> =
         id="tabBtnRoles"
         class={`tab-btn inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-lg transition-all cursor-pointer ${
           !isUsersTab
-            ? 'active border-b-2 border-[#0969da] text-[#0969da] bg-blue-50/50'
+            ? 'active border-b-2 border-[#0f563b] text-[#0f563b] bg-blue-50/50'
             : 'border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
         }`}
       >
@@ -96,7 +96,7 @@ const roleBadges: Record<string, { bg: string; text: string; border: string }> =
         id="tabBtnUsers"
         class={`tab-btn inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-lg transition-all cursor-pointer ${
           isUsersTab
-            ? 'active border-b-2 border-[#0969da] text-[#0969da] bg-blue-50/50'
+            ? 'active border-b-2 border-[#0f563b] text-[#0f563b] bg-blue-50/50'
             : 'border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
         }`}
       >
@@ -150,7 +150,7 @@ const roleBadges: Record<string, { bg: string; text: string; border: string }> =
                   </button>
                   <button
                     type="button"
-                    class="btn-save-role h-7 px-3 rounded bg-[#0969da] hover:bg-[#0752a8] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer flex items-center gap-1.5"
+                    class="btn-save-role h-7 px-3 rounded bg-[#0f563b] hover:bg-[#003933] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer flex items-center gap-1.5"
                     data-target-role={r.roleKey}
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -173,14 +173,14 @@ const roleBadges: Record<string, { bg: string; text: string; border: string }> =
                       <label class="flex items-start gap-2.5 p-3 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-blue-50/40 hover:border-blue-200 transition-colors cursor-pointer select-none">
                         <input
                           type="checkbox"
-                          class="role-menu-checkbox h-4 w-4 mt-0.5 rounded border-slate-300 text-[#0969da] focus:ring-1 focus:ring-[#0969da] cursor-pointer shrink-0"
+                          class="role-menu-checkbox h-4 w-4 mt-0.5 rounded border-slate-300 text-[#0f563b] focus:ring-1 focus:ring-[#0f563b] cursor-pointer shrink-0"
                           data-role={r.roleKey}
                           data-menu={menu.key}
                           checked={isChecked}
                         />
                         <div class="min-w-0">
                           <span class="text-xs font-bold text-slate-800 block leading-tight">{menu.name}</span>
-                          <span class="text-[10px] text-[#0969da] font-mono block mt-0.5">{menu.category}</span>
+                          <span class="text-[10px] text-[#0f563b] font-mono block mt-0.5">{menu.category}</span>
                           <span class="text-[11px] text-slate-400 block mt-1 leading-tight line-clamp-2">{menu.desc}</span>
                         </div>
                       </label>
@@ -207,7 +207,7 @@ const roleBadges: Record<string, { bg: string; text: string; border: string }> =
           <button
             type="button"
             id="btnOpenCreateUser"
-            class="h-8 px-3.5 rounded-md bg-[#0969da] hover:bg-[#0752a8] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 self-start sm:self-auto"
+            class="h-8 px-3.5 rounded-md bg-[#0f563b] hover:bg-[#003933] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 self-start sm:self-auto"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -263,7 +263,7 @@ const roleBadges: Record<string, { bg: string; text: string; border: string }> =
                       <div class="inline-flex items-center gap-1.5 justify-end">
                         <button
                           type="button"
-                          class="btn-edit-user-account h-7 px-2.5 rounded border border-blue-200 bg-blue-50/70 hover:bg-[#0969da] text-[#0969da] hover:text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1"
+                          class="btn-edit-user-account h-7 px-2.5 rounded border border-blue-200 bg-blue-50/70 hover:bg-[#0f563b] text-[#0f563b] hover:text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1"
                           data-user-id={u.id}
                           data-user-username={u.username}
                           data-user-name={u.name}

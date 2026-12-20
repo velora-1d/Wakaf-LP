@@ -45,7 +45,7 @@ const {
     <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
       <div class="flex items-center justify-between pb-2">
         <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Penghimpunan</span>
-        <div class="w-7 h-7 rounded-md bg-blue-50 text-[#0969da] flex items-center justify-center">
+        <div class="w-7 h-7 rounded-md bg-blue-50 text-[#0f563b] flex items-center justify-center">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="12" y1="1" x2="12" y2="23"></line>
             <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
@@ -171,7 +171,7 @@ const {
               type="text"
               id="inputNominalMin"
               placeholder="Min"
-              class="h-7 w-20 sm:w-24 rounded border border-slate-200 bg-slate-50/60 px-2 py-0.5 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-[#0969da] focus:outline-none focus:ring-1 focus:ring-[#0969da]"
+              class="h-7 w-20 sm:w-24 rounded border border-slate-200 bg-slate-50/60 px-2 py-0.5 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-[#0f563b] focus:outline-none focus:ring-1 focus:ring-[#0f563b]"
               title="Nominal Minimum (contoh: 50.000)"
             />
             <span class="text-slate-300 font-bold select-none">-</span>
@@ -179,7 +179,7 @@ const {
               type="text"
               id="inputNominalMax"
               placeholder="Max"
-              class="h-7 w-20 sm:w-24 rounded border border-slate-200 bg-slate-50/60 px-2 py-0.5 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-[#0969da] focus:outline-none focus:ring-1 focus:ring-[#0969da]"
+              class="h-7 w-20 sm:w-24 rounded border border-slate-200 bg-slate-50/60 px-2 py-0.5 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-[#0f563b] focus:outline-none focus:ring-1 focus:ring-[#0f563b]"
               title="Nominal Maksimum (contoh: 1.000.000)"
             />
           </div>
@@ -196,7 +196,7 @@ const {
         <!-- Filter Kalender & Rentang Tanggal (Hari / Minggu / Bulan / Tahun / Custom Range) -->
         <div class="flex flex-wrap items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50/60 p-1 shadow-2xs">
           <div class="flex items-center gap-1" role="group" aria-label="Preset rentang waktu donasi">
-            <button type="button" class="donatur-period-pill h-7 px-2.5 rounded text-[11px] font-semibold bg-[#0969da] text-white cursor-pointer transition-colors" data-period="all">Semua</button>
+            <button type="button" class="donatur-period-pill h-7 px-2.5 rounded text-[11px] font-semibold bg-[#0f563b] text-white cursor-pointer transition-colors" data-period="all">Semua</button>
             <button type="button" class="donatur-period-pill h-7 px-2.5 rounded text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer transition-colors" data-period="today">Hari</button>
             <button type="button" class="donatur-period-pill h-7 px-2.5 rounded text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer transition-colors" data-period="week">Minggu</button>
             <button type="button" class="donatur-period-pill h-7 px-2.5 rounded text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer transition-colors" data-period="month">Bulan</button>
@@ -208,7 +208,7 @@ const {
               id="donaturDateStart"
               aria-label="Dari tanggal"
               title="Dari tanggal"
-              class="h-7 rounded border border-slate-200 bg-white px-2 text-[11px] text-slate-700 focus:border-[#0969da] focus:outline-none cursor-pointer"
+              class="h-7 rounded border border-slate-200 bg-white px-2 text-[11px] text-slate-700 focus:border-[#0f563b] focus:outline-none cursor-pointer"
             />
             <span class="text-[11px] text-slate-400 font-semibold">s/d</span>
             <input
@@ -216,7 +216,7 @@ const {
               id="donaturDateEnd"
               aria-label="Sampai tanggal"
               title="Sampai tanggal"
-              class="h-7 rounded border border-slate-200 bg-white px-2 text-[11px] text-slate-700 focus:border-[#0969da] focus:outline-none cursor-pointer"
+              class="h-7 rounded border border-slate-200 bg-white px-2 text-[11px] text-slate-700 focus:border-[#0f563b] focus:outline-none cursor-pointer"
             />
           </div>
         </div>
@@ -234,7 +234,7 @@ const {
     <!-- Bulk Action Bar (Hidden by default, shown when items checked) -->
     <div id="bulkActionBar" class="hidden items-center justify-between p-2 rounded-md bg-blue-50/70 border border-blue-200 text-xs">
       <div class="flex items-center gap-2 text-slate-800 font-medium">
-        <span id="selectedCountText" class="font-bold text-[#0969da]">0</span>
+        <span id="selectedCountText" class="font-bold text-[#0f563b]">0</span>
         <span>transaksi dipilih</span>
       </div>
       <div class="flex items-center gap-2">
@@ -263,7 +263,7 @@ const {
               <input
                 type="checkbox"
                 id="selectAllCheckbox"
-                class="h-3.5 w-3.5 rounded border-slate-300 text-[#0969da] focus:ring-1 focus:ring-[#0969da] cursor-pointer"
+                class="h-3.5 w-3.5 rounded border-slate-300 text-[#0f563b] focus:ring-1 focus:ring-[#0f563b] cursor-pointer"
                 title="Pilih Semua"
               />
             </th>
@@ -329,7 +329,7 @@ const {
                   <td class="w-10 px-3 py-3 text-center">
                     <input
                       type="checkbox"
-                      class="row-checkbox h-3.5 w-3.5 rounded border-slate-300 text-[#0969da] focus:ring-1 focus:ring-[#0969da] cursor-pointer"
+                      class="row-checkbox h-3.5 w-3.5 rounded border-slate-300 text-[#0f563b] focus:ring-1 focus:ring-[#0f563b] cursor-pointer"
                       data-id={d.id}
                     />
                   </td>
@@ -351,7 +351,7 @@ const {
                       <span class="font-semibold text-slate-900">{d.donor.namaLengkap}</span>
                       <span class={`inline-flex px-1.5 py-0.5 rounded text-[10px] font-semibold border ${
                         d.donor.tipeDonatur === 'korporasi'
-                          ? 'bg-blue-50 text-[#0969da] border-blue-200'
+                          ? 'bg-blue-50 text-[#0f563b] border-blue-200'
                           : 'bg-slate-100 text-slate-600 border-slate-200'
                       }`}>
                         {d.donor.tipeDonatur}
@@ -379,7 +379,7 @@ const {
                   <td class="px-3 py-3">
                     <span class="font-medium text-slate-900 block">{programName}</span>
                     {d.atasNamaNiat && (
-                      <span class="text-[11px] text-[#0969da] block">Niat: {d.atasNamaNiat}</span>
+                      <span class="text-[11px] text-[#0f563b] block">Niat: {d.atasNamaNiat}</span>
                     )}
                     {d.doaDonatur && (
                       <span class="text-[11px] text-slate-500 italic block truncate max-w-[200px]" title={d.doaDonatur}>
@@ -414,7 +414,7 @@ const {
                     {d.buktiTransferUrl ? (
                       <button
                         type="button"
-                        class="btn-view-proof flex items-center gap-1 text-[11px] font-semibold text-[#0969da] hover:underline mt-1 cursor-pointer"
+                        class="btn-view-proof flex items-center gap-1 text-[11px] font-semibold text-[#0f563b] hover:underline mt-1 cursor-pointer"
                         data-proof-url={d.buktiTransferUrl}
                         data-kode={d.kodeTransaksi}
                       >
@@ -505,7 +505,7 @@ const {
                       <!-- Edit Transaksi & Profil Donatur -->
                       <button
                         type="button"
-                        class="h-7 w-7 rounded bg-blue-50 border border-blue-200 text-[#0969da] hover:bg-[#0969da] hover:text-white transition-colors inline-flex items-center justify-center cursor-pointer shadow-2xs"
+                        class="h-7 w-7 rounded bg-blue-50 border border-blue-200 text-[#0f563b] hover:bg-[#0f563b] hover:text-white transition-colors inline-flex items-center justify-center cursor-pointer shadow-2xs"
                         data-action="edit"
                         data-id={d.id}
                         data-json={JSON.stringify({

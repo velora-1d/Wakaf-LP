@@ -463,16 +463,16 @@ export function setupKabarManager() {
 
   function setActiveAdminTab(isLaporan: boolean) {
     if (isLaporan) {
-      tabBtnLaporan?.classList.add('border-[#0969da]', 'text-[#0969da]', 'bg-blue-50/50');
+      tabBtnLaporan?.classList.add('border-[#0f563b]', 'text-[#0f563b]', 'bg-blue-50/50');
       tabBtnLaporan?.classList.remove('border-transparent', 'text-slate-500');
-      tabBtnKabar?.classList.remove('border-[#0969da]', 'text-[#0969da]', 'bg-blue-50/50');
+      tabBtnKabar?.classList.remove('border-[#0f563b]', 'text-[#0f563b]', 'bg-blue-50/50');
       tabBtnKabar?.classList.add('border-transparent', 'text-slate-500');
       tabContentLaporan?.classList.remove('hidden');
       tabContentKabar?.classList.add('hidden');
     } else {
-      tabBtnKabar?.classList.add('border-[#0969da]', 'text-[#0969da]', 'bg-blue-50/50');
+      tabBtnKabar?.classList.add('border-[#0f563b]', 'text-[#0f563b]', 'bg-blue-50/50');
       tabBtnKabar?.classList.remove('border-transparent', 'text-slate-500');
-      tabBtnLaporan?.classList.remove('border-[#0969da]', 'text-[#0969da]', 'bg-blue-50/50');
+      tabBtnLaporan?.classList.remove('border-[#0f563b]', 'text-[#0f563b]', 'bg-blue-50/50');
       tabBtnLaporan?.classList.add('border-transparent', 'text-slate-500');
       tabContentKabar?.classList.remove('hidden');
       tabContentLaporan?.classList.add('hidden');
