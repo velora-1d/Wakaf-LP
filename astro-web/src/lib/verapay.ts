@@ -24,12 +24,22 @@ export async function veraPayRequest(path: string, body?: unknown): Promise<any>
   let response: Response;
   try {
     response = await fetch(config.api + path, {
-      method: body === undefined ? 'GET' : 'POST', redirect: 'error', signal: AbortSignal.timeout(10000),
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: `Bearer ${config.key}`, 'X-API-Key': config.key },
+      method: body === undefined ? 'GET' : 'POST', redirect: 'error', signal: AbortSignal.timeout(15000),
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-API-Key': config.key },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
   } catch { throw new CheckoutError('VeraPay belum dapat dihubungi. Silakan coba lagi; jangan membayar dua kali.', 502); }
-  if (!response.ok) throw new CheckoutError('Tagihan VeraPay belum berhasil disiapkan. Silakan coba lagi.', 502);
+  if (!response.ok) {
+    let providerError = '';
+    try {
+      const errBody = await response.json();
+      providerError = String(errBody?.error || errBody?.message || '').slice(0, 200);
+    } catch { /* ignore non-JSON body */ }
+    console.error(`[verapay] ${body === undefined ? 'GET' : 'POST'} ${path} failed: HTTP ${response.status}${providerError ? ` — ${providerError}` : ''}`);
+    if (response.status === 401) throw new CheckoutError('Autentikasi VeraPay ditolak. Silakan hubungi layanan donatur.', 502);
+    if (response.status === 403) throw new CheckoutError('Akses proyek VeraPay tidak aktif atau tidak sesuai. Silakan hubungi layanan donatur.', 502);
+    throw new CheckoutError('Tagihan VeraPay belum berhasil disiapkan. Silakan coba lagi.', 502);
+  }
   try { return await response.json(); } catch { throw new CheckoutError('Respons VeraPay tidak valid.', 502); }
 }
 export function paymentUrl(value: unknown): string {

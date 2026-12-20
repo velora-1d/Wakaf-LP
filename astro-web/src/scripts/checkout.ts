@@ -43,7 +43,13 @@ if (form) {
   } catch { /* Start with the visible defaults if storage is unavailable. */ }
   const url = new URL(location.href);
   if (url.searchParams.has('paket') && [...select.options].some(p => p.value === url.searchParams.get('paket'))) select.value = url.searchParams.get('paket')!;
-  if (url.searchParams.get('mode') === 'custom') form.querySelector<HTMLInputElement>('input[value="custom"]')!.checked = true;
+  const nominalParam = (url.searchParams.get('nominal') || '').trim();
+  if (/^\d+$/.test(nominalParam) && Number(nominalParam) >= 10000) {
+    form.querySelector<HTMLInputElement>('input[value="custom"]')!.checked = true;
+    amount.value = nominalParam;
+  } else if (url.searchParams.get('mode') === 'custom') {
+    form.querySelector<HTMLInputElement>('input[value="custom"]')!.checked = true;
+  }
   displayTotal();
   form.addEventListener('input', () => {
     displayTotal();

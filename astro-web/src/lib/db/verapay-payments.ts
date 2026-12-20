@@ -22,23 +22,16 @@ export async function prepareVeraPayPayment(token: string) {
     if (!existing) await tx.insert(checkoutPayments).values({ tokenHash: row.session.tokenHash, orderId, projectId: config.project });
     const [person] = await tx.select().from(donors).where(eq(donors.id, row.donation.donorId));
     if (!person || !session) throw new CheckoutError('Data donasi tidak ditemukan.', 404);
-    let invoice;
-    try {
-      const customerEmail =
-        person.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(person.email.trim())
-          ? person.email.trim()
-          : 'donatur@globalvillagefund.org';
-      const result = await veraPayRequest('/pay', {
-        project_id: config.project, order_id: orderId, gross_amount: session.snapshot.amount,
-        customer_name: person.namaLengkap, customer_email: customerEmail, item_name: session.snapshot.purpose,
-      });
-      invoice = result.data;
-    } catch (error) {
-      // A timeout can occur after the provider creates an invoice. Recover the same order.
-      const list = await veraPayRequest(`/transactions?project_id=${encodeURIComponent(config.project)}`);
-      invoice = Array.isArray(list.data) ? list.data.find((p: any) => p.order_id === orderId && String(p.project_id) === config.project && Number(p.gross_amount) === session.snapshot.amount) : null;
-      if (!invoice) throw error;
-    }
+    const customerEmail =
+      person.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(person.email.trim())
+        ? person.email.trim()
+        : 'donatur@globalvillagefund.org';
+    const itemName = String(session.snapshot.purpose || 'Donasi Global Village Fund').trim().slice(0, 50) || 'Donasi Global Village Fund';
+    const result = await veraPayRequest('/pay', {
+      project_id: config.project, order_id: orderId, gross_amount: session.snapshot.amount,
+      customer_name: person.namaLengkap, customer_email: customerEmail, item_name: itemName,
+    });
+    const invoice = result.data;
     if (invoice?.order_id !== orderId) throw new CheckoutError('Nomor tagihan VeraPay tidak sesuai.', 502);
     const redirect = paymentUrl(invoice.snap_redirect_url);
     await tx.update(checkoutPayments).set({ redirectUrl: redirect }).where(eq(checkoutPayments.tokenHash, row.session.tokenHash));
