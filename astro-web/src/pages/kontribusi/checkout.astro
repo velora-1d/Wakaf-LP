@@ -72,10 +72,10 @@ if (!program) Astro.response.status = 503;
       <fieldset class="checkout-options">
         <legend>Metode pembayaran</legend>
         <label><input type="radio" name="paymentMethod" value="manual" checked />Transfer manual BSI</label>
-        <label><input type="radio" name="paymentMethod" value="verapay" disabled={!veraPayConfigured()} />Otomatis melalui VeraPay</label>
+        <label><input type="radio" name="paymentMethod" value="verapay" disabled={!veraPayConfigured()} />Pembayaran otomatis</label>
       </fieldset>
       <div class="checkout-total"><span>Total donasi</span><strong id="checkout-total" aria-live="polite">Rp 0</strong></div>
-      <p class="muted" id="checkout-method-note">Transfer manual memerlukan unggah bukti. Pembayaran otomatis diverifikasi melalui VeraPay tanpa unggah bukti.</p>
+      <p class="muted" id="checkout-method-note">Transfer manual memerlukan unggah bukti. Pembayaran otomatis diverifikasi tanpa unggah bukti.</p>
       <p id="checkout-error" class="checkout-error" role="alert" hidden></p>
       <button id="checkout-submit" class="checkout-primary" type="submit">Lanjutkan Pembayaran</button>
       <p class="muted" style="margin:12px 0 0;text-align:center;">Dengan melanjutkan, Anda menyetujui penyaluran dana sesuai peruntukan yang dipilih. Data Anda digunakan hanya untuk verifikasi &amp; laporan donasi. Pertanyaan? <a href="/contact">Hubungi layanan donatur</a>.</p>

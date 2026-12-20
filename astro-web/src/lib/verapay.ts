@@ -28,7 +28,7 @@ export async function veraPayRequest(path: string, body?: unknown): Promise<any>
       headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-API-Key': config.key },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
-  } catch { throw new CheckoutError('VeraPay belum dapat dihubungi. Silakan coba lagi; jangan membayar dua kali.', 502); }
+  } catch { throw new CheckoutError('Pembayaran otomatis belum dapat dihubungi. Silakan coba lagi; jangan membayar dua kali.', 502); }
   if (!response.ok) {
     let providerError = '';
     try {
@@ -36,11 +36,11 @@ export async function veraPayRequest(path: string, body?: unknown): Promise<any>
       providerError = String(errBody?.error || errBody?.message || '').slice(0, 200);
     } catch { /* ignore non-JSON body */ }
     console.error(`[verapay] ${body === undefined ? 'GET' : 'POST'} ${path} failed: HTTP ${response.status}${providerError ? ` — ${providerError}` : ''}`);
-    if (response.status === 401) throw new CheckoutError('Autentikasi VeraPay ditolak. Silakan hubungi layanan donatur.', 502);
-    if (response.status === 403) throw new CheckoutError('Akses proyek VeraPay tidak aktif atau tidak sesuai. Silakan hubungi layanan donatur.', 502);
-    throw new CheckoutError('Tagihan VeraPay belum berhasil disiapkan. Silakan coba lagi.', 502);
+    if (response.status === 401) throw new CheckoutError('Autentikasi pembayaran otomatis ditolak. Silakan hubungi layanan donatur.', 502);
+    if (response.status === 403) throw new CheckoutError('Layanan pembayaran otomatis sedang tidak aktif atau tidak sesuai. Silakan hubungi layanan donatur.', 502);
+    throw new CheckoutError('Tagihan pembayaran otomatis belum berhasil disiapkan. Silakan coba lagi.', 502);
   }
-  try { return await response.json(); } catch { throw new CheckoutError('Respons VeraPay tidak valid.', 502); }
+  try { return await response.json(); } catch { throw new CheckoutError('Respons pembayaran otomatis tidak valid.', 502); }
 }
 export function paymentUrl(value: unknown): string {
   if (typeof value !== 'string') throw new CheckoutError('Tautan pembayaran belum tersedia.', 502);
@@ -53,7 +53,7 @@ export function paymentUrl(value: unknown): string {
 export function verifiedPaymentStatus(result: any, orderId: string, amount: number): string {
   const raw = result?.raw_response;
   if (result?.order_id !== orderId || raw?.order_id !== orderId || raw?.currency !== 'IDR' || !/^\d+(?:\.0{1,2})?$/.test(String(raw?.gross_amount)) || Number(raw.gross_amount) !== amount) {
-    throw new CheckoutError('Data pembayaran dari VeraPay tidak sesuai dengan tagihan.', 502);
+    throw new CheckoutError('Data pembayaran otomatis tidak sesuai dengan tagihan.', 502);
   }
   const status = String(raw.transaction_status || '');
   if (result.transaction_status !== status) throw new CheckoutError('Status pembayaran belum konsisten.', 502);

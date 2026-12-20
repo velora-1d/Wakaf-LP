@@ -32,7 +32,7 @@ export async function prepareVeraPayPayment(token: string) {
       customer_name: person.namaLengkap, customer_email: customerEmail, item_name: itemName,
     });
     const invoice = result.data;
-    if (invoice?.order_id !== orderId) throw new CheckoutError('Nomor tagihan VeraPay tidak sesuai.', 502);
+    if (invoice?.order_id !== orderId) throw new CheckoutError('Nomor tagihan pembayaran otomatis tidak sesuai.', 502);
     const redirect = paymentUrl(invoice.snap_redirect_url);
     await tx.update(checkoutPayments).set({ redirectUrl: redirect }).where(eq(checkoutPayments.tokenHash, row.session.tokenHash));
   });

@@ -377,9 +377,9 @@ function formatRelativeDate(date: Date | string): string {
         <fieldset class="gvf-nominal-options" style="margin-bottom:16px">
           <legend>Metode pembayaran</legend>
           <label><input type="radio" name="paymentMethod" id="gvfManualPayment" value="manual" checked /><span>Transfer manual BSI</span></label>
-          <label><input type="radio" name="paymentMethod" id="gvfAutomaticPayment" value="verapay" disabled={!veraPayConfigured()} /><span>Pembayaran otomatis melalui VeraPay</span></label>
+          <label><input type="radio" name="paymentMethod" id="gvfAutomaticPayment" value="verapay" disabled={!veraPayConfigured()} /><span>Pembayaran otomatis</span></label>
         </fieldset>
-        <p id="gvfAutomaticNote" class="gvf-custom-note" hidden>Anda akan mendapatkan tagihan VeraPay. Status pembayaran diperbarui otomatis, tanpa unggah bukti transfer.</p>
+        <p id="gvfAutomaticNote" class="gvf-custom-note" hidden>Anda akan mendapatkan tagihan pembayaran otomatis. Status pembayaran diperbarui otomatis, tanpa unggah bukti transfer.</p>
         <!-- Step 1: Rekening Resmi BSI -->
         <div class="gvf-bank-card">
           <div class="gvf-bank-head">
@@ -2353,7 +2353,7 @@ function formatRelativeDate(date: Date | string): string {
         return;
       }
       if (automaticPayment.checked) {
-        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Menyiapkan tagihan VeraPay…'; }
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Menyiapkan pembayaran otomatis…'; }
         try {
           const { token } = await startCheckout({
             program: currentProgramSlug, packageId: currentPackageId,

@@ -26,7 +26,7 @@ function render() {
     kedaluwarsa: 'Tagihan pembayaran telah kedaluwarsa. Buat donasi baru atau hubungi layanan donatur jika sudah membayar.',
   };
   message.textContent = statuses[current.status] || 'Hubungi layanan donatur untuk informasi status transaksi.';
-  if (automatic && current.status === 'menunggu_pembayaran') message.textContent = 'Tagihan VeraPay siap. Pilih Bayar melalui VeraPay untuk melanjutkan; status diperbarui otomatis.';
+  if (automatic && current.status === 'menunggu_pembayaran') message.textContent = 'Tagihan pembayaran otomatis siap. Pilih Lanjutkan Pembayaran Otomatis; status diperbarui otomatis.';
   element('payment-heading').textContent = current.status === 'lunas' ? 'Donasi terverifikasi' : current.hasProof && current.status !== 'perlu_perbaikan' ? 'Status donasi' : 'Instruksi pembayaran';
   for (const [id, text] of Object.entries({
     'payment-code': current.code, 'payment-program': s.programTitle, 'payment-purpose': s.purpose,
