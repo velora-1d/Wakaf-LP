@@ -70,7 +70,7 @@ export const defaultShowcaseItems: MasonryItem[] = [
   },
   {
     id: 12,
-    src: '/gambar-bahan/kbm kelas 1.jpeg',
+    src: `${S3_BASE}/bahan-konten/kbm-kelas-1.webp`,
     alt: 'Kegiatan Belajar Mengajar Santri di Kelas',
   },
 ];

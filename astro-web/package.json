@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/patch-static-cache.mjs",
     "build:cf": "CLOUDFLARE=true astro build",
     "build:pages": "CLOUDFLARE=true astro build && node scripts/prepare-pages.mjs",
     "deploy:pages": "pnpm run build:pages && wrangler pages deploy dist --project-name=wakaf-astro",
