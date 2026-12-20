@@ -24,14 +24,22 @@ export function publicCheckout(row: Awaited<ReturnType<typeof findCheckout>>) {
   };
 }
 
+const CAMPAIGN_TARGETS: Record<string, string> = {
+  'air-bersih': 'Sedekah Jariyah Air Bersih',
+  'listrik-stabil': 'Satu Tiang, Seribu Cahaya (Listrik Stabil)',
+  'pembangunan-masjid': 'Pembangunan Masjid Khairu Ummah Sughro',
+};
+
 export async function createCheckout(input: Record<string, unknown>, userAgent: string | null, sourceUrl: string) {
   const token = requireToken(input.token);
   const tokenHash = hashToken(token);
   const person = donorInput(input);
   if (!isCheckoutProgram(input.program)) throw new CheckoutError('Program tidak tersedia.');
   const program = programsData[input.program];
+  const rawTujuan = typeof input.tujuan === 'string' ? input.tujuan.trim().toLowerCase() : '';
+  const targetSlug = Object.prototype.hasOwnProperty.call(CAMPAIGN_TARGETS, rawTujuan) ? rawTujuan : null;
   const selection = {
-    program: input.program, packageId: input.packageId, mode: input.mode,
+    program: input.program, ...(targetSlug ? { tujuan: targetSlug } : {}), packageId: input.packageId, mode: input.mode,
     quantity: input.mode === 'package' ? Number(input.quantity) : 1,
     amount: input.mode === 'custom' ? Number(input.amount) : null,
     ...person,
@@ -64,8 +72,8 @@ export async function createCheckout(input: Record<string, unknown>, userAgent: 
       }
       const [insert] = await tx.insert(donations).values({
         kodeTransaksi: `GVF-C-${tokenHash.slice(0, 24).toUpperCase()}`, donorId,
-        programTujuan: snapshot.program, nominal: snapshot.amount, nominalTotal: snapshot.amount,
-        kodeUnik: 0, akadPeruntukan: snapshot.purpose.slice(0, 100),
+        programTujuan: targetSlug || snapshot.program, nominal: snapshot.amount, nominalTotal: snapshot.amount,
+        kodeUnik: 0, akadPeruntukan: (targetSlug ? CAMPAIGN_TARGETS[targetSlug] : snapshot.purpose).slice(0, 100),
         statusPembayaran: 'menunggu_pembayaran', sumberLeads: 'website_checkout', metodePembayaran: snapshot.paymentMethod === 'verapay' ? 'VeraPay' : 'BSI Transfer',
         campaignUtm: attribution.utm_campaign?.slice(0, 150),
         metaFbp: /^fb\.1\.\d+\.\d+$/.test(attribution.fbp || '') ? attribution.fbp : null,

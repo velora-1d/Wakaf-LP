@@ -7,6 +7,7 @@ if (form) {
   const error = form.querySelector<HTMLElement>('#checkout-error')!;
   const submit = form.querySelector<HTMLButtonElement>('#checkout-submit')!;
   const program = form.dataset.program!;
+  const tujuan = form.dataset.tujuan || '';
   const track = (event: string, standard: boolean, properties: Record<string, unknown> = {}) => {
     const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq;
     fbq?.(standard ? 'track' : 'trackCustom', event, { content_ids: [program], content_type: 'product', currency: 'IDR', ...properties });
@@ -69,7 +70,7 @@ if (form) {
     if (!form.reportValidity()) return;
     submit.disabled = true; submit.textContent = 'Menyiapkan instruksi…';
     try {
-      const payload = { ...Object.fromEntries(new FormData(form).entries()), program };
+      const payload = { ...Object.fromEntries(new FormData(form).entries()), program, ...(tujuan ? { tujuan } : {}) };
       const { token, data } = await startCheckout(payload);
       if (!storage.get(`gvf-checkout-tracked:${token}`)) {
         track('PaymentInstructionsCreated', false, { value: data.snapshot.amount });

@@ -18,7 +18,7 @@ const listrikProgress = listrikMap.get('listrik_progress') || {};
 const targetAmount =
   Number(listrikProgress.targetAmount) ||
   Number(String(listrikProgress.targetLabel || '').replace(/[^\d]/g, '')) ||
-  83020000;
+  65000000;
 const rawPercent = targetAmount > 0 ? (listrikSummary.totalNominal / targetAmount) * 100 : 0;
 const progressPercent = Math.min(100, Math.max(0, rawPercent));
 const collectedLabel = `Rp ${listrikSummary.totalNominal.toLocaleString('id-ID')}`;
@@ -33,7 +33,7 @@ const fmtRp = (n: number) => `Rp ${n.toLocaleString('id-ID')}`;
 const faqs = [
   {
     question: 'Berapa total target dana program listrik stabil ini?',
-    answer: 'Target penghimpunan dana program adalah Rp 83.020.000 untuk mendukung rencana pengajuan tambah daya 33.000 VA serta penguatan infrastruktur kelistrikan pesantren.',
+    answer: 'Target penghimpunan dana program adalah Rp 65.000.000 untuk mendukung rencana pengajuan tambah daya 33.000 VA serta penguatan infrastruktur kelistrikan pesantren.',
   },
   {
     question: 'Untuk area mana saja penguatan kelistrikan ini digunakan?',
@@ -61,7 +61,7 @@ const schemas = [
 
 <BaseLayout
   title="Satu Tiang, Seribu Cahaya: Listrik Stabil untuk Asrama & Masjid Santri • Global Village Fund"
-  description="Program tambah daya 33.000 VA dan penguatan infrastruktur kelistrikan untuk asrama dan masjid santri dengan target Rp 83.020.000."
+  description="Program tambah daya 33.000 VA dan penguatan infrastruktur kelistrikan untuk asrama dan masjid santri dengan target Rp 65.000.000."
   ogImage={coverImage}
   schema={schemas}
 >
@@ -129,7 +129,7 @@ const schemas = [
               </div>
               <div class="is-grand">
                 <span>Target Donasi</span>
-                <strong>{fmtRp(83020000)}</strong>
+                <strong>{fmtRp(65000000)}</strong>
               </div>
             </div>
 
@@ -139,7 +139,7 @@ const schemas = [
                 Pengajuan tambah daya atas nama <strong>SMK Skill Village Islamic School</strong> (daya <strong>33.000 VA</strong>) berlokasi di Jl. Raya Jonggol-Dayeuh, Kp. Tegal Putat, RT.01/RW.06, Sukasirna, Kec. Jonggol, Kabupaten Bogor, Jawa Barat 16830.
               </p>
               <p style="font-size: 0.9rem; margin-bottom: 0; color: #334155;">
-                Total anggaran pengajuan tambah daya sebesar <strong>Rp 83.020.000</strong>.
+                Total anggaran pengajuan tambah daya sebesar <strong>Rp 65.000.000</strong>.
               </p>
             </div>
           </div>
@@ -168,7 +168,7 @@ const schemas = [
                 <tfoot>
                   <tr class="is-grand-row">
                     <td>Target Penghimpunan Donasi</td>
-                    <td class="is-num">Rp 83.020.000</td>
+                    <td class="is-num">Rp 65.000.000</td>
                   </tr>
                 </tfoot>
               </table>
@@ -260,7 +260,7 @@ const schemas = [
                 <span>Saya Mau Berkontribusi</span>
                 <strong id="selected-nominal-listrik">Rp 100.000</strong>
               </div>
-              <a href="/kontribusi/checkout?program=infaq&nominal=100000" class="prog-donate-cta" id="listrik-donate-cta">
+              <a href="/kontribusi/checkout?program=infaq&tujuan=listrik-stabil&nominal=100000" class="prog-donate-cta" id="listrik-donate-cta">
                 Donasi Sekarang
               </a>
               <a href="/contact" style="display: block; text-align: center; margin-top: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.85); text-decoration: underline; text-underline-offset: 3px;">
@@ -428,6 +428,7 @@ const schemas = [
         const params = new URLSearchParams(window.location.search);
         const next = new URLSearchParams();
         next.set('program', 'infaq');
+        next.set('tujuan', 'listrik-stabil');
         if (amount >= 10000) next.set('nominal', String(amount));
         for (const [k, v] of params.entries()) {
           if (k.startsWith('utm_') || k === 'fbclid' || k === 'gclid') next.set(k, v);

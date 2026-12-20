@@ -23,7 +23,17 @@ const preselectedSummaryLabel = hasValidNominal
   : selected
     ? `${selected.title.replace(/^[A-Za-z0-9]\.\s*/, '')} — ${selected.pricePrefix || ''}${selected.priceAmount}${selected.priceUnit || ''}`
     : '';
-const programDisplayName = program ? program.slug.charAt(0).toUpperCase() + program.slug.slice(1) : '';
+const programDisplayName = (() => {
+  const t = (Astro.url.searchParams.get('tujuan') || '').trim().toLowerCase();
+  if (t === 'air-bersih') return 'Sedekah Jariyah Air Bersih';
+  if (t === 'listrik-stabil') return 'Satu Tiang, Seribu Cahaya (Listrik Stabil)';
+  if (t === 'pembangunan-masjid') return 'Pembangunan Masjid';
+  return program ? program.slug.charAt(0).toUpperCase() + program.slug.slice(1) : '';
+})();
+const tujuanSlug = (() => {
+  const t = (Astro.url.searchParams.get('tujuan') || '').trim().toLowerCase();
+  return ['air-bersih', 'listrik-stabil', 'pembangunan-masjid'].includes(t) ? t : '';
+})();
 if (!program) Astro.response.status = 503;
 ---
 <CheckoutLayout title="Donasi">
@@ -34,7 +44,7 @@ if (!program) Astro.response.status = 503;
     <p>{program.title}</p>
     {invalidPackage && <p class="checkout-status">Pilihan dari tautan tidak ditemukan. Silakan pilih kembali peruntukan di bawah.</p>}
     <a id="checkout-resume" class="checkout-secondary" href="/kontribusi/pembayaran" hidden>Lanjutkan pembayaran sebelumnya</a>
-    <form id="checkout-form" class="checkout-panel" data-program={program.slug}>
+    <form id="checkout-form" class="checkout-panel" data-program={program.slug} data-tujuan={tujuanSlug || undefined}>
       {isPreselected && (
         <div id="checkout-compact-summary" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin-bottom:20px;border-radius:10px;background:#eef5f2;border:1px solid #b8d8cb;">
           <div>

@@ -263,7 +263,7 @@ const schemas = [
                 <span>Saya Mau Berkontribusi</span>
                 <strong id="selected-nominal-air">Rp 100.000</strong>
               </div>
-              <a href="/kontribusi/checkout?program=sedekah&nominal=100000" class="prog-donate-cta" id="air-donate-cta">
+              <a href="/kontribusi/checkout?program=sedekah&tujuan=air-bersih&nominal=100000" class="prog-donate-cta" id="air-donate-cta">
                 Donasi Sekarang
               </a>
               <a href="/contact" style="display: block; text-align: center; margin-top: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.85); text-decoration: underline; text-underline-offset: 3px;">
@@ -340,6 +340,7 @@ const schemas = [
         const params = new URLSearchParams(window.location.search);
         const next = new URLSearchParams();
         next.set('program', 'sedekah');
+        next.set('tujuan', 'air-bersih');
         if (amount >= 10000) next.set('nominal', String(amount));
         for (const [k, v] of params.entries()) {
           if (k.startsWith('utm_') || k === 'fbclid' || k === 'gclid') next.set(k, v);

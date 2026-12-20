@@ -25,7 +25,7 @@ const listrikProgress = listrikMap.get('listrik_progress') || {};
 const listrikTarget =
   Number(listrikProgress.targetAmount) ||
   Number(String(listrikProgress.targetLabel || '').replace(/[^\d]/g, '')) ||
-  83020000;
+  65000000;
 const listrikRawPercent = listrikTarget > 0 ? (listrikSummary.totalNominal / listrikTarget) * 100 : 0;
 const listrikPercentLabel =
   listrikRawPercent > 0 && listrikRawPercent < 1
@@ -180,7 +180,7 @@ const programCards = [
     targetLabel: airTargetLabel,
     statusNote: 'Program Aktif',
     primaryLabel: 'Dukung Program',
-    primaryHref: '/kontribusi/checkout?program=sedekah&nominal=100000',
+    primaryHref: '/kontribusi/checkout?program=sedekah&tujuan=air-bersih&nominal=100000',
     detailHref: '/program/air-bersih',
     detailLabel: 'Detail Program',
   },
@@ -199,7 +199,7 @@ const programCards = [
     targetLabel: listrikTargetLabel,
     statusNote: 'Program Aktif',
     primaryLabel: 'Dukung Program',
-    primaryHref: '/kontribusi/checkout?program=infaq&nominal=100000',
+    primaryHref: '/kontribusi/checkout?program=infaq&tujuan=listrik-stabil&nominal=100000',
     detailHref: '/program/listrik-stabil',
     detailLabel: 'Detail Program',
   },
